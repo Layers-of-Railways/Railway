@@ -6,6 +6,7 @@ Changes
   - conductor possession (un)loads more efficiently and correctly
   - switch-related nav graph searches are eliminated on the client and reduced on the server
   - paint splash projectiles avoid duplicate updates
+  - track casings are once again properly instanced
   - and more, see git history
 
 Fixes
