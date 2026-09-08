@@ -51,6 +51,7 @@ public abstract class ChunkMapMixin {
 	 * Fixes block updates not getting sent to chunks loaded by cameras by returning the camera's SectionPos to the distance
 	 * checking methods
 	 */
+	@SuppressWarnings("UnresolvedMixinReference")
 	@Redirect(method = {
 			"getPlayers",
 			"lambda$setViewDistance$0", "m_ntjylyau", "method_17219" // these 3 all refer to the same thing with different mappings
@@ -68,35 +69,62 @@ public abstract class ChunkMapMixin {
 	 */
 	@Inject(method = "move", at = @At(value = "TAIL"))
 	private void railways$securitycraft$trackCameraLoadedChunks(ServerPlayer player, CallbackInfo callback) {
-		if (player.getCamera() instanceof ConductorEntity camera) {
-			if (!camera.hasSentChunks()) {
-				SectionPos oldPos = camera.oldSectionPos;
-				SectionPos pos = SectionPos.of(camera);
-				camera.oldSectionPos = pos;
+		if (!(player.getCamera() instanceof ConductorEntity camera)) {
+			// Do not consume the marker while the player is viewing some other camera or spectator entity.
+			if (player.getCamera() == player && ConductorEntity.hasRecentlyDismounted(player)) {
+				SectionPos playerPos = player.getLastSectionPos();
 
-				for (int i = pos.x() - viewDistance - 1; i <= pos.x() + viewDistance + 1; ++i) {
-					for (int j = pos.z() - viewDistance - 1; j <= pos.z() + viewDistance + 1; ++j) {
-						if (oldPos != null) { // if we are updating from a previous position, only load / unload relevant chunks
-							updateChunkTracking(player, new ChunkPos(i, j), new MutableObject<>(),
-									ChunkMap.isChunkInRange(i, j, oldPos.x(), oldPos.z(), viewDistance), // was loaded
-									ChunkMap.isChunkInRange(i, j, pos.x(), pos.z(), viewDistance)        // is  loaded
-							);
-						} else if (ChunkMap.isChunkInRange(i, j, pos.x(), pos.z(), viewDistance))
-							updateChunkTracking(player, new ChunkPos(i, j), new MutableObject<>(), false, true);
+				// Resend the chunks around the player's body once. These chunks may have missed block and block-entity updates during possession.
+				for (int x = playerPos.x() - viewDistance - 1; x <= playerPos.x() + viewDistance + 1; x++) {
+					for (int z = playerPos.z() - viewDistance - 1; z <= playerPos.z() + viewDistance + 1; z++) {
+						if (ChunkMap.isChunkInRange(x, z, playerPos.x(), playerPos.z(), viewDistance)) {
+							updateChunkTracking(player, new ChunkPos(x, z), new MutableObject<>(), false, true);
+						}
 					}
 				}
-
-				camera.setHasSentChunks(true);
 			}
-		}
-		else if (ConductorEntity.hasRecentlyDismounted(player)) {
-			SectionPos pos = player.getLastSectionPos();
 
-			for (int i = pos.x() - viewDistance; i <= pos.x() + viewDistance; ++i) {
-				for (int j = pos.z() - viewDistance; j <= pos.z() + viewDistance; ++j) {
-					updateChunkTracking(player, new ChunkPos(i, j), new MutableObject<>(), false, true);
+			return;
+		}
+
+		if (camera.hasSentChunks()) {
+			return;
+		}
+
+		SectionPos oldPos = camera.oldSectionPos;
+		SectionPos newPos = SectionPos.of(camera);
+		SectionPos playerPos = player.getLastSectionPos();
+
+		camera.oldSectionPos = newPos;
+
+		// Unload chunks that left the camera's viewing area.
+		if (oldPos != null) {
+			for (int x = oldPos.x() - viewDistance - 1; x <= oldPos.x() + viewDistance + 1; x++) {
+				for (int z = oldPos.z() - viewDistance - 1; z <= oldPos.z() + viewDistance + 1; z++) {
+					boolean wasLoaded = ChunkMap.isChunkInRange(x, z, oldPos.x(), oldPos.z(), viewDistance);
+					boolean stillLoaded = ChunkMap.isChunkInRange(x, z, newPos.x(), newPos.z(), viewDistance);
+					boolean playerLoaded = ChunkMap.isChunkInRange(x, z, playerPos.x(), playerPos.z(), viewDistance);
+
+					if (wasLoaded && !stillLoaded && !playerLoaded) {
+						updateChunkTracking(player, new ChunkPos(x, z), new MutableObject<>(), true, false);
+					}
 				}
 			}
 		}
+
+		// Load chunks newly entering the camera's viewing area.
+		for (int x = newPos.x() - viewDistance - 1; x <= newPos.x() + viewDistance + 1; x++) {
+			for (int z = newPos.z() - viewDistance - 1; z <= newPos.z() + viewDistance + 1; z++) {
+				boolean wasLoaded = oldPos != null && ChunkMap.isChunkInRange(x, z, oldPos.x(), oldPos.z(), viewDistance);
+				boolean shouldLoad = ChunkMap.isChunkInRange(x, z, newPos.x(), newPos.z(), viewDistance);
+				boolean playerLoaded = ChunkMap.isChunkInRange(x, z, playerPos.x(), playerPos.z(), viewDistance);
+
+				if (shouldLoad && !wasLoaded && !playerLoaded) {
+					updateChunkTracking(player, new ChunkPos(x, z), new MutableObject<>(), false, true);
+				}
+			}
+		}
+
+		camera.setHasSentChunks(true);
 	}
 }
