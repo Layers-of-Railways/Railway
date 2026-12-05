@@ -74,8 +74,8 @@ public class CameraMovePacket implements C2SPacket, S2CPacket {
             conductor.syncPacketPositionCodec(d0, d1, d2);
             if (true) {
                 conductor.setPos(d0, d1, d2);
-                float f = packet.getYRot(conductor.getYRot());
-                float f1 = packet.getXRot(conductor.getXRot());
+                float f = Mth.wrapDegrees(packet.getYRot(conductor.getYRot()));
+                float f1 = Mth.wrapDegrees(packet.getXRot(conductor.getXRot()));
                 conductor.lerpTo(d0, d1, d2, f, f1, 3, true);
                 conductor.setOnGround(packet.isOnGround());
             }
