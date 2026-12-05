@@ -97,14 +97,14 @@ public class ShadowRealm {
         var shadowTrains = ((RailwaySavedDataDuck) savedData).railway$getShadowTrains();
         Train shadowTrain = shadowTrains.get(trainId);
         if (shadowTrain == null) {
-            LOGGER.warn("Received TrainRelocationPacket for train id {} but no shadow train was found", trainId);
+            /*LOGGER.warn("Received TrainRelocationPacket for train id {} but no shadow train was found", trainId);
             Train train = Create.RAILWAYS.trains.get(trainId);
             if (train == null) {
                 LOGGER.warn("No non-shadow train with id {} was found either", trainId);
             } else {
                 LOGGER.warn("However, a train with id {} and shadow key [{}] was found: '{}'", trainId,
                     ((IShadowTrain) train).railways$getShadowKey(), train.name.getString());
-            }
+            }*/
             return;
         }
 
