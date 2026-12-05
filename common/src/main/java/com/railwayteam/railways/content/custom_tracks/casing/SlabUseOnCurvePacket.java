@@ -74,7 +74,6 @@ public class SlabUseOnCurvePacket implements C2SPacket {
         BlockEntity BlockEntity = world.getBlockEntity(pos);
         if (BlockEntity instanceof TrackBlockEntity track) {
             applySettings(player, track);
-            track.notifyUpdate();
         }
     }
 
@@ -122,6 +121,7 @@ public class SlabUseOnCurvePacket implements C2SPacket {
         Level level = te.getLevel();
         BezierConnection bezierConnection = te.getConnections()
             .get(targetPos);
+        if (bezierConnection == null) return;
 
         if (bezierConnection.getMaterial().trackType == CRTrackMaterials.CRTrackType.MONORAIL) {
             Railways.LOGGER.warn(player.getScoreboardName() + "tried to slab a monorail track");
@@ -138,7 +138,8 @@ public class SlabUseOnCurvePacket implements C2SPacket {
             if (result.shouldSwing())
                 player.swing(hand, true);
 
-            te.notifyUpdate();
+            if (result.consumesAction())
+                te.notifyUpdate();
         }
     }
 }

@@ -328,9 +328,9 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
         MutableObject<TrackSwitch> result = new MutableObject<>(null);
         MutableObject<Boolean> headOn = new MutableObject<>(false);
         MutableObject<SwitchState> targetState = new MutableObject<>(null);
-        double acceleration = train.acceleration();
+        double acceleration = Math.max(train.acceleration(), 1.0E-6);
         double minDistance = 0;//.75f * (train.speed * train.speed) / (2 * acceleration);
-        double maxDistance = Math.max(32, 1.5f * (train.speed * train.speed) / (2 * acceleration));
+        double maxDistance = Mth.clamp(1.5 * (train.speed * train.speed) / (2 * acceleration), 32, 500);
 
         railways$searchGeneral(maxDistance, forward, (distance, cost, reachedVia, currentEntry, trackPoint) -> {
             if (distance < minDistance)
@@ -384,6 +384,8 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
     // can't use @Share across methods (lambda$tick$0 and tick count as separate methods)
     @Unique
     private final ThreadLocal<Double> railways$bufferDistance = ThreadLocal.withInitial(() -> Double.MAX_VALUE);
+    @Unique
+    private double railways$manualBufferDistance = Double.MAX_VALUE;
 
     @Inject(method = "tick", at = @At(value = "HEAD"))
     private void resetBufferDistance(Level level, CallbackInfo ci) {
@@ -438,7 +440,7 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
             if (!train.manualTick && Mth.equal(train.speed, 0))
                 return;
 
-            double acceleration = train.acceleration();
+            double acceleration = Math.max(train.acceleration(), 1.0E-6);
             double brakingDistance = (train.speed * train.speed) / (2 * acceleration);
             boolean currentlyBackwards = train.speed < 0 || forceBackwards;
             double speedMod = currentlyBackwards ? -1 : 1;
@@ -459,7 +461,7 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
 
             double scanDistance = Mth.clamp(brakingDistanceNoFlicker, preDepartureLookAhead, 500);
 
-            MutableDouble bufferDistance = new MutableDouble(Double.MAX_VALUE);
+            railways$manualBufferDistance = Double.MAX_VALUE;
 
             signalScout.travel(train.graph, (scanDistance + 50) * speedMod, controlSignalScout(),
                 (distance, couple) -> {
@@ -468,17 +470,17 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
                     if (couple.getFirst() instanceof TrackBuffer trackBuffer) {
                         // don't stop *right* on the buffer block, stop a little bit before
                         double bufferedDistance = Math.max(0, distance - TrackBuffer.getBufferRoom(this.train, currentlyBackwards));
-                        bufferDistance.setValue(Math.min(bufferDistance.getValue(), bufferedDistance));
+                        railways$manualBufferDistance = Math.min(railways$manualBufferDistance, bufferedDistance);
                         return true;
                     }
 
                     return false;
                 }, (distance, edge) -> {});
 
-            if (bufferDistance.getValue() >= Double.MAX_VALUE)
+            if (railways$manualBufferDistance >= Double.MAX_VALUE)
                 return;
 
-            double targetDistance = bufferDistance.getValue();
+            double targetDistance = railways$manualBufferDistance;
             targetDistance += 0.25;
 
             /*if (targetDistance - Math.abs(train.speed) < 1 / 32f) {
