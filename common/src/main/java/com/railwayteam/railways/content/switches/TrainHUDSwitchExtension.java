@@ -58,9 +58,7 @@ public class TrainHUDSwitchExtension {
         if (mc.options.hideGui || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
             return;
 
-        if (!(ControlsHandler.getContraption() instanceof CarriageContraptionEntity cce))
-            return;
-        Carriage carriage = cce.getCarriage();
+        Carriage carriage = getCarriage();
         if (carriage == null)
             return;
         Entity cameraEntity = Minecraft.getInstance()
