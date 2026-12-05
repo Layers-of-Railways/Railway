@@ -1,4 +1,16 @@
 ------------------------------------------------------
+Steam 'n' Rails 1.7.4
+------------------------------------------------------
+Changes
+- various optimizations and fixes by Zerastos
+  - conductor possession (un)loads more efficiently and correctly
+  - switch-related nav graph searches are eliminated on the client and reduced on the server
+  - paint splash projectiles avoid duplicate updates
+  - and more, see git history
+
+Fixes
+- Copycat Headstocks next to AE2 Cable Facades no longer cause client-side crash #770
+------------------------------------------------------
 Steam 'n' Rails 1.7.3
 ------------------------------------------------------
 Changes
