@@ -18,8 +18,11 @@
 
 package com.railwayteam.railways.content.fuel.tank;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.registry.neoforge.CRBlockEntitiesImpl;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -32,8 +35,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+
 import net.minecraftforge.fluids.FluidStack;
-import org.jetbrains.annotations.NotNull;
 
 public class FuelTankItem extends BlockItem {
 
@@ -82,7 +85,7 @@ public class FuelTankItem extends BlockItem {
             return;
         Direction face = ctx.getClickedFace();
         if (!face.getAxis()
-                .isVertical())
+            .isVertical())
             return;
         ItemStack stack = ctx.getItemInHand();
         Level world = ctx.getLevel();
@@ -93,7 +96,7 @@ public class FuelTankItem extends BlockItem {
         if (!FuelTankBlock.isTank(placedOnState))
             return;
         FuelTankBlockEntity tankAt = ConnectivityHandler.partAt(
-                CRBlockEntitiesImpl.FUEL_TANK.get(), world, placedOnPos
+            CRBlockEntitiesImpl.FUEL_TANK.get(), world, placedOnPos
         );
         if (tankAt == null)
             return;
@@ -107,9 +110,9 @@ public class FuelTankItem extends BlockItem {
 
         int tanksToPlace = 0;
         BlockPos startPos = face == Direction.DOWN ? controllerBE.getBlockPos()
-                .below()
-                : controllerBE.getBlockPos()
-                .above(controllerBE.height);
+            .below()
+            : controllerBE.getBlockPos()
+            .above(controllerBE.height);
 
         if (startPos.getY() != pos.getY())
             return;
@@ -137,10 +140,10 @@ public class FuelTankItem extends BlockItem {
                     continue;
                 BlockPlaceContext context = BlockPlaceContext.at(ctx, offsetPos, face);
                 player.getPersistentData()
-                        .putBoolean("SilenceTankSound", true);
+                    .putBoolean("SilenceTankSound", true);
                 super.place(context);
                 player.getPersistentData()
-                        .remove("SilenceTankSound");
+                    .remove("SilenceTankSound");
             }
         }
     }

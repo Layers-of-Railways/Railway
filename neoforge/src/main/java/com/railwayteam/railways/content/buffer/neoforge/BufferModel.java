@@ -18,12 +18,24 @@
 
 package com.railwayteam.railways.content.buffer.neoforge;
 
+import static com.railwayteam.railways.content.buffer.BufferModelUtils.combineSwappers;
+import static com.railwayteam.railways.content.buffer.BufferModelUtils.getSwapper;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.UnaryOperator;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.buffer.IDyedBuffer;
 import com.railwayteam.railways.content.buffer.IMaterialAdaptingBuffer;
 import com.railwayteam.railways.content.buffer.TrackBufferBlock;
 import com.simibubi.create.foundation.collision.Matrix3d;
 import com.simibubi.create.foundation.model.BakedModelHelper;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
+
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -43,18 +55,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.client.model.data.ModelProperty;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.function.UnaryOperator;
-
-import static com.railwayteam.railways.content.buffer.BufferModelUtils.combineSwappers;
-import static com.railwayteam.railways.content.buffer.BufferModelUtils.getSwapper;
 
 @MethodsReturnNonnullByDefault
 public class BufferModel implements BakedModel {
@@ -130,7 +133,7 @@ public class BufferModel implements BakedModel {
         return transformedQuads;
     }
 
-    
+
     @Override
     public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction direction, @NotNull RandomSource random) {
         return Collections.emptyList();

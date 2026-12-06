@@ -18,10 +18,25 @@
 
 package com.railwayteam.railways.neoforge.asm;
 
-import org.objectweb.asm.Label;
-import org.objectweb.asm.tree.*;
+import static org.objectweb.asm.Opcodes.AASTORE;
+import static org.objectweb.asm.Opcodes.ACC_ENUM;
+import static org.objectweb.asm.Opcodes.ACC_FINAL;
+import static org.objectweb.asm.Opcodes.ACC_PUBLIC;
+import static org.objectweb.asm.Opcodes.ACC_STATIC;
+import static org.objectweb.asm.Opcodes.DUP;
+import static org.objectweb.asm.Opcodes.GETSTATIC;
+import static org.objectweb.asm.Opcodes.ICONST_3;
+import static org.objectweb.asm.Opcodes.ICONST_4;
+import static org.objectweb.asm.Opcodes.INVOKESPECIAL;
+import static org.objectweb.asm.Opcodes.NEW;
+import static org.objectweb.asm.Opcodes.PUTSTATIC;
 
-import static org.objectweb.asm.Opcodes.*;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldNode;
+import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.MethodNode;
 
 public abstract class RollingModeEnumAdder {
     // ~/.jdks/openjdk-17.0.2/bin/javap -v -p out.class
@@ -38,7 +53,7 @@ public abstract class RollingModeEnumAdder {
                  */
                 int count = 3;
                 AbstractInsnNode[] end = new AbstractInsnNode[count];
-                for (int i = count-1; i >= 0; i--) {
+                for (int i = count - 1; i >= 0; i--) {
                     AbstractInsnNode insnNode = node.instructions.getLast();
                     node.instructions.remove(insnNode);
                     end[i] = insnNode;

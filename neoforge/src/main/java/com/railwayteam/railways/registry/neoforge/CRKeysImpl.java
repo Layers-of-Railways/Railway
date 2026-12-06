@@ -18,11 +18,12 @@
 
 package com.railwayteam.railways.registry.neoforge;
 
-import net.minecraft.client.KeyMapping;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import net.minecraft.client.KeyMapping;
+
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 
 public class CRKeysImpl {
     private static final List<KeyMapping> KEYBINDS = new ArrayList<>();

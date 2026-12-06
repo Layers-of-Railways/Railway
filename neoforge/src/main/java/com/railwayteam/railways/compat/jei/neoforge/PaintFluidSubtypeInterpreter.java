@@ -18,12 +18,15 @@
 
 package com.railwayteam.railways.compat.jei.neoforge;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.painting.PaintFluid;
+
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
+
 import net.minecraftforge.fluids.FluidStack;
-import org.jetbrains.annotations.NotNull;
 
 public class PaintFluidSubtypeInterpreter implements IIngredientSubtypeInterpreter<FluidStack> {
     @Override

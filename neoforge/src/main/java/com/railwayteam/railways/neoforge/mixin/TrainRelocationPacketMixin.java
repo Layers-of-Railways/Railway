@@ -18,6 +18,14 @@
 
 package com.railwayteam.railways.neoforge.mixin;
 
+import java.util.UUID;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -26,18 +34,13 @@ import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm.RestorationTarget;
 import com.simibubi.create.content.trains.entity.TrainRelocationPacket;
 import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkEvent.Context;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.UUID;
+import net.minecraftforge.network.NetworkEvent.Context;
 
 // earlier priority to bypass OPAC protections, which freak out about there being no entity associated with the relocation
 @Mixin(value = TrainRelocationPacket.class, priority = 500)
@@ -48,9 +51,11 @@ public class TrainRelocationPacketMixin {
     @Shadow
     BlockPos pos;
 
-    @Shadow private BezierTrackPointLocation hoveredBezier;
+    @Shadow
+    private BezierTrackPointLocation hoveredBezier;
 
-    @Shadow private boolean direction;
+    @Shadow
+    private boolean direction;
 
     @Shadow
     Vec3 lookAngle;

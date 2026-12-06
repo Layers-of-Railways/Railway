@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.content.fuel.psi;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import com.railwayteam.railways.mixin.AccessorPortableStorageInterfaceBlockEntity;
 import com.railwayteam.railways.registry.neoforge.CRBlockEntitiesImpl;
-import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.foundation.advancement.AdvancementBehaviour;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.block.WrenchableDirectionalBlock;
+
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,8 +40,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
-import javax.annotation.ParametersAreNonnullByDefault;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -64,7 +64,7 @@ public class PortableFuelInterfaceBlock extends WrenchableDirectionalBlock imple
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction direction = context.getNearestLookingDirection();
         if (context.getPlayer() != null && context.getPlayer()
-                .isSteppingCarefully())
+            .isSteppingCarefully())
             direction = direction.getOpposite();
         return defaultBlockState().setValue(FACING, direction.getOpposite());
     }
@@ -82,7 +82,7 @@ public class PortableFuelInterfaceBlock extends WrenchableDirectionalBlock imple
     @Override
     public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos) {
         return getBlockEntityOptional(worldIn, pos).map(be -> ((AccessorPortableStorageInterfaceBlockEntity) be).railways$isConnected() ? 15 : 0)
-                .orElse(0);
+            .orElse(0);
     }
 
     @Override

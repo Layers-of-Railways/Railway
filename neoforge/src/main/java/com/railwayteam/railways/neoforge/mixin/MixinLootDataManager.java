@@ -1,17 +1,19 @@
 package com.railwayteam.railways.neoforge.mixin;
 
-import com.google.gson.JsonElement;
-import com.railwayteam.railways.compat.tracks.TrackCompatUtils;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.world.level.storage.loot.LootDataManager;
-import net.minecraft.world.level.storage.loot.LootDataType;
+import java.util.Map;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.Map;
+import com.google.gson.JsonElement;
+import com.railwayteam.railways.compat.tracks.TrackCompatUtils;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.level.storage.loot.LootDataManager;
+import net.minecraft.world.level.storage.loot.LootDataType;
 
 @Mixin(LootDataManager.class)
 public class MixinLootDataManager {

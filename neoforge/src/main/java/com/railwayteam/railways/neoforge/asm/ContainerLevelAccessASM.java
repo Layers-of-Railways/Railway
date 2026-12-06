@@ -18,11 +18,20 @@
 
 package com.railwayteam.railways.neoforge.asm;
 
-import cpw.mods.modlauncher.api.INameMappingService;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.Opcodes;
-import org.objectweb.asm.tree.*;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.JumpInsnNode;
+import org.objectweb.asm.tree.LabelNode;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.VarInsnNode;
+
+import cpw.mods.modlauncher.api.INameMappingService;
+
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 /*
  * What this does is
@@ -53,11 +62,11 @@ public class ContainerLevelAccessASM {
 
                 // Call createNewGuiContraptionWorld method
                 newInstructions.add(new MethodInsnNode(
-                        Opcodes.INVOKESTATIC,
-                        "com/railwayteam/railways/content/moving_bes/GuiBlockUtils",
-                        "createNewGuiContraptionWorld",
-                        "(Lnet/minecraft/world/level/Level;)Lcom/railwayteam/railways/content/moving_bes/GuiBlockLevelAccess;",
-                        false
+                    Opcodes.INVOKESTATIC,
+                    "com/railwayteam/railways/content/moving_bes/GuiBlockUtils",
+                    "createNewGuiContraptionWorld",
+                    "(Lnet/minecraft/world/level/Level;)Lcom/railwayteam/railways/content/moving_bes/GuiBlockLevelAccess;",
+                    false
                 ));
 
                 // Add DUP

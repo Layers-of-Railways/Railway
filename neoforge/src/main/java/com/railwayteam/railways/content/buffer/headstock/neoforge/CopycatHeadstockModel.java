@@ -18,6 +18,18 @@
 
 package com.railwayteam.railways.content.buffer.headstock.neoforge;
 
+import static com.railwayteam.railways.content.buffer.BufferModelUtils.getSwapper;
+import static com.simibubi.create.content.decoration.copycat.CopycatModel.getModelOf;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.content.buffer.IDyedBuffer;
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBlock;
@@ -29,6 +41,7 @@ import com.simibubi.create.content.decoration.copycat.CopycatSpecialCases;
 import com.simibubi.create.content.decoration.copycat.FilteredBlockAndTintGetter;
 import com.simibubi.create.foundation.model.BakedModelHelper;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
+
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.Minecraft;
@@ -53,19 +66,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.client.model.data.ModelProperty;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.function.Predicate;
-import java.util.function.UnaryOperator;
-
-import static com.railwayteam.railways.content.buffer.BufferModelUtils.getSwapper;
-import static com.simibubi.create.content.decoration.copycat.CopycatModel.getModelOf;
 
 @MethodsReturnNonnullByDefault
 public class CopycatHeadstockModel implements BakedModel {

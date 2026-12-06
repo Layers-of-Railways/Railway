@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockStateUtilsImpl {
-	public static SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, Entity entity) {
-		return state.getSoundType(level, pos, entity);
-	}
+    public static SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, Entity entity) {
+        return state.getSoundType(level, pos, entity);
+    }
 }

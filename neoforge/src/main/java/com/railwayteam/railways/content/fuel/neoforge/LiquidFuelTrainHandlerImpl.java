@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.fuel.neoforge;
 
 import com.railwayteam.railways.content.fuel.LiquidFuelTrainHandler;
 import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
+
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 

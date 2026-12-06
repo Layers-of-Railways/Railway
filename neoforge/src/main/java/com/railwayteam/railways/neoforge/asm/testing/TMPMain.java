@@ -18,15 +18,15 @@
 
 package com.railwayteam.railways.neoforge.asm.testing;
 
-import org.jetbrains.annotations.ApiStatus;
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.tree.ClassNode;
+import static com.railwayteam.railways.neoforge.asm.RollingModeEnumAdder.processRollingMode;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import static com.railwayteam.railways.neoforge.asm.RollingModeEnumAdder.processRollingMode;
+import org.jetbrains.annotations.ApiStatus;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.tree.ClassNode;
 
 /*
 This class is just for testing asm transformation and should not be called during normal mod use

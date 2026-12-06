@@ -18,8 +18,12 @@
 
 package com.railwayteam.railways.content.buffer.headstock.neoforge;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.simibubi.create.content.decoration.copycat.CopycatModel;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
+
 import net.createmod.catnip.render.SpriteShiftEntry;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -28,10 +32,8 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.model.data.ModelData;
 
-import java.util.ArrayList;
-import java.util.List;
+import net.minecraftforge.client.model.data.ModelData;
 
 public class CopycatHeadstockBarsModel extends CopycatModel {
     public CopycatHeadstockBarsModel(BakedModel originalModel) {
@@ -71,9 +73,9 @@ public class CopycatHeadstockBarsModel extends CopycatModel {
             int[] vertexData = newQuad.getVertices();
             for (int vertex = 0; vertex < 4; vertex++) {
                 BakedQuadHelper.setU(vertexData, vertex, targetSprite
-                        .getU(SpriteShiftEntry.getUnInterpolatedU(original, BakedQuadHelper.getU(vertexData, vertex))));
+                    .getU(SpriteShiftEntry.getUnInterpolatedU(original, BakedQuadHelper.getU(vertexData, vertex))));
                 BakedQuadHelper.setV(vertexData, vertex, targetSprite
-                        .getV(SpriteShiftEntry.getUnInterpolatedV(original, BakedQuadHelper.getV(vertexData, vertex))));
+                    .getV(SpriteShiftEntry.getUnInterpolatedV(original, BakedQuadHelper.getV(vertexData, vertex))));
             }
             quads.add(newQuad);
         }

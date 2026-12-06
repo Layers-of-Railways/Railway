@@ -18,13 +18,16 @@
 
 package com.railwayteam.railways.content.palettes.painting.neoforge;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.palettes.painting.EmptyPaintPitcherItem;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import org.jetbrains.annotations.Nullable;
 
 @ImplClass
 public class EmptyPaintPitcherItemImpl extends EmptyPaintPitcherItem {

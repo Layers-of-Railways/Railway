@@ -18,15 +18,17 @@
 
 package com.railwayteam.railways.config.neoforge;
 
+import java.util.Map;
+
 import com.railwayteam.railways.config.CRConfigs;
+
 import net.createmod.catnip.config.ConfigBase;
+
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
-
-import java.util.Map;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class CRConfigsImpl {

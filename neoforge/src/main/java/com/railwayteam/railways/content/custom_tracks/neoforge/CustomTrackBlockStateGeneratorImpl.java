@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.content.custom_tracks.neoforge;
 
+import java.util.Map;
+
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.custom_tracks.CustomTrackBlockStateGenerator;
 import com.railwayteam.railways.content.custom_tracks.TransparentSegmentTrackBlock;
@@ -29,13 +31,13 @@ import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.simibubi.create.content.trains.track.TrackShape;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ModelFile;
-
-import java.util.Map;
 
 @ImplClass
 public class CustomTrackBlockStateGeneratorImpl extends CustomTrackBlockStateGenerator {

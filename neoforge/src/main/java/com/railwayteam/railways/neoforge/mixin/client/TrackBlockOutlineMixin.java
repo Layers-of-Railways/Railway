@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.neoforge.mixin.client;
 
-import com.railwayteam.railways.content.custom_tracks.monorail.CustomTrackBlockOutline;
-import com.simibubi.create.content.trains.track.TrackBlockOutline;
-import net.minecraftforge.client.event.RenderHighlightEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import com.railwayteam.railways.content.custom_tracks.monorail.CustomTrackBlockOutline;
+import com.simibubi.create.content.trains.track.TrackBlockOutline;
+
+import net.minecraftforge.client.event.RenderHighlightEvent;
 
 @Mixin(TrackBlockOutline.class)
 public class TrackBlockOutlineMixin {

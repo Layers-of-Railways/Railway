@@ -18,13 +18,16 @@
 
 package com.railwayteam.railways.neoforge.mixin.self;
 
-import com.railwayteam.railways.content.palettes.boiler.BoilerBlock;
-import com.simibubi.create.foundation.block.render.ReducedDestroyEffects;
-import net.minecraft.world.level.block.Block;
-import net.minecraftforge.client.extensions.common.IClientBlockExtensions;
+import java.util.function.Consumer;
+
 import org.spongepowered.asm.mixin.Mixin;
 
-import java.util.function.Consumer;
+import com.railwayteam.railways.content.palettes.boiler.BoilerBlock;
+import com.simibubi.create.foundation.block.render.ReducedDestroyEffects;
+
+import net.minecraft.world.level.block.Block;
+
+import net.minecraftforge.client.extensions.common.IClientBlockExtensions;
 
 @Mixin(BoilerBlock.class)
 public class BoilerBlockMixin extends Block {

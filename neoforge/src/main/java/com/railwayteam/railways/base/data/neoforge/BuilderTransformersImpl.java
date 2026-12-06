@@ -18,16 +18,27 @@
 
 package com.railwayteam.railways.base.data.neoforge;
 
+import static com.railwayteam.railways.base.data.BuilderTransformers.sharedBogey;
+import static com.railwayteam.railways.content.conductor.vent.VentBlock.CONDUCTOR_VISIBLE;
+import static com.railwayteam.railways.util.TextUtils.join;
+import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
+import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
+
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.buffer.MonoTrackBufferBlock;
 import com.railwayteam.railways.content.buffer.TrackBufferBlock;
-import com.railwayteam.railways.content.buffer.neoforge.BufferModel;
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBarsBlock;
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBlock;
 import com.railwayteam.railways.content.buffer.headstock.HeadstockBlock;
 import com.railwayteam.railways.content.buffer.headstock.neoforge.CopycatHeadstockBarsModel;
 import com.railwayteam.railways.content.buffer.headstock.neoforge.CopycatHeadstockModel;
+import com.railwayteam.railways.content.buffer.neoforge.BufferModel;
 import com.railwayteam.railways.content.buffer.single_deco.GenericDyeableSingleBufferBlock;
 import com.railwayteam.railways.content.buffer.single_deco.LinkPinBlock;
 import com.railwayteam.railways.content.conductor.vent.VentBlock;
@@ -56,7 +67,6 @@ import com.railwayteam.railways.content.smokestack.block.AbstractSmokeStackBlock
 import com.railwayteam.railways.content.smokestack.block.SmokeStackBlock;
 import com.railwayteam.railways.content.smokestack.block.StyledSmokeStackBlock;
 import com.railwayteam.railways.content.smokestack.block.diesel.DieselSmokeStackBlock;
-import com.railwayteam.railways.content.smokestack.block.variable.VariableSmokeStackBlock;
 import com.railwayteam.railways.content.smokestack.block.variable.VariableStack;
 import com.railwayteam.railways.content.smokestack.block.variable.VariableStackPart;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock;
@@ -81,6 +91,7 @@ import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.client.renderer.RenderType;
@@ -102,19 +113,10 @@ import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.material.MapColor;
+
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.function.BiConsumer;
-import java.util.function.Function;
-
-import static com.railwayteam.railways.base.data.BuilderTransformers.sharedBogey;
-import static com.railwayteam.railways.content.conductor.vent.VentBlock.CONDUCTOR_VISIBLE;
-import static com.railwayteam.railways.util.TextUtils.join;
-import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
-import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 
 @ImplClass
 public class BuilderTransformersImpl {
@@ -310,7 +312,7 @@ public class BuilderTransformersImpl {
                 .tag(CRTags.AllBlockTags.LOCOMETAL.tag);
             if (type != null)
                 out = out.blockstate((c, p) -> p.simpleBlock(c.get(), p.models().cubeAll(
-                    "block/palettes/"+TextUtils.prefixToFolder(c.getName(), color.getSerializedName()), p.modLoc("block/palettes/" + color.getSerializedName() + "/" + type)
+                    "block/palettes/" + TextUtils.prefixToFolder(c.getName(), color.getSerializedName()), p.modLoc("block/palettes/" + color.getSerializedName() + "/" + type)
                 )));
             return out;
         };
@@ -319,7 +321,7 @@ public class BuilderTransformersImpl {
     public static <B extends RotatedPillarBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> locoMetalPillar(PalettesColor color) {
         return b -> b.transform(locoMetalBase(color, null))
             .blockstate((c, p) -> {
-                String modelName = "block/palettes/"+TextUtils.prefixToFolder(c.getName(), color.getSerializedName());
+                String modelName = "block/palettes/" + TextUtils.prefixToFolder(c.getName(), color.getSerializedName());
                 ResourceLocation side = p.modLoc("block/palettes/" + color.getSerializedName() + "/riveted_pillar_side");
                 ResourceLocation end = p.modLoc("block/palettes/" + color.getSerializedName() + "/riveted_pillar_top");
                 p.axisBlock(c.get(),
@@ -355,7 +357,7 @@ public class BuilderTransformersImpl {
             .addLayer(() -> RenderType::cutout)
             .properties(p -> p.sound(SoundType.COPPER))
             .blockstate((c, p) -> {
-                String main = join("/", "block", "palettes", color.getSerializedName(), ladderType+"_ladder");
+                String main = join("/", "block", "palettes", color.getSerializedName(), ladderType + "_ladder");
                 String hoop = main + "_hoop";
                 p.horizontalBlock(c.get(), p.models()
                     .withExistingParent(main, Create.asResource("block/ladder"))
@@ -368,7 +370,7 @@ public class BuilderTransformersImpl {
             .item()
             .model((c, p) -> p.blockSprite(
                 c::get,
-                p.modLoc(join("/", "block", "palettes", color.getSerializedName(), ladderType+"_ladder"))
+                p.modLoc(join("/", "block", "palettes", color.getSerializedName(), ladderType + "_ladder"))
             ))
             .tag(tags)
             .build();
@@ -444,7 +446,8 @@ public class BuilderTransformersImpl {
     }
 
     public static <B extends DoorBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> locometalSlidingDoorBlockState(PalettesColor color, String type) {
-        return locometalSlidingDoorBlockState(color, type, (c, p) -> {});
+        return locometalSlidingDoorBlockState(color, type, (c, p) -> {
+        });
     }
 
     private static <B extends DoorBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> locometalSlidingDoorBlockState(PalettesColor color, String type, BiConsumer<DataGenContext<Block, B>, RegistrateBlockstateProvider> extraRegistration) {
@@ -523,7 +526,7 @@ public class BuilderTransformersImpl {
     public static <B extends RotatedPillarWindowBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> locometalWindow(PalettesColor color, CRPalettes.WindowType type) {
         return b -> b.transform(locoMetalBase(color, null))
             .blockstate((c, p) -> {
-                String modelName = "block/palettes/"+TextUtils.prefixToFolder(c.getName(), color.getSerializedName());
+                String modelName = "block/palettes/" + TextUtils.prefixToFolder(c.getName(), color.getSerializedName());
                 ResourceLocation side = p.modLoc("block/palettes/" + color.getSerializedName() + "/" + type.getTextureName());
                 ResourceLocation end = p.modLoc("block/palettes/" + color.getSerializedName() + "/" + type.getTextureName());
                 axisBlock(p, c.get(),
@@ -643,7 +646,7 @@ public class BuilderTransformersImpl {
             .blockstate((c, p) -> p.getVariantBuilder(c.get())
                 .forAllStates(state -> ConfiguredModel.builder()
                     .modelFile(p.models()
-                        .getExistingFile(p.modLoc("block/buffer/headstock/copycat_headstock_bars"+
+                        .getExistingFile(p.modLoc("block/buffer/headstock/copycat_headstock_bars" +
                             (state.getValue(CopycatHeadstockBarsBlock.UPSIDE_DOWN) ? "_upside_down" : "")
                         ))
                     )

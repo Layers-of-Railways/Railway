@@ -18,26 +18,34 @@
 
 package com.railwayteam.railways.neoforge.mixin;
 
-import com.railwayteam.railways.mixin_interfaces.ItemStackDuck;
-import net.minecraft.core.Holder;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 
+import com.railwayteam.railways.mixin_interfaces.ItemStackDuck;
+
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import net.minecraftforge.registries.ForgeRegistries;
+
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin implements ItemStackDuck {
     @Mutable
-    @Shadow @Final private @Nullable Item item;
+    @Shadow
+    @Final
+    private @Nullable Item item;
 
     @Mutable
-    @Shadow @Final private Holder.Reference<Item> delegate;
+    @Shadow
+    @Final
+    private Holder.Reference<Item> delegate;
 
-    @Shadow protected abstract void forgeInit();
+    @Shadow
+    protected abstract void forgeInit();
 
     @Override
     public void railways$setItem(Item item) {

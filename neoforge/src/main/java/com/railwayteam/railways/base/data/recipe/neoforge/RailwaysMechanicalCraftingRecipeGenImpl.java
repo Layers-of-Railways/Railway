@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.base.data.recipe.neoforge;
 
+import java.util.function.Consumer;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.base.data.recipe.RailwaysMechanicalCraftingRecipeGen;
+
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeProvider;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.function.Consumer;
 
 public class RailwaysMechanicalCraftingRecipeGenImpl extends RailwaysMechanicalCraftingRecipeGen {
     protected RailwaysMechanicalCraftingRecipeGenImpl(PackOutput pPackoutput) {

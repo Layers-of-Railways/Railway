@@ -18,18 +18,21 @@
 
 package com.railwayteam.railways.multiloader.fluid.neoforge;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.serialization.Codec;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.multiloader.fluid.MultiloaderFluidStack;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
+
 import net.minecraftforge.fluids.FluidStack;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 @ImplClass
 public class MultiloaderFluidStackImpl extends MultiloaderFluidStack {
@@ -177,7 +180,7 @@ public class MultiloaderFluidStackImpl extends MultiloaderFluidStack {
 
     /**
      * Default equality comparison for a FluidStack. Same functionality as isFluidEqual().
-     *
+     * <p>
      * This is included for use in data structures.
      */
     @Override

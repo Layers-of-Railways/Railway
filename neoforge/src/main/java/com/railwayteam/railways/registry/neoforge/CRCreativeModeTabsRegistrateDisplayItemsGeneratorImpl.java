@@ -3,8 +3,10 @@ package com.railwayteam.railways.registry.neoforge;
 import com.railwayteam.railways.registry.CRCreativeModeTabs;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
+
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+
 import net.minecraftforge.registries.RegistryObject;
 
 public class CRCreativeModeTabsRegistrateDisplayItemsGeneratorImpl {

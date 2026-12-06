@@ -18,25 +18,27 @@
 
 package com.railwayteam.railways.registry.neoforge;
 
+import static com.railwayteam.railways.registry.CRItems.ITEM_CONDUCTOR_CAP;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRCreativeModeTabs.RegistrateDisplayItemsGenerator;
 import com.railwayteam.railways.registry.CRCreativeModeTabs.Tabs;
 import com.railwayteam.railways.registry.CRPalettes;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
+
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
-
-import static com.railwayteam.railways.registry.CRItems.ITEM_CONDUCTOR_CAP;
 
 @EventBusSubscriber(bus = Bus.MOD)
 public class CRCreativeModeTabsImpl {

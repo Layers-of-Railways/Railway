@@ -18,6 +18,15 @@
 
 package com.railwayteam.railways.content.fuel.tank;
 
+import static java.lang.Math.abs;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
+
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+
 import com.railwayteam.railways.content.fuel.LiquidFuelTrainHandler;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -27,6 +36,7 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 import com.simibubi.create.infrastructure.config.AllConfigs;
+
 import net.createmod.catnip.animation.LerpedFloat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,6 +47,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
@@ -45,14 +56,6 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
-
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import java.util.List;
-import java.util.Objects;
-import java.util.function.Consumer;
-
-import static java.lang.Math.abs;
 
 public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, IMultiBlockEntityContainer.Fluid {
 
@@ -137,7 +140,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
     @Override
     public boolean isController() {
         return controller == null || worldPosition.getX() == controller.getX()
-                && worldPosition.getY() == controller.getY() && worldPosition.getZ() == controller.getZ();
+            && worldPosition.getY() == controller.getY() && worldPosition.getZ() == controller.getZ();
     }
 
     @Override
@@ -158,7 +161,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
             return;
 
         FluidType attributes = newFluidStack.getFluid()
-                .getFluidType();
+            .getFluidType();
         int luminosity = (int) (attributes.getLightLevel(newFluidStack) / 1.2f);
         boolean reversed = attributes.isLighterThanAir();
         int maxY = (int) ((getFillState() * height) + 1);
@@ -174,7 +177,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
                     if (tankAt == null)
                         continue;
                     level.updateNeighbourForOutputSignal(pos, tankAt.getBlockState()
-                            .getBlock());
+                        .getBlock());
                     if (tankAt.luminosity == actualLuminosity)
                         continue;
                     tankAt.setLuminosity(actualLuminosity);
@@ -190,7 +193,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
         if (isVirtual()) {
             if (fluidLevel == null)
                 fluidLevel = LerpedFloat.linear()
-                        .startWithValue(getFillState());
+                    .startWithValue(getFillState());
             fluidLevel.chase(getFillState(), .5f, LerpedFloat.Chaser.EXP);
         }
     }
@@ -290,7 +293,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
                         // SIZE 2: Every tank has a corner window
                         if (width == 2)
                             shape = xOffset == 0 ? zOffset == 0 ? FuelTankBlock.Shape.WINDOW_NW : FuelTankBlock.Shape.WINDOW_SW
-                                    : zOffset == 0 ? FuelTankBlock.Shape.WINDOW_NE : FuelTankBlock.Shape.WINDOW_SE;
+                                : zOffset == 0 ? FuelTankBlock.Shape.WINDOW_NE : FuelTankBlock.Shape.WINDOW_SE;
                         // SIZE 3: Tanks in the center have a window
                         if (width == 3 && abs(abs(xOffset) - abs(zOffset)) == 1)
                             shape = FuelTankBlock.Shape.WINDOW;
@@ -298,8 +301,8 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
                     level.setBlock(pos, blockState.setValue(FuelTankBlock.SHAPE, shape), 22);
                     level.getChunkSource()
-                            .getLightEngine()
-                            .checkBlock(pos);
+                        .getLightEngine()
+                        .checkBlock(pos);
                 }
             }
         }
@@ -325,7 +328,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
     private IFluidHandler handlerForCapability() {
         return isController() ? tankInventory
-                : getControllerBE() != null ? getControllerBE().handlerForCapability() : new FluidTank(0);
+            : getControllerBE() != null ? getControllerBE().handlerForCapability() : new FluidTank(0);
     }
 
     @Override
@@ -347,7 +350,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
         if (controllerBE == null)
             return false;
         return containedFluidTooltip(tooltip, isPlayerSneaking,
-                controllerBE.getCapability(ForgeCapabilities.FLUID_HANDLER));
+            controllerBE.getCapability(ForgeCapabilities.FLUID_HANDLER));
     }
 
     @Override
@@ -381,7 +384,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
         if (compound.contains("ForceFluidLevel") || fluidLevel == null)
             fluidLevel = LerpedFloat.linear()
-                    .startWithValue(getFillState());
+                .startWithValue(getFillState());
 
         updateCapability = true;
 
@@ -400,13 +403,13 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
             float fillState = getFillState();
             if (compound.contains("ForceFluidLevel") || fluidLevel == null)
                 fluidLevel = LerpedFloat.linear()
-                        .startWithValue(fillState);
+                    .startWithValue(fillState);
             fluidLevel.chase(fillState, 0.5f, LerpedFloat.Chaser.EXP);
         }
         if (luminosity != prevLum && hasLevel())
             level.getChunkSource()
-                    .getLightEngine()
-                    .checkBlock(worldPosition);
+                .getLightEngine()
+                .checkBlock(worldPosition);
 
         if (compound.contains("LazySync"))
             fluidLevel.chase(fluidLevel.getChaseTarget(), 0.125f, LerpedFloat.Chaser.EXP);

@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.registry.neoforge;
 
+import java.util.function.Consumer;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.palettes.PalettesColor;
@@ -25,15 +29,14 @@ import com.railwayteam.railways.content.palettes.painting.PaintFluid;
 import com.simibubi.create.content.fluids.VirtualFluid;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.FluidEntry;
+
 import net.minecraft.resources.ResourceLocation;
+
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.function.Consumer;
 
 @ImplClass
 public class CRFluidsImpl {
@@ -46,7 +49,8 @@ public class CRFluidsImpl {
     }
 
     @OnlyIn(Dist.CLIENT)
-    public static void initRendering() {}
+    public static void initRendering() {
+    }
 
     private static class PaintFluidType extends FluidType {
         private final ResourceLocation stillTexture;
