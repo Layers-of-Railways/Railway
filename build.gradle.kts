@@ -442,7 +442,7 @@ fun Project.setupRepositories() {
         mavenCentral()
         maven("https://maven.createmod.net") // Create, Ponder, Flywheel
         maven("https://maven.ithundxr.dev/snapshots") // Registrate
-        maven("https://maven.neoforged.net") // NeoForge
+        maven("https://maven.neoforged.net/releases") // NeoForge
         maven("https://modmaven.dev/") // flywheel fabric
         maven("https://maven.shedaniel.me/") // Cloth Config, REI
         maven("https://maven.blamejared.com/") // JEI, Hex Casting

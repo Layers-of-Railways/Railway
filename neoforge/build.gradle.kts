@@ -16,6 +16,8 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import net.fabricmc.loom.task.RemapJarTask
+
 architectury.neoForge()
 
 loom {
@@ -65,8 +67,9 @@ dependencies {
     // Development QOL
     modLocalRuntime("dev.emi:emi-neoforge:${"emi_version"()}")
 
-    modCompileOnly("mezz.jei:jei-${"minecraft_version"()}-forge-api:${"jei_forge_version"()}")
-    modLocalRuntime("mezz.jei:jei-${"minecraft_version"()}-forge:${"jei_forge_version"()}")
+    modCompileOnly("mezz.jei:jei-${"minecraft_version"()}-common-api:${"jei_version"()}")
+    modCompileOnly("mezz.jei:jei-${"minecraft_version"()}-neoforge-api:${"jei_version"()}")
+    modLocalRuntime("mezz.jei:jei-${"minecraft_version"()}-neoforge:${"jei_version"()}")
 
     modCompileOnly("de.maxhenkel.voicechat:voicechat-api:${"voicechat_api_version"()}")
 
