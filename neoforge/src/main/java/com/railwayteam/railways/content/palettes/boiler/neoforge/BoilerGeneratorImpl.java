@@ -1,4 +1,4 @@
-package com.railwayteam.railways.content.palettes.boiler.forge;
+package com.railwayteam.railways.content.palettes.boiler.neoforge;
 
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.palettes.PalettesColor;

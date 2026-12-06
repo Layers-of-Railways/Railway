@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.multiloader.forge;
+package com.railwayteam.railways.multiloader.neoforge;
 
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;

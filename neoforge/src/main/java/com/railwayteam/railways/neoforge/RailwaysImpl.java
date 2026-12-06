@@ -16,18 +16,18 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge;
+package com.railwayteam.railways.neoforge;
 
 import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.config.forge.CRConfigsImpl;
+import com.railwayteam.railways.config.neoforge.CRConfigsImpl;
 import com.railwayteam.railways.multiloader.CommandRegistrar;
 import com.railwayteam.railways.content.fuel.tank.FuelTankBlock;
 import com.railwayteam.railways.multiloader.Env;
-import com.railwayteam.railways.registry.forge.CRBlockEntitiesImpl;
-import com.railwayteam.railways.registry.forge.CRBlocksImpl;
-import com.railwayteam.railways.registry.forge.CRCreativeModeTabsImpl;
-import com.railwayteam.railways.registry.forge.CRMountedStorageTypesImpl;
-import com.railwayteam.railways.registry.forge.CRParticleTypesParticleEntryImpl;
+import com.railwayteam.railways.registry.neoforge.CRBlockEntitiesImpl;
+import com.railwayteam.railways.registry.neoforge.CRBlocksImpl;
+import com.railwayteam.railways.registry.neoforge.CRCreativeModeTabsImpl;
+import com.railwayteam.railways.registry.neoforge.CRMountedStorageTypesImpl;
+import com.railwayteam.railways.registry.neoforge.CRParticleTypesParticleEntryImpl;
 import com.railwayteam.railways.util.Utils;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.api.contraption.BlockMovementChecks;

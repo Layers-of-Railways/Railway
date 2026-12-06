@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.asm.testing;
+package com.railwayteam.railways.neoforge.asm.testing;
 
 import org.jetbrains.annotations.ApiStatus;
 import org.objectweb.asm.ClassReader;
@@ -26,7 +26,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import static com.railwayteam.railways.forge.asm.RollingModeEnumAdder.processRollingMode;
+import static com.railwayteam.railways.neoforge.asm.RollingModeEnumAdder.processRollingMode;
 
 /*
 This class is just for testing asm transformation and should not be called during normal mod use

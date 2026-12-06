@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.conductor.vent.forge;
+package com.railwayteam.railways.content.conductor.vent.neoforge;
 
 import com.railwayteam.railways.content.conductor.ClientHandler;
 import com.railwayteam.railways.content.conductor.vent.CopycatVentModel;

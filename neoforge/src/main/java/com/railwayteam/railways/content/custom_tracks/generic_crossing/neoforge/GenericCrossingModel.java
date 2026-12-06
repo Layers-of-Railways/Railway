@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.custom_tracks.generic_crossing.forge;
+package com.railwayteam.railways.content.custom_tracks.generic_crossing.neoforge;
 
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.mixin_interfaces.IGenericCrossingTrackBE;

@@ -16,9 +16,9 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.multiloader.forge;
+package com.railwayteam.railways.multiloader.neoforge;
 
-import com.railwayteam.railways.forge.mixin.ChunkMapAccessor;
+import com.railwayteam.railways.neoforge.mixin.ChunkMapAccessor;
 import com.railwayteam.railways.multiloader.PlayerSelection;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;

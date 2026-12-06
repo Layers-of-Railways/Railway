@@ -1,4 +1,4 @@
-package com.railwayteam.railways.forge.mixin;
+package com.railwayteam.railways.neoforge.mixin;
 
 import com.google.gson.JsonElement;
 import com.railwayteam.railways.compat.tracks.TrackCompatUtils;

@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.fuel.forge;
+package com.railwayteam.railways.content.fuel.neoforge;
 
 import com.railwayteam.railways.content.fuel.LiquidFuelTrainHandler;
 import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;

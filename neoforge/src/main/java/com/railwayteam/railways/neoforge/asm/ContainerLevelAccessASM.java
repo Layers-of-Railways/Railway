@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.asm;
+package com.railwayteam.railways.neoforge.asm;
 
 import cpw.mods.modlauncher.api.INameMappingService;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;

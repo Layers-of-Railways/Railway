@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.custom_tracks.casing.forge;
+package com.railwayteam.railways.content.custom_tracks.casing.neoforge;
 
 import com.railwayteam.railways.content.custom_tracks.casing.CasingCollisionBlock;
 import net.minecraft.MethodsReturnNonnullByDefault;

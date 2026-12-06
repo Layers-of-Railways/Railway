@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.coupling.coupler.forge;
+package com.railwayteam.railways.content.coupling.coupler.neoforge;
 
 import com.railwayteam.railways.content.coupling.coupler.TrackCouplerBlock;
 import net.minecraft.core.BlockPos;

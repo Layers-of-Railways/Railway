@@ -16,18 +16,18 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.base.data.forge;
+package com.railwayteam.railways.base.data.neoforge;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.buffer.MonoTrackBufferBlock;
 import com.railwayteam.railways.content.buffer.TrackBufferBlock;
-import com.railwayteam.railways.content.buffer.forge.BufferModel;
+import com.railwayteam.railways.content.buffer.neoforge.BufferModel;
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBarsBlock;
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBlock;
 import com.railwayteam.railways.content.buffer.headstock.HeadstockBlock;
-import com.railwayteam.railways.content.buffer.headstock.forge.CopycatHeadstockBarsModel;
-import com.railwayteam.railways.content.buffer.headstock.forge.CopycatHeadstockModel;
+import com.railwayteam.railways.content.buffer.headstock.neoforge.CopycatHeadstockBarsModel;
+import com.railwayteam.railways.content.buffer.headstock.neoforge.CopycatHeadstockModel;
 import com.railwayteam.railways.content.buffer.single_deco.GenericDyeableSingleBufferBlock;
 import com.railwayteam.railways.content.buffer.single_deco.LinkPinBlock;
 import com.railwayteam.railways.content.conductor.vent.VentBlock;
@@ -40,7 +40,7 @@ import com.railwayteam.railways.content.custom_bogeys.special.monobogey.Invisibl
 import com.railwayteam.railways.content.custom_bogeys.special.monobogey.MonoBogeyBlock;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingCollisionBlock;
 import com.railwayteam.railways.content.custom_tracks.generic_crossing.GenericCrossingBlock;
-import com.railwayteam.railways.content.custom_tracks.generic_crossing.forge.GenericCrossingModel;
+import com.railwayteam.railways.content.custom_tracks.generic_crossing.neoforge.GenericCrossingModel;
 import com.railwayteam.railways.content.handcar.HandcarBlock;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.RotatedPillarWindowBlock;

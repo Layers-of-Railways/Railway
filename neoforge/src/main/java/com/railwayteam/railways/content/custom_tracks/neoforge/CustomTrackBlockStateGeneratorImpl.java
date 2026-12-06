@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.custom_tracks.forge;
+package com.railwayteam.railways.content.custom_tracks.neoforge;
 
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.custom_tracks.CustomTrackBlockStateGenerator;

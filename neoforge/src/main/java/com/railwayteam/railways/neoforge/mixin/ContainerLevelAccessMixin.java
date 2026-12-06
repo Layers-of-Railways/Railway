@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.mixin;
+package com.railwayteam.railways.neoforge.mixin;
 
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import org.spongepowered.asm.mixin.Mixin;

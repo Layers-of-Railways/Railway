@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.content.fuel.tank;
 
-import com.railwayteam.railways.registry.forge.CRBlockEntitiesImpl;
+import com.railwayteam.railways.registry.neoforge.CRBlockEntitiesImpl;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.fluids.transfer.GenericItemEmptying;

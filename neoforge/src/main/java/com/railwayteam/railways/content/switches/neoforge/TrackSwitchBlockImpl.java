@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.switches.forge;
+package com.railwayteam.railways.content.switches.neoforge;
 
 import com.railwayteam.railways.content.switches.TrackSwitchBlock;
 import net.minecraft.core.BlockPos;

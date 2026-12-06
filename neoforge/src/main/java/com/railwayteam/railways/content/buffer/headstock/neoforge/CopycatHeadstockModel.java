@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.buffer.headstock.forge;
+package com.railwayteam.railways.content.buffer.headstock.neoforge;
 
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.content.buffer.IDyedBuffer;

@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.config.forge;
+package com.railwayteam.railways.config.neoforge;
 
 import com.railwayteam.railways.config.CRConfigs;
 import net.createmod.catnip.config.ConfigBase;

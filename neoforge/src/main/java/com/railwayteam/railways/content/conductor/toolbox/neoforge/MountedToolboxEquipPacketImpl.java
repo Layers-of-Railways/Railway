@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.content.conductor.toolbox.forge;
+package com.railwayteam.railways.content.conductor.toolbox.neoforge;
 
 import com.simibubi.create.content.equipment.toolbox.ItemReturnInvWrapper;
 import com.simibubi.create.content.equipment.toolbox.ToolboxInventory;

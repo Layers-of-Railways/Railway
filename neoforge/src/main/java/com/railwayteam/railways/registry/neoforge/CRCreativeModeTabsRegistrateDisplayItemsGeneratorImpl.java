@@ -1,4 +1,4 @@
-package com.railwayteam.railways.registry.forge;
+package com.railwayteam.railways.registry.neoforge;
 
 import com.railwayteam.railways.registry.CRCreativeModeTabs;
 import com.simibubi.create.foundation.data.CreateRegistrate;

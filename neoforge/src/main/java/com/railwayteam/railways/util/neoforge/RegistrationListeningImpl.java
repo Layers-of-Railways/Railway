@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.util.forge;
+package com.railwayteam.railways.util.neoforge;
 
 import com.railwayteam.railways.util.RegistrationListening.Listener;
 import net.minecraft.resources.ResourceLocation;

@@ -16,11 +16,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.util.forge;
+package com.railwayteam.railways.util.neoforge;
 
 import com.railwayteam.railways.content.fuel.tank.FuelTankBlockEntity;
-import com.railwayteam.railways.registry.forge.CRBlocksImpl;
-import com.railwayteam.railways.registry.forge.CRMountedStorageTypesImpl;
+import com.railwayteam.railways.registry.neoforge.CRBlocksImpl;
+import com.railwayteam.railways.registry.neoforge.CRMountedStorageTypesImpl;
 import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.level.block.entity.BlockEntity;

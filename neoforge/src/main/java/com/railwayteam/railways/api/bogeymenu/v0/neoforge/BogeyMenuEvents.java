@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.api.bogeymenu.v0.forge;
+package com.railwayteam.railways.api.bogeymenu.v0.neoforge;
 
 import net.minecraftforge.eventbus.api.Event;
 

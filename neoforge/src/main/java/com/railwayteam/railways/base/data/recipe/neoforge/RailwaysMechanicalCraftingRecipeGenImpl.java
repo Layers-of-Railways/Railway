@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.base.data.recipe.forge;
+package com.railwayteam.railways.base.data.recipe.neoforge;
 
 import com.railwayteam.railways.base.data.recipe.RailwaysMechanicalCraftingRecipeGen;
 import net.minecraft.data.PackOutput;

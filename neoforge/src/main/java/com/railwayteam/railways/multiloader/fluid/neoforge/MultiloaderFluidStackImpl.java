@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.multiloader.fluid.forge;
+package com.railwayteam.railways.multiloader.fluid.neoforge;
 
 import com.mojang.serialization.Codec;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;

@@ -16,11 +16,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.events;
+package com.railwayteam.railways.neoforge.events;
 
 import com.railwayteam.railways.base.reload.ClientResourceReloadListener;
 import com.railwayteam.railways.events.ClientEvents;
-import com.railwayteam.railways.registry.forge.CRKeysImpl;
+import com.railwayteam.railways.registry.neoforge.CRKeysImpl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;

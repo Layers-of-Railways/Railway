@@ -16,10 +16,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.mixin;
+package com.railwayteam.railways.neoforge.mixin;
 
 import com.railwayteam.railways.multiloader.PacketSet;
-import com.railwayteam.railways.multiloader.forge.PacketSetImpl;
+import com.railwayteam.railways.multiloader.neoforge.PacketSetImpl;
 import net.minecraft.network.protocol.game.ServerboundCustomPayloadPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;

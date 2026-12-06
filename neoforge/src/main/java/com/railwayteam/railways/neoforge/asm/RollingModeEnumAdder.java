@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.asm;
+package com.railwayteam.railways.neoforge.asm;
 
 import org.objectweb.asm.Label;
 import org.objectweb.asm.tree.*;

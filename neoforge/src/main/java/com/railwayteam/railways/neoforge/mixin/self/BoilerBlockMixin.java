@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.mixin.self;
+package com.railwayteam.railways.neoforge.mixin.self;
 
 import com.railwayteam.railways.content.palettes.boiler.BoilerBlock;
 import com.simibubi.create.foundation.block.render.ReducedDestroyEffects;

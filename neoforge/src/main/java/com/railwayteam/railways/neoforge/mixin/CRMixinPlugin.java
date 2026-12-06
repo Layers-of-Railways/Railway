@@ -16,10 +16,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.mixin;
+package com.railwayteam.railways.neoforge.mixin;
 
-import com.railwayteam.railways.forge.asm.ContainerLevelAccessASM;
-import com.railwayteam.railways.forge.asm.RollingModeEnumAdder;
+import com.railwayteam.railways.neoforge.asm.ContainerLevelAccessASM;
+import com.railwayteam.railways.neoforge.asm.RollingModeEnumAdder;
 import com.railwayteam.railways.util.ConditionalMixinManager;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;

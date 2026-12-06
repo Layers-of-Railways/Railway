@@ -1,7 +1,7 @@
-package com.railwayteam.railways.forge;
+package com.railwayteam.railways.neoforge;
 
 import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.registry.forge.CRCreativeModeTabsImpl;
+import com.railwayteam.railways.registry.neoforge.CRCreativeModeTabsImpl;
 
 public class ModSetupImpl {
     public static void useBaseTab() {

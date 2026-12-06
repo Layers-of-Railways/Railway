@@ -1,4 +1,4 @@
-package com.railwayteam.railways.forge.mixin;
+package com.railwayteam.railways.neoforge.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.registry.CRKeys;

@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.forge.mixin.client;
+package com.railwayteam.railways.neoforge.mixin.client;
 
 import com.railwayteam.railways.content.custom_tracks.monorail.CustomTrackBlockOutline;
 import com.simibubi.create.content.trains.track.TrackBlockOutline;
