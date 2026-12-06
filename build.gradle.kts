@@ -224,29 +224,29 @@ subprojects {
             include("resourcepacks/")
         }
 
-        // Trim -build.X+mcX.XX.X from version string
-        //val createFabricVersion: String = Regex("(\\d+\\.\\d+\\.\\d+-\\w)").find("create_fabric_version"())?.value.toString()
-
-        val createForgeVersion = "create_forge_version"().split("-")[0]
-        val createForgeVersionRange = (rootProject.ext["create_forge_version_range"] as String?) ?: createForgeVersion
+        val createNeoForgeVersion = "create_neoforge_version"().split("-")[0] // cut off build number
+        val createNeoForgeUpperBounds = {
+            val parts = createNeoForgeVersion.split(".").map { it.toInt() }
+            val newMinor = parts[1] + 1
+            "${parts[0]}.$newMinor.0"
+        }()
 
         // set up properties for filling into metadata
         val properties = mapOf(
-                "version" to version,
-                "minecraft_version" to "minecraft_version"(),
-                "fabric_api_version" to "fabric_api_version"(),
-                "fabric_loader_version" to "fabric_loader_version"(),
-                "voicechat_api_version" to "voicechat_api_version"(),
-                "forge_version" to "forge_version"().split(".")[0], // only specify major version of forge
-                "create_forge_version" to createForgeVersion,
-                "create_forge_version_range" to createForgeVersionRange,
-                "create_fabric_version" to "create_fabric_version"(),
-                "create_fabric_version_range" to "create_fabric_version_range"(),
+            "version" to version,
+            "minecraft_version" to "minecraft_version"(),
+            "fabric_api_version" to "fabric_api_version"(),
+            "fabric_loader_version" to "fabric_loader_version"(),
+            "voicechat_api_version" to "voicechat_api_version"(),
+            "neoforge_version" to "neoforge_version"(),
+            "create_neoforge_version" to createNeoForgeVersion,
+            "create_neoforge_upper_bounds" to createNeoForgeUpperBounds,
+            "create_fabric_version" to "create_fabric_version"(),
         )
 
         inputs.properties(properties)
 
-        filesMatching(listOf("fabric.mod.json", "META-INF/mods.toml")) {
+        filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml")) {
             expand(properties)
         }
     }
@@ -294,7 +294,7 @@ subprojects {
             modLoaders.add("fabric")
             modLoaders.add("quilt")
         } else {
-            modLoaders.add("forge")
+            //modLoaders.add("forge")
             modLoaders.add("neoforge")
         }
 
@@ -416,9 +416,17 @@ fun <T> getValueFromAnnotation(annotation: AnnotationNode?, key: String): T? {
 tasks.register("railwaysPublish") {
     when (val platform = System.getenv("PLATFORM")) {
         "both" -> {
-            dependsOn(tasks.build, ":fabric:publish", ":forge:publish", ":common:publish", ":fabric:publishMods", ":forge:publishMods")
+            dependsOn(
+                tasks.build,
+                ":fabric:publish",
+                ":neoforge:publish",
+                ":common:publish",
+                ":fabric:publishMods",
+                ":neoforge:publishMods"
+            )
         }
-        "fabric", "forge" -> {
+
+        "fabric", "neoforge" -> {
             dependsOn("${platform}:build", "${platform}:publish", "${platform}:publishMods")
         }
     }

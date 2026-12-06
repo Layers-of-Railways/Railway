@@ -16,38 +16,48 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-architectury.forge()
+architectury.neoforge()
 
 loom {
     val common = project(":common")
     accessWidenerPath = common.loom.accessWidenerPath
 
-    forge {
-        mixinConfig("railways-common.mixins.json")
-        mixinConfig("railways.mixins.json")
+    if (findProject(":fabric") == null) {
+        runs {
+            create("datagen") {
+                data()
 
-        convertAccessWideners = true
-        extraAccessWideners.add(loom.accessWidenerPath.get().asFile.name)
+                name = "Minecraft Data"
+                programArgs("--all", "--mod", "railways")
+                programArgs("--output", common.file("src/generated/resources").absolutePath)
+                programArgs("--existing", common.file("src/main/resources").absolutePath)
+                programArgs("--existing-mod", "create")
 
-        log4jConfigs.setFrom(project(":forge").file("log4j.xml"))
+                environmentVariable("DATAGEN", "TRUE")
+            }
+        }
+    }
+
+    neoForge {
+        log4jConfigs.setFrom(project(":neoforge").file("log4j.xml"))
 
         runs.configureEach {
             // force proper color logs
             vmArg("-Dterminal.jline=true")
         }
     }
+}
 
-    runs.configureEach {
-        programArg("-mixin.config=create.mixins.json")
-    }
+tasks.named<RemapJarTask>("remapJar") {
+    atAccessWideners.add(loom.accessWidenerPath.get().asFile.name)
 }
 
 dependencies {
-    forge("net.minecraftforge:forge:${"minecraft_version"()}-${"forge_version"()}")
+    neoForge("net.neoforged:neoforge:${"neoforge_version"()}")
 
     // Create and its dependencies
     modImplementation("com.simibubi.create:create-${"minecraft_version"()}:${"create_forge_version"()}:slim") { isTransitive = false }
-    modImplementation("net.createmod.ponder:Ponder-Forge-${"minecraft_version"()}:${"ponder_version"()}")
+    modImplementation("net.createmod.ponder:ponder-forge:${"ponder_version"()}+mc${"minecraft_version"()}")
     modImplementation("com.tterrag.registrate:Registrate:${"registrate_forge_version"()}")
     modCompileOnly("dev.engine-room.flywheel:flywheel-forge-api-${"minecraft_version"()}:${"flywheel_version"()}")
     modRuntimeOnly("dev.engine-room.flywheel:flywheel-forge-${"minecraft_version"()}:${"flywheel_version"()}")
