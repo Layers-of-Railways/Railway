@@ -43,7 +43,7 @@ plugins {
     id("dev.architectury.loom") version "1.11.+" apply false
     id("me.modmuss50.mod-publish-plugin") version "2.2.0" apply false // https://github.com/modmuss50/mod-publish-plugin
     id("com.github.johnrengelman.shadow") version "8.1.1" apply false
-    id("dev.ithundxr.silk") version "0.11.15" // https://github.com/IThundxr/silk
+    id("dev.ithundxr.silk") version "0.11.+" // https://github.com/IThundxr/silk
     id("net.kyori.blossom") version "2.1.0" apply false // https://github.com/KyoriPowered/blossom
     id("org.jetbrains.gradle.plugin.idea-ext") version "1.1.8" // https://github.com/JetBrains/gradle-idea-ext-plugin
 }
@@ -114,8 +114,13 @@ subprojects {
 
     setupRepositories()
 
-    val capitalizedName =
-        project.name.replaceFirstChar { it.uppercase() }
+    val capitalizedName = {
+        if (project.name == "neoforge") {
+            "NeoForge"
+        } else {
+            project.name.replaceFirstChar { it.titlecase() }
+        }
+    }();
 
     val loom = project.extensions.getByType<LoomGradleExtensionAPI>()
     loom.apply {
@@ -436,6 +441,7 @@ fun Project.setupRepositories() {
     repositories {
         mavenCentral()
         maven("https://maven.createmod.net") // Create, Ponder, Flywheel
+        maven("https://maven.neoforged.net") // NeoForge
         maven("https://modmaven.dev/") // flywheel fabric
         maven("https://maven.shedaniel.me/") // Cloth Config, REI
         maven("https://maven.blamejared.com/") // JEI, Hex Casting
@@ -450,7 +456,7 @@ fun Project.setupRepositories() {
             }
         }
         maven("https://maven.maxhenkel.de/repository/public") // Simple Voice Chat
-        maven("https://maven.jamieswhiteshirt.com/libs-release") // Reach Entity Attributes
+        exclusiveMaven("https://maven.jamieswhiteshirt.com/libs-release", "com.jamieswhiteshirt") // Reach Entity Attributes
         exclusiveMaven("https://thedarkcolour.github.io/KotlinForForge/", "thedarkcolour") // KFF (Hex Casting dependency)
         maven("https://maven.terraformersmc.com/releases/") // Mod Menu, EMI
         maven("https://mvn.devos.one/snapshots/") // Create Fabric, Porting Lib, Forge Tags, Milk Lib, Registrate Fabric

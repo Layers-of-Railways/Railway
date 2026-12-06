@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-architectury.neoforge()
+architectury.neoForge()
 
 loom {
     val common = project(":common")
@@ -56,14 +56,14 @@ dependencies {
     neoForge("net.neoforged:neoforge:${"neoforge_version"()}")
 
     // Create and its dependencies
-    modImplementation("com.simibubi.create:create-${"minecraft_version"()}:${"create_forge_version"()}:slim") { isTransitive = false }
-    modImplementation("net.createmod.ponder:ponder-forge:${"ponder_version"()}+mc${"minecraft_version"()}")
-    modImplementation("com.tterrag.registrate:Registrate:${"registrate_forge_version"()}")
-    modCompileOnly("dev.engine-room.flywheel:flywheel-forge-api-${"minecraft_version"()}:${"flywheel_version"()}")
-    modRuntimeOnly("dev.engine-room.flywheel:flywheel-forge-${"minecraft_version"()}:${"flywheel_version"()}")
+    modImplementation("com.simibubi.create:create-${"minecraft_version"()}:${"create_neoforge_version"()}:slim") { isTransitive = false }
+    modImplementation("net.createmod.ponder:ponder-neoforge:${"ponder_version"()}+mc${"minecraft_version"()}")
+    modImplementation("com.tterrag.registrate:Registrate:${"registrate_neoforge_version"()}")
+    modCompileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${"minecraft_version"()}:${"flywheel_version"()}")
+    modRuntimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${"minecraft_version"()}:${"flywheel_version"()}")
 
     // Development QOL
-    modLocalRuntime("dev.emi:emi-forge:${"emi_version"()}")
+    modLocalRuntime("dev.emi:emi-neoforge:${"emi_version"()}")
 
     modCompileOnly("mezz.jei:jei-${"minecraft_version"()}-forge-api:${"jei_forge_version"()}")
     modLocalRuntime("mezz.jei:jei-${"minecraft_version"()}-forge:${"jei_forge_version"()}")
@@ -85,14 +85,14 @@ dependencies {
         }
         //modApi("com.github.Virtuoel:Pehkui:${pehkui_version}-${minecraft_version}-forge") // probably not needed
         modLocalRuntime("vazkii.patchouli:Patchouli:${"minecraft_version"()}-${"patchouli_version"()}")
-        modLocalRuntime("thedarkcolour:kotlinforforge:${"kotlin_for_forge_version"()}")
+        modLocalRuntime("thedarkcolour:kotlinforforge:${"kotlin_for_neoforge_version"()}")
     }
 
     if ("enable_byg"().toBoolean()) {
         modLocalRuntime("maven.modrinth:biomesyougo:${"byg_version"()}-forge")
     }
     if ("enable_byg"().toBoolean() || "enable_bop"().toBoolean()) {
-        modLocalRuntime("maven.modrinth:terrablender:${"terrablender_version_forge"()}")
+        modLocalRuntime("maven.modrinth:terrablender:${"terrablender_version_neoforge"()}")
     }
     if ("enable_bop"().toBoolean()) {
         modLocalRuntime("curse.maven:biomesoplenty-220318:${"bop_version"()}")
