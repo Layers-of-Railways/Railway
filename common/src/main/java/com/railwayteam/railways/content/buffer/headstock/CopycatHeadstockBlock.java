@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.content.buffer.headstock;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.buffer.BlockStateBlockItemGroup;
 import com.railwayteam.railways.registry.CRBlockEntities;
 import com.railwayteam.railways.registry.CRBlocks;
@@ -31,6 +35,7 @@ import com.simibubi.create.content.decoration.copycat.WaterloggedCopycatBlock;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -62,9 +67,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
-
-import javax.annotation.ParametersAreNonnullByDefault;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -184,16 +186,16 @@ public class CopycatHeadstockBlock extends WaterloggedCopycatBlock implements Bl
                     && state.getValue(UPSIDE_DOWN) == neighborState.getValue(UPSIDE_DOWN);
             if (material.skipRendering(otherMaterial, dir.getOpposite()))
                 return isOccluded(state, neighborState, dir.getOpposite());
-            
+
             OcclusionTestLevel occlusionTestLevel = new OcclusionTestLevel(level);
             occlusionTestLevel.setBlock(pos, material);
             occlusionTestLevel.setBlock(otherPos, otherMaterial);
             if (material.isSolidRender(occlusionTestLevel, pos) && otherMaterial.isSolidRender(occlusionTestLevel, otherPos))
-                if(!Block.shouldRenderFace(otherMaterial, occlusionTestLevel, pos, dir.getOpposite(), otherPos)) {
+                if (!Block.shouldRenderFace(otherMaterial, occlusionTestLevel, pos, dir.getOpposite(), otherPos)) {
                     occlusionTestLevel.clear();
                     return isOccluded(state, neighborState, dir.getOpposite());
                 }
-            
+
             occlusionTestLevel.clear();
         }
 

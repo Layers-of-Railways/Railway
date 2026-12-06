@@ -18,7 +18,12 @@
 
 package com.railwayteam.railways.content.smokestack;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.util.ShapeWrapper;
+
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -32,22 +37,24 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
-
-import javax.annotation.ParametersAreNonnullByDefault;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 public interface RotationType {
     BlockState makeDefaultState(BlockState state);
+
     void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder);
+
     @Nullable BlockState getStateForPlacement(BlockPlaceContext context, BlockState state);
 
     BlockState rotate(BlockState state, Rotation rot);
+
     BlockState mirror(BlockState state, Mirror mirror);
+
     BlockState cloneRotation(BlockState state, BlockState rotationSource);
 
     VoxelShape getShape(BlockState state, ShapeWrapper shape);
+
     int getModelYRot(BlockState state);
 
     RotationType NONE = new RotationType() {
@@ -57,7 +64,8 @@ public interface RotationType {
         }
 
         @Override
-        public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {}
+        public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        }
 
         @Override
         public BlockState getStateForPlacement(BlockPlaceContext context, BlockState state) {

@@ -20,6 +20,7 @@ package com.railwayteam.railways.mixin_interfaces;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.Direction;
@@ -55,9 +56,9 @@ public interface IHasCustomOutline {
         zDiff /= length;
 
         vb.vertex(transform.pose(), (float) (x1 / 16), (float) (y1 / 16), (float) (z1 / 16)).color(0F, 0F, 0F, 0.4F)
-                .normal(transform.normal(), xDiff, yDiff, zDiff).endVertex();
+            .normal(transform.normal(), xDiff, yDiff, zDiff).endVertex();
         vb.vertex(transform.pose(), (float) (x2 / 16), (float) (y2 / 16), (float) (z2 / 16)).color(0F, 0F, 0F, 0.4F)
-                .normal(transform.normal(), xDiff, yDiff, zDiff).endVertex();
+            .normal(transform.normal(), xDiff, yDiff, zDiff).endVertex();
     }
 
     /**

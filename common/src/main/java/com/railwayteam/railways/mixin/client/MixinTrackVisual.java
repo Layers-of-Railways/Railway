@@ -18,6 +18,21 @@
 
 package com.railwayteam.railways.mixin.client;
 
+import static com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils.casingPositions;
+import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.NARROW_GAUGE;
+import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.WIDE_GAUGE;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils;
@@ -28,8 +43,8 @@ import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlockEntity;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
 import com.simibubi.create.content.trains.track.TrackShape;
-import com.simibubi.create.content.trains.track.TrackShape;
 import com.simibubi.create.content.trains.track.TrackVisual;
+
 import dev.engine_room.flywheel.api.visual.BlockEntityVisual;
 import dev.engine_room.flywheel.api.visual.ShaderLightVisual;
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
@@ -47,20 +62,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils.casingPositions;
-import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.NARROW_GAUGE;
-import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.WIDE_GAUGE;
 
 @Mixin(value = TrackVisual.class, remap = false)
 public abstract class MixinTrackVisual extends AbstractVisual implements BlockEntityVisual<TrackBlockEntity>, ShaderLightVisual {
@@ -126,7 +127,7 @@ public abstract class MixinTrackVisual extends AbstractVisual implements BlockEn
 
         Block casingBlock = ((IHasTrackCasing) this.blockEntity).railways$getTrackCasing();
         if (casingBlock != null) {
-			BlockState state = blockEntity.getBlockState();
+            BlockState state = blockEntity.getBlockState();
 
             TrackShape shape = state.getValue(TrackBlock.SHAPE);
             if (CRBlockPartials.TRACK_CASINGS.containsKey(shape)) {
@@ -182,7 +183,7 @@ public abstract class MixinTrackVisual extends AbstractVisual implements BlockEn
                     double shiftDown = ((IHasTrackCasing) bc).railways$isAlternate() && heightDiff > 0 ? -0.25 : 0;
                     if (heightDiff / bc.getLength() <= 4 / 30d) {
                         for (Vec3 pos : casingPositions(bc)) {
-                            TransformedInstance casingInstance = CasingRenderUtils.makeCasingInstance(heightDiff==0 ? CRBlockPartials.TRACK_CASING_FLAT :
+                            TransformedInstance casingInstance = CasingRenderUtils.makeCasingInstance(heightDiff == 0 ? CRBlockPartials.TRACK_CASING_FLAT :
                                 CRBlockPartials.TRACK_CASING_FLAT_THICK, casingBlock, instancerProvider());
                             casingInstance.setTransform(ms)
                                 .translate(0, shiftDown, 0)
@@ -197,7 +198,7 @@ public abstract class MixinTrackVisual extends AbstractVisual implements BlockEn
                         for (int i = 1; i < segments.length; i++) {
                             if (i % 2 == 0) continue;
 
-                            TransformedInstance casingInstance = CasingRenderUtils.makeCasingInstance(heightDiff==0 ? CRBlockPartials.TRACK_CASING_FLAT :
+                            TransformedInstance casingInstance = CasingRenderUtils.makeCasingInstance(heightDiff == 0 ? CRBlockPartials.TRACK_CASING_FLAT :
                                 CRBlockPartials.TRACK_CASING_FLAT_THICK, casingBlock, instancerProvider());
                             casingInstance.setTransform(ms)
                                 .mul(segments.tieTransform[i])

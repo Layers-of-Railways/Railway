@@ -18,15 +18,16 @@
 
 package com.railwayteam.railways.base.datafix.fixes;
 
+import java.util.Optional;
+
 import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.DataFix;
 import com.mojang.datafixers.TypeRewriteRule;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.serialization.Dynamic;
 import com.railwayteam.railways.content.smokestack.block.variable.VariableStackPart;
-import net.minecraft.util.datafix.fixes.References;
 
-import java.util.Optional;
+import net.minecraft.util.datafix.fixes.References;
 
 public class SmokestackPartFix extends DataFix {
     private final String name;
@@ -45,7 +46,7 @@ public class SmokestackPartFix extends DataFix {
         return this.fixTypeEverywhereTyped(
             this.name,
             this.getInputSchema().getType(References.BLOCK_STATE),
-            typed -> typed.update(DSL.remainderFinder(),dynamic -> {
+            typed -> typed.update(DSL.remainderFinder(), dynamic -> {
                 Optional<String> name = dynamic.get("Name").asString().result();
                 if (name.isPresent() && name.get().equals(this.blockId)) {
                     Dynamic<?> properties = dynamic.get("Properties").orElseEmptyMap();

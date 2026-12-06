@@ -23,18 +23,19 @@ import java.lang.invoke.MethodHandles;
 @SuppressWarnings("unchecked")
 public class MethodVarHandleUtils {
     private static final MethodHandles.Lookup lookup = MethodHandles.lookup();
-    
+
     public static <T> T getStaticField(Class<?> clazz, String fieldName, Class<T> type) throws NoSuchFieldException, IllegalAccessException {
         return (T) lookup.findStaticVarHandle(clazz, fieldName, type).get();
     }
 
     public static <T> T getStaticField(Class<?> clazz, String fieldName, Class<T> type, T defaultValue) {
         T returnValue = defaultValue;
-        
+
         try {
             returnValue = getStaticField(clazz, fieldName, type);
-        } catch (NoSuchFieldException | IllegalAccessException ignored) {}
-        
+        } catch (NoSuchFieldException | IllegalAccessException ignored) {
+        }
+
         return returnValue;
     }
 }

@@ -18,6 +18,16 @@
 
 package com.railwayteam.railways.content.handcar;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.function.BiConsumer;
+
+import org.apache.commons.lang3.mutable.MutableObject;
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.mixin_interfaces.IDeployAnywayBlockItem;
 import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
@@ -48,6 +58,7 @@ import com.simibubi.create.content.trains.track.TrackBlockOutline;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
 import com.simibubi.create.content.trains.track.TrackTargetingBlockItem.OverlapResult;
 import com.simibubi.create.foundation.utility.CreateLang;
+
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.fabricmc.api.EnvType;
@@ -71,15 +82,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.Vec3;
-import org.apache.commons.lang3.mutable.MutableObject;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-import java.util.function.BiConsumer;
 
 public class HandcarItem extends BlockItem implements IDeployAnywayBlockItem {
     public HandcarItem(Block block, Properties properties) {

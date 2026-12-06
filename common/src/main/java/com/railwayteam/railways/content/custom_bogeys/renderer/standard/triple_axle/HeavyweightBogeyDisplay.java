@@ -18,11 +18,11 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.standard.triple_axle;
 
-import com.railwayteam.railways.content.custom_bogeys.renderer.standard.triple_axle.base.TripleAxleBogeyDisplay;
-import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
-
 import static com.railwayteam.railways.registry.CRBlockPartials.HEAVYWEIGHT_FRAME;
 import static com.railwayteam.railways.registry.CRBlockPartials.LONG_SHAFTED_WHEELS;
+
+import com.railwayteam.railways.content.custom_bogeys.renderer.standard.triple_axle.base.TripleAxleBogeyDisplay;
+import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 
 public class HeavyweightBogeyDisplay extends TripleAxleBogeyDisplay {
     public HeavyweightBogeyDisplay(ElementProvider<?> prov) {

@@ -19,6 +19,7 @@
 package com.railwayteam.railways.multiloader;
 
 import com.mojang.brigadier.arguments.ArgumentType;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.world.item.Item;
 

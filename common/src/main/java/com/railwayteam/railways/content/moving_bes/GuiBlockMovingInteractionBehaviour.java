@@ -21,6 +21,7 @@ package com.railwayteam.railways.content.moving_bes;
 import com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.contraptions.Contraption;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -39,9 +40,9 @@ public class GuiBlockMovingInteractionBehaviour extends MovingInteractionBehavio
         StructureTemplate.StructureBlockInfo info = contraption.getBlocks().get(localPos);
 
         info.state.use(new GuiBlockContraptionWorld(player.level, contraption, localPos),
-                player,
-                activeHand,
-                new BlockHitResult(Vec3.atCenterOf(localPos), Direction.DOWN, localPos, false)
+            player,
+            activeHand,
+            new BlockHitResult(Vec3.atCenterOf(localPos), Direction.DOWN, localPos, false)
         );
 
         return true;

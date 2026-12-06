@@ -19,6 +19,7 @@
 package com.railwayteam.railways.multiloader;
 
 import com.mojang.brigadier.CommandDispatcher;
+
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 

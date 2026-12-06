@@ -24,6 +24,7 @@ import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.events.ClientEvents;
 import com.railwayteam.railways.multiloader.S2CPacket;
 import com.railwayteam.railways.registry.CRPackets;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
@@ -33,29 +34,29 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 
 public record ModVersionPacket(String version) implements S2CPacket {
-  public ModVersionPacket(FriendlyByteBuf buf) {
-    this(buf.readUtf());
-  }
-
-  @Override
-  public void write(FriendlyByteBuf buffer) {
-    buffer.writeUtf(this.version);
-  }
-
-  @Override
-  @Environment(EnvType.CLIENT)
-  public void handle(Minecraft mc) {
-    LocalPlayer player = mc.player;
-    if (!RailwaysBuildInfo.VERSION.equals(version) && player != null) {
-      String msg = "Steam 'n' Rails version mismatch: Server is using version " + version + ", you are using version " + RailwaysBuildInfo.VERSION + ". This may cause problems.";
-      Railways.LOGGER.warn(msg);
-      player.displayClientMessage(
-              Component.literal(msg).withStyle(ChatFormatting.DARK_RED),
-              false
-      );
+    public ModVersionPacket(FriendlyByteBuf buf) {
+        this(buf.readUtf());
     }
-    boolean useDevCape = CRConfigs.client().useDevCape.get();
-    CRPackets.PACKETS.send(new ConfigureDevCapeC2SPacket(useDevCape));
-    ClientEvents.previousDevCapeSetting = useDevCape;
-  }
+
+    @Override
+    public void write(FriendlyByteBuf buffer) {
+        buffer.writeUtf(this.version);
+    }
+
+    @Override
+    @Environment(EnvType.CLIENT)
+    public void handle(Minecraft mc) {
+        LocalPlayer player = mc.player;
+        if (!RailwaysBuildInfo.VERSION.equals(version) && player != null) {
+            String msg = "Steam 'n' Rails version mismatch: Server is using version " + version + ", you are using version " + RailwaysBuildInfo.VERSION + ". This may cause problems.";
+            Railways.LOGGER.warn(msg);
+            player.displayClientMessage(
+                Component.literal(msg).withStyle(ChatFormatting.DARK_RED),
+                false
+            );
+        }
+        boolean useDevCape = CRConfigs.client().useDevCape.get();
+        CRPackets.PACKETS.send(new ConfigureDevCapeC2SPacket(useDevCape));
+        ClientEvents.previousDevCapeSetting = useDevCape;
+    }
 }

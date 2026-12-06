@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.content.cycle_menu;
 
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -27,6 +31,7 @@ import com.railwayteam.railways.mixin.client.AccessorToolboxHandlerClient;
 import com.railwayteam.railways.registry.CRKeys;
 import com.railwayteam.railways.util.client.ClientUtils;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
+
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.gui.AbstractSimiScreen;
@@ -42,9 +47,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 public class RadialTagCycleMenu extends AbstractSimiScreen {
 
@@ -105,9 +107,9 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
             double radius = -(5 * slotCount) + (10 * (1 - fade) * (1 - fade));
             double angle = slot * interSlotAngle - interSlotAngle;
             TransformStack.of(ms)
-                    .rotateZDegrees((float) angle)
-                    .translate(0, radius, 0)
-                    .rotateZDegrees((float) -angle);
+                .rotateZDegrees((float) angle)
+                .translate(0, radius, 0)
+                .rotateZDegrees((float) -angle);
             ms.translate(-12, -12, 0);
 
             boolean selected = (slot == (scrollMode ? scrollSlot : hoveredSlot));

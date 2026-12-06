@@ -18,11 +18,20 @@
 
 package com.railwayteam.railways.registry.commands;
 
+import static com.railwayteam.railways.content.palettes.boiler.BoilerBlock.HORIZONTAL_AXIS;
+import static com.railwayteam.railways.content.palettes.smokebox.PalettesSmokeboxBlock.FACING;
+import static com.railwayteam.railways.util.BlockStateUtils.blockWithProperties;
+import static net.minecraft.world.level.block.RotatedPillarBlock.AXIS;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.registry.CRPalettes;
 import com.railwayteam.railways.registry.CRPalettes.Styles;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -45,13 +54,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import static com.railwayteam.railways.content.palettes.boiler.BoilerBlock.HORIZONTAL_AXIS;
-import static com.railwayteam.railways.content.palettes.smokebox.PalettesSmokeboxBlock.FACING;
-import static com.railwayteam.railways.util.BlockStateUtils.blockWithProperties;
-import static net.minecraft.world.level.block.RotatedPillarBlock.AXIS;
 
 public class PalettesDemoCommand {
     @SuppressWarnings("OptionalGetWithoutIsPresent")

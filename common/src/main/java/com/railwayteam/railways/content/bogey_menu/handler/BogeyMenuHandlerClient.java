@@ -18,6 +18,15 @@
 
 package com.railwayteam.railways.content.bogey_menu.handler;
 
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.api.bogeymenu.v0.entry.BogeyEntry;
 import com.railwayteam.railways.registry.CRBogeyStyles;
@@ -27,6 +36,7 @@ import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.simibubi.create.foundation.gui.widget.Indicator;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
@@ -35,14 +45,6 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 
 public class BogeyMenuHandlerClient {
@@ -87,6 +89,7 @@ public class BogeyMenuHandlerClient {
 
     /**
      * Prefer using {@link #addFavorite} and {@link #removeFavorite} for those operations
+     *
      * @return a list of favorited bogey styles
      */
     @NotNull
@@ -161,7 +164,7 @@ public class BogeyMenuHandlerClient {
     }
 
     public static List<Pair<BogeyStyle, BogeySize>> getRenderCycle(BogeyStyle style) {
-         return CACHED_RENDER_CYCLES.computeIfAbsent(style, (s) -> {
+        return CACHED_RENDER_CYCLES.computeIfAbsent(style, (s) -> {
             List<Pair<BogeyStyle, BogeySize>> cycle = new ArrayList<>();
             for (BogeySize size : style.validSizes()) {
                 cycle.add(Pair.of(style, size));
@@ -178,10 +181,10 @@ public class BogeyMenuHandlerClient {
     }
 
     public static Indicator.State[] getTrackCompat(BogeyEntry bogeyEntry) {
-        return CACHED_COMPATS.computeIfAbsent(bogeyEntry, (k) -> new Indicator.State[] {
-                styleFits(bogeyEntry, CRTrackMaterials.CRTrackType.NARROW_GAUGE),
-                styleFits(bogeyEntry, TrackMaterial.TrackType.STANDARD),
-                styleFits(bogeyEntry, CRTrackMaterials.CRTrackType.WIDE_GAUGE)
+        return CACHED_COMPATS.computeIfAbsent(bogeyEntry, (k) -> new Indicator.State[]{
+            styleFits(bogeyEntry, CRTrackMaterials.CRTrackType.NARROW_GAUGE),
+            styleFits(bogeyEntry, TrackMaterial.TrackType.STANDARD),
+            styleFits(bogeyEntry, CRTrackMaterials.CRTrackType.WIDE_GAUGE)
         });
     }
 

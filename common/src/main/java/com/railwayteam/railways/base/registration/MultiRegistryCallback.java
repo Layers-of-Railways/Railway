@@ -18,26 +18,29 @@
 
 package com.railwayteam.railways.base.registration;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.railwayteam.railways.Railways;
 import com.tterrag.registrate.AbstractRegistrate;
+
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.Nullable;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.BiConsumer;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public final class MultiRegistryCallback<A, B> {
-    private static final Logger LOGGER = LoggerFactory.getLogger(Railways.ID_NAME+"/MultiRegistryCallback");
+    private static final Logger LOGGER = LoggerFactory.getLogger(Railways.ID_NAME + "/MultiRegistryCallback");
 
     private static int TODO_COUNT = 0;
     private static boolean MAY_RUN_FINALIZERS = false;
@@ -70,8 +73,8 @@ public final class MultiRegistryCallback<A, B> {
         this.idB = idB;
         this.callback = callback;
 
-        assert(registrateA.getModid().equals(idA.getNamespace())) : "Must pass correct registrate for idA";
-        assert(registrateB.getModid().equals(idB.getNamespace())) : "Must pass correct registrate for idB";
+        assert (registrateA.getModid().equals(idA.getNamespace())) : "Must pass correct registrate for idA";
+        assert (registrateB.getModid().equals(idB.getNamespace())) : "Must pass correct registrate for idB";
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -165,6 +168,7 @@ public final class MultiRegistryCallback<A, B> {
 
     /**
      * Add a finalizer to run after all MultiRegistryCallbacks are created.
+     *
      * @param finalizer callback to run
      */
     public static void addFinalizer(Runnable finalizer) {

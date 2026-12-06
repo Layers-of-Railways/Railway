@@ -18,11 +18,19 @@
 
 package com.railwayteam.railways.content.conductor.vent;
 
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.Set;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.registry.CRShapes;
 import com.simibubi.create.content.decoration.copycat.CopycatBlock;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,15 +51,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
 
 public abstract class VentBlock extends CopycatBlock implements IWrenchable {
     public static final BooleanProperty CONDUCTOR_VISIBLE = BooleanProperty.create("conductor_visible");
+
     protected VentBlock(Properties pProperties) {
         super(pProperties);
         registerDefaultState(defaultBlockState().setValue(CONDUCTOR_VISIBLE, false));
@@ -93,7 +96,8 @@ public abstract class VentBlock extends CopycatBlock implements IWrenchable {
         BlockPos.MutableBlockPos end = start.mutable();
 
         int panic = CRConfigs.server().conductors.maxVentLength.get();
-        Outer: while (true) {
+        Outer:
+        while (true) {
             if (panic-- < 0) {
                 return Optional.empty();
             }

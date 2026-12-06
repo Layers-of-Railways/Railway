@@ -18,12 +18,13 @@
 
 package com.railwayteam.railways.content.custom_tracks.gen_template;
 
-import com.simibubi.create.content.trains.track.TrackShape;
-import org.jetbrains.annotations.Unmodifiable;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
+
+import org.jetbrains.annotations.Unmodifiable;
+
+import com.simibubi.create.content.trains.track.TrackShape;
 
 public enum TextureMaps {
     STANDARD((shape, textureMap) -> {

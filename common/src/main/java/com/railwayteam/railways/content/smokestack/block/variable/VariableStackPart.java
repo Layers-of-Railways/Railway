@@ -18,9 +18,10 @@
 
 package com.railwayteam.railways.content.smokestack.block.variable;
 
+import org.jetbrains.annotations.NotNull;
+
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import org.jetbrains.annotations.NotNull;
 
 public enum VariableStackPart implements StringRepresentable {
     SINGLE("single", true, false),
@@ -69,8 +70,7 @@ public enum VariableStackPart implements StringRepresentable {
 
     public enum Type {
         STANDARD(VariableSmokeStackBlock.PART, VariableStackPart.SINGLE, ""),
-        NO_HALF(VariableSmokeStackBlock.PART_NO_HALF, VariableStackPart.DOUBLE, "_double")
-        ;
+        NO_HALF(VariableSmokeStackBlock.PART_NO_HALF, VariableStackPart.DOUBLE, "_double");
 
         public final EnumProperty<VariableStackPart> property;
         public final VariableStackPart defaultPart;

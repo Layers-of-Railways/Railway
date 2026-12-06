@@ -18,9 +18,9 @@
 
 package com.railwayteam.railways.base.datafix;
 
-import com.mojang.datafixers.DSL.TypeReference;
-
 import java.util.Locale;
+
+import com.mojang.datafixers.DSL.TypeReference;
 
 public enum CRReferences implements TypeReference {
     SAVED_DATA_CREATE_TRACKS,

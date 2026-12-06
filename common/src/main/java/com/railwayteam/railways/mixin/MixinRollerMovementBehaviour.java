@@ -18,6 +18,18 @@
 
 package com.railwayteam.railways.mixin;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -32,26 +44,20 @@ import com.simibubi.create.content.trains.track.BezierConnection;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlockEntity;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
 
 @Mixin(RollerMovementBehaviour.class)
 public abstract class MixinRollerMovementBehaviour {
-    @Shadow protected abstract BlockState getStateToPaveWith(MovementContext context);
+    @Shadow
+    protected abstract BlockState getStateToPaveWith(MovementContext context);
 
-    @Shadow @Nullable protected abstract PaveTask createHeightProfileForTracks(MovementContext context);
+    @Shadow
+    @Nullable
+    protected abstract PaveTask createHeightProfileForTracks(MovementContext context);
 
     @Unique
     private final List<BlockPos> railways$trackPositions = new ArrayList<>();
@@ -101,7 +107,7 @@ public abstract class MixinRollerMovementBehaviour {
 
     @WrapOperation(method = "createHeightProfileForTracks", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/contraptions/actors/roller/PaveTask;put(IIF)V"), remap = false)
     private void setUpsideDown(PaveTask instance, int x, int z, float y, Operation<Void> original, @Local(name = "point") TravellingPoint point) {
-        if(point.upsideDown)
+        if (point.upsideDown)
             y -= 2;
 
         original.call(instance, x, z, y);

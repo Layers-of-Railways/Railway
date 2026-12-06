@@ -18,6 +18,20 @@
 
 package com.railwayteam.railways.content.switches;
 
+import static com.railwayteam.railways.content.switches.TrackSwitchBlock.LOCKED;
+import static java.util.stream.Collectors.toSet;
+import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock.SwitchConstraint;
@@ -39,6 +53,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.INamedIconOptions;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 import com.simibubi.create.foundation.gui.AllIcons;
+
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.animation.LerpedFloat;
@@ -59,19 +74,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-
-import static com.railwayteam.railways.content.switches.TrackSwitchBlock.LOCKED;
-import static java.util.stream.Collectors.toSet;
-import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
 
 
 public class TrackSwitchBlockEntity extends SmartBlockEntity implements TransformableBlockEntity, IHaveGoggleInformation {
@@ -92,7 +94,8 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
         this.state = state;
     }
 
-    public record PonderData(Vec3 basePos, @Nullable Vec3 leftBranch, @Nullable Vec3 straightBranch, @Nullable Vec3 rightBranch) {
+    public record PonderData(Vec3 basePos, @Nullable Vec3 leftBranch, @Nullable Vec3 straightBranch,
+                             @Nullable Vec3 rightBranch) {
         Map<SwitchState, Vec3> getBranches() {
             Map<SwitchState, Vec3> branches = new HashMap<>();
             if (leftBranch != null)
@@ -104,13 +107,13 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
             return branches;
         }
     }
+
     @ApiStatus.Internal
     public @Nullable PonderData ponderData;
 
     enum AutoMode implements INamedIconOptions {
         MANUAL_ONLY(CRIcons.I_SWITCH_MANUAL),
-        AUTO(CRIcons.I_SWITCH_AUTO)
-        ;
+        AUTO(CRIcons.I_SWITCH_AUTO);
 
         private final String translationKey;
         private final AllIcons icon;
@@ -147,7 +150,7 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
         behaviours.add(edgePoint = new TrackTargetingBehaviour<>(this, CREdgePointTypes.SWITCH));
         if (isAutomatic()) {
             autoMode = new ScrollOptionBehaviour<>(AutoMode.class, Component.translatable("railways.switch.auto_mode"),
-                    this, new ValueBoxTransform() {
+                this, new ValueBoxTransform() {
                 @Override
                 public Vec3 getLocalOffset(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
                     Vec3 base = new Vec3(12 / 16.0, 4.5 / 16.0, 4 / 16.0);
@@ -158,8 +161,8 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
                 @Override
                 public void rotate(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, PoseStack ms) {
                     TransformStack.of(ms)
-                            .rotateY(AngleHelper.horizontalAngle(blockState.getValue(FACING)) - 90)
-                            .rotateX(90);
+                        .rotateY(AngleHelper.horizontalAngle(blockState.getValue(FACING)) - 90)
+                        .rotateX(90);
                 }
 
                 @Override
@@ -256,13 +259,13 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
             }
         } else if (sw.hasStraightExit() && sw.hasLeftExit()) {
             return isNormal() ? CRBlockPartials.SWITCH_LEFT_STRAIGHT
-                    : CRBlockPartials.SWITCH_LEFT_TURN;
+                : CRBlockPartials.SWITCH_LEFT_TURN;
         } else if (sw.hasStraightExit() && sw.hasRightExit()) {
             return isNormal() ? CRBlockPartials.SWITCH_RIGHT_STRAIGHT
-                    : CRBlockPartials.SWITCH_RIGHT_TURN;
+                : CRBlockPartials.SWITCH_RIGHT_TURN;
         } else if (sw.hasLeftExit() && sw.hasRightExit()) {
             return isReverseLeft() ? CRBlockPartials.SWITCH_2WAY_LEFT
-                    : CRBlockPartials.SWITCH_2WAY_RIGHT;
+                : CRBlockPartials.SWITCH_2WAY_RIGHT;
         }
 
         return CRBlockPartials.SWITCH_NONE;
@@ -279,20 +282,20 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
             return;
         TrackGraph graph = loc.graph;
         TrackEdge edge = graph
-                .getConnectionsFrom(graph.locateNode(loc.edge.getFirst()))
-                .get(graph.locateNode(loc.edge.getSecond()));
+            .getConnectionsFrom(graph.locateNode(loc.edge.getFirst()))
+            .get(graph.locateNode(loc.edge.getSecond()));
         if (edge == null) return;
 
         Set<TrackNodeLocation> exits = graph.getConnectionsFrom(edge.node2).values()
-                .stream()
-                .filter(e -> e != edge)
-                // Edges with reversed nodes, i.e. (a, b) and (b, a)
-                .filter(e -> !e.node1.getLocation().equals(edge.node2.getLocation())
-                        || !e.node2.getLocation().equals(edge.node1.getLocation()))
-                .map(e -> e.node2.getLocation())
-                .collect(toSet());
+            .stream()
+            .filter(e -> e != edge)
+            // Edges with reversed nodes, i.e. (a, b) and (b, a)
+            .filter(e -> !e.node1.getLocation().equals(edge.node2.getLocation())
+                || !e.node2.getLocation().equals(edge.node1.getLocation()))
+            .map(e -> e.node2.getLocation())
+            .collect(toSet());
 
-        if (Math.abs(loc.position - (edge.getLength()-0.5)) > 0.5) {
+        if (Math.abs(loc.position - (edge.getLength() - 0.5)) > 0.5) {
             exits = Set.of();
         }
 
@@ -307,11 +310,11 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         b().translate("tooltip.switch.header").forGoggles(tooltip);
         b().translate("tooltip.switch.state")
-                .style(ChatFormatting.YELLOW)
-                .forGoggles(tooltip);
+            .style(ChatFormatting.YELLOW)
+            .forGoggles(tooltip);
         b().translate("switch.state." + getState().getSerializedName())
-                .style(ChatFormatting.YELLOW)
-                .forGoggles(tooltip);
+            .style(ChatFormatting.YELLOW)
+            .forGoggles(tooltip);
 
         return true;
     }
@@ -415,7 +418,7 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
     private boolean hasSignal(Direction direction) {
         if (direction != Direction.UP && direction != Direction.DOWN) {
             direction = Direction.from2DDataValue(direction.get2DDataValue()
-                    + getBlockState().getValue(FACING).get2DDataValue());
+                + getBlockState().getValue(FACING).get2DDataValue());
         }
         return getLevel() != null && getLevel().hasSignal(getBlockPos().relative(direction), direction);
     }
@@ -478,7 +481,8 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
             if (loc == null) return;
 
             sw.updateEdges(loc.graph);
-        } catch (ClassCastException ignored) {} // if we are targeting air, catch the crash
+        } catch (ClassCastException ignored) {
+        } // if we are targeting air, catch the crash
     }
 
     /*protected void followAutomaticSwitching() {
@@ -496,7 +500,8 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
             if (loc == null) return;
 
             sw.setEdgesActive(loc.graph);
-        } catch (ClassCastException ignored) {} // if we are targeting air, catch the crash
+        } catch (ClassCastException ignored) {
+        } // if we are targeting air, catch the crash
     }
 
     @Override

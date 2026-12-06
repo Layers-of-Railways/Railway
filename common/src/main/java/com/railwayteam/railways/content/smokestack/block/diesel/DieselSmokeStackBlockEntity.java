@@ -18,19 +18,20 @@
 
 package com.railwayteam.railways.content.smokestack.block.diesel;
 
+import java.util.List;
+
 import com.railwayteam.railways.content.smokestack.ISpeedNotifiable;
 import com.railwayteam.railways.content.smokestack.block.SmokeStackBlock;
 import com.simibubi.create.content.contraptions.ContraptionWorld;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
+
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.List;
 
 public class DieselSmokeStackBlockEntity extends SmartBlockEntity implements ISpeedNotifiable {
 
@@ -44,7 +45,8 @@ public class DieselSmokeStackBlockEntity extends SmartBlockEntity implements ISp
     }
 
     @Override
-    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+    }
 
     public double getRpm(float partialTicks) {
         boolean enabled = getBlockState().getValue(SmokeStackBlock.ENABLED);

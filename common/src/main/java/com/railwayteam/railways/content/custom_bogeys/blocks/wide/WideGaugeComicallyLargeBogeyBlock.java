@@ -22,6 +22,7 @@ import com.railwayteam.railways.registry.CRBogeyStyles;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
+
 import net.minecraft.world.phys.Vec3;
 
 public class WideGaugeComicallyLargeBogeyBlock extends WideGaugeBogeyBlock {

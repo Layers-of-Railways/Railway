@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.content.coupling;
 
+import static com.simibubi.create.content.redstone.displayLink.source.BoilerDisplaySource.notEnoughSpaceSingle;
+
+import java.util.List;
+
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.content.coupling.coupler.TrackCouplerBlockEntity;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
@@ -26,13 +30,10 @@ import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStat
 import com.simibubi.create.content.trains.display.FlapDisplayBlockEntity;
 import com.simibubi.create.content.trains.display.FlapDisplayLayout;
 import com.simibubi.create.content.trains.display.FlapDisplaySection;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-
-import java.util.List;
-
-import static com.simibubi.create.content.redstone.displayLink.source.BoilerDisplaySource.notEnoughSpaceSingle;
 
 
 public class TrackCouplerDisplaySource extends DisplaySource {
@@ -53,13 +54,13 @@ public class TrackCouplerDisplaySource extends DisplaySource {
             }
             case COUPLING -> {
                 return ImmutableList.of(
-                        Component.translatable("railways.display_source.coupler.coupling").append(info.frontCarriage().train.name),
-                        Component.translatable("railways.display_source.coupler.coupling.to").append(info.backCarriage().train.name)
+                    Component.translatable("railways.display_source.coupler.coupling").append(info.frontCarriage().train.name),
+                    Component.translatable("railways.display_source.coupler.coupling.to").append(info.backCarriage().train.name)
                 );
             }
             case DECOUPLING -> {
                 return ImmutableList.of(
-                        Component.translatable("railways.display_source.coupler.decoupling").append(info.frontCarriage().train.name)
+                    Component.translatable("railways.display_source.coupler.decoupling").append(info.frontCarriage().train.name)
                 );
             }
         }

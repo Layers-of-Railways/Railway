@@ -18,11 +18,17 @@
 
 package com.railwayteam.railways.base.data.recipe;
 
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.data.compat.emi.EmiRecipeDefaultsGen;
 import com.railwayteam.railways.base.data.recipe.EnumRecipeList.PalettesRecipeList;
 import com.railwayteam.railways.registry.CRPalettes.Styles;
 import com.simibubi.create.api.data.recipe.MechanicalCraftingRecipeBuilder;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.data.PackOutput;
@@ -30,10 +36,6 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.function.Supplier;
-import java.util.function.UnaryOperator;
 
 @SuppressWarnings("unused")
 public abstract class RailwaysMechanicalCraftingRecipeGen extends RailwaysRecipeProvider {
@@ -130,7 +132,6 @@ public abstract class RailwaysMechanicalCraftingRecipeGen extends RailwaysRecipe
                 path = path.replaceAll("//", "/");
             return new ResourceLocation(loc.getNamespace(), path);
         }
-
 
 
         GeneratedRecipe recipe(UnaryOperator<MechanicalCraftingRecipeBuilder> builder) {

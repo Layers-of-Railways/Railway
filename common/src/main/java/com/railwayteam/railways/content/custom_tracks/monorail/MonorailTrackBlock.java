@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.content.custom_tracks.monorail;
 
+import java.util.Objects;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerServer;
 import com.railwayteam.railways.content.custom_bogeys.special.monobogey.AbstractMonoBogeyBlock;
@@ -37,6 +41,7 @@ import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.simibubi.create.content.trains.track.TrackPropagator;
 import com.simibubi.create.content.trains.track.TrackShape;
 import com.tterrag.registrate.util.entry.BlockEntry;
+
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.data.Couple;
@@ -59,9 +64,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Objects;
 
 public class MonorailTrackBlock extends TrackBlock {
     public MonorailTrackBlock(Properties properties, TrackMaterial material) {
@@ -167,7 +169,7 @@ public class MonorailTrackBlock extends TrackBlock {
                                                PoseStack ms) {
         TransformStack.of(ms)
             .rotateCentered(AngleHelper.rad(AngleHelper.horizontalAngle(direction)), Direction.UP)
-            .translateY(14/16f);
+            .translateY(14 / 16f);
         return CRBlockPartials.MONORAIL_TRACK_ASSEMBLING_OVERLAY;
     }
 

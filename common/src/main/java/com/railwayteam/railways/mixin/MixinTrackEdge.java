@@ -18,13 +18,14 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.railwayteam.railways.mixin_interfaces.ISwitchDisabledEdge;
-import com.railwayteam.railways.util.MixinVariables;
-import com.simibubi.create.content.trains.graph.TrackEdge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import com.railwayteam.railways.mixin_interfaces.ISwitchDisabledEdge;
+import com.railwayteam.railways.util.MixinVariables;
+import com.simibubi.create.content.trains.graph.TrackEdge;
 
 @Mixin(value = TrackEdge.class, remap = false)
 public class MixinTrackEdge {
@@ -52,7 +53,7 @@ public class MixinTrackEdge {
         MixinVariables.trackEdgeTemporarilyFlipped = false;
         // trains should be able to navigate through automatic switches
         if (MixinVariables.navigationCallDepth > 0
-                && ISwitchDisabledEdge.isAutomatic(relevantEdge))
+            && ISwitchDisabledEdge.isAutomatic(relevantEdge))
             return;
         if (MixinVariables.trackEdgeCarriageTravelling) { // don't switch, just allow through. Actual switching is handled by MixinTravellingPoint
             if (ISwitchDisabledEdge.isAutomatic(relevantEdge) && ISwitchDisabledEdge.isDisabled(relevantEdge)) {

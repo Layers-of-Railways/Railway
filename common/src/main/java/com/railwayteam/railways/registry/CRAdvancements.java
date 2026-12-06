@@ -18,16 +18,8 @@
 
 package com.railwayteam.railways.registry;
 
-import com.google.common.collect.Sets;
-import com.railwayteam.railways.registry.advancement.CRAdvancement;
-import com.railwayteam.railways.registry.advancement.CRAdvancement.Builder;
-import com.simibubi.create.AllItems;
-import net.minecraft.advancements.Advancement;
-import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.PackOutput.PathProvider;
-import net.minecraft.resources.ResourceLocation;
+import static com.railwayteam.railways.registry.advancement.CRAdvancement.TaskType.SECRET;
+import static com.railwayteam.railways.registry.advancement.CRAdvancement.TaskType.SILENT;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -38,80 +30,90 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
-import static com.railwayteam.railways.registry.advancement.CRAdvancement.TaskType.SECRET;
-import static com.railwayteam.railways.registry.advancement.CRAdvancement.TaskType.SILENT;
+import com.google.common.collect.Sets;
+import com.railwayteam.railways.registry.advancement.CRAdvancement;
+import com.railwayteam.railways.registry.advancement.CRAdvancement.Builder;
+import com.simibubi.create.AllItems;
+
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.PackOutput.PathProvider;
+import net.minecraft.resources.ResourceLocation;
 
 public class CRAdvancements implements DataProvider {
 
-	public static final List<CRAdvancement> ENTRIES = new ArrayList<>();
-	public static final CRAdvancement START = null,
+    public static final List<CRAdvancement> ENTRIES = new ArrayList<>();
+    public static final CRAdvancement START = null,
 
-	/*
-	 * Some ids have trailing 0's to modify their vertical position on the tree
-	 * (Advancement ordering seems to be deterministic but hash based)
-	 */
+    /*
+     * Some ids have trailing 0's to modify their vertical position on the tree
+     * (Advancement ordering seems to be deterministic but hash based)
+     */
 
-	ROOT = create("root", b -> b.icon(CRBlocks.HANDCAR)
-		.title("Welcome to Steam 'n' Rails")
-		.description("Here Be Trains")
-		.awardedForFree()
-		.special(SILENT)),
+    ROOT = create("root", b -> b.icon(CRBlocks.HANDCAR)
+        .title("Welcome to Steam 'n' Rails")
+        .description("Here Be Trains")
+        .awardedForFree()
+        .special(SILENT)),
 
-	// Special advancements
+    // Special advancements
 
-	STRANGE_TEA = create("strange_tea", b -> b.icon(AllItems.BUILDERS_TEA)
-		.title("That's not Earl Grey")
-		.description("Accidentally drink paint")
-		.after(ROOT)
-		.special(SECRET)
-	),
+    STRANGE_TEA = create("strange_tea", b -> b.icon(AllItems.BUILDERS_TEA)
+        .title("That's not Earl Grey")
+        .description("Accidentally drink paint")
+        .after(ROOT)
+        .special(SECRET)
+    ),
 
-	//
-	END = null;
+    //
+    END = null;
 
-	private static CRAdvancement create(String id, UnaryOperator<Builder> b) {
-		return new CRAdvancement(id, b);
-	}
+    private static CRAdvancement create(String id, UnaryOperator<Builder> b) {
+        return new CRAdvancement(id, b);
+    }
 
-	// Datagen
+    // Datagen
 
-	private final PackOutput output;
+    private final PackOutput output;
 
-	public CRAdvancements(PackOutput output) {
-		this.output = output;
-	}
+    public CRAdvancements(PackOutput output) {
+        this.output = output;
+    }
 
-	@Override
-	public CompletableFuture<?> run(CachedOutput cache) {
-		PathProvider pathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancements");
-		List<CompletableFuture<?>> futures = new ArrayList<>();
+    @Override
+    public CompletableFuture<?> run(CachedOutput cache) {
+        PathProvider pathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancements");
+        List<CompletableFuture<?>> futures = new ArrayList<>();
 
-		Set<ResourceLocation> set = Sets.newHashSet();
-		Consumer<Advancement> consumer = (advancement) -> {
-			ResourceLocation id = advancement.getId();
-			if (!set.add(id))
-				throw new IllegalStateException("Duplicate advancement " + id);
-			Path path = pathProvider.json(id);
-			futures.add(DataProvider.saveStable(cache, advancement.deconstruct()
-				.serializeToJson(), path));
-		};
+        Set<ResourceLocation> set = Sets.newHashSet();
+        Consumer<Advancement> consumer = (advancement) -> {
+            ResourceLocation id = advancement.getId();
+            if (!set.add(id))
+                throw new IllegalStateException("Duplicate advancement " + id);
+            Path path = pathProvider.json(id);
+            futures.add(DataProvider.saveStable(cache, advancement.deconstruct()
+                .serializeToJson(), path));
+        };
 
-		for (CRAdvancement advancement : ENTRIES)
-			advancement.save(consumer);
+        for (CRAdvancement advancement : ENTRIES)
+            advancement.save(consumer);
 
-		return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
-	}
+        return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
+    }
 
-	@Override
-	public String getName() {
-		return "Steam 'n' Rails' Advancements";
-	}
+    @Override
+    public String getName() {
+        return "Steam 'n' Rails' Advancements";
+    }
 
-	public static void provideLang(BiConsumer<String, String> consumer) {
-		for (CRAdvancement advancement : ENTRIES)
-			advancement.provideLang(consumer);
-	}
+    public static void provideLang(BiConsumer<String, String> consumer) {
+        for (CRAdvancement advancement : ENTRIES)
+            advancement.provideLang(consumer);
+    }
 
-	public static void register() {}
+    public static void register() {
+    }
 
 }

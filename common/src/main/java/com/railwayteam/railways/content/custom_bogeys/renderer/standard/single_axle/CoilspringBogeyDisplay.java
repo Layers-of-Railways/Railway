@@ -18,10 +18,10 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.standard.single_axle;
 
+import static com.railwayteam.railways.registry.CRBlockPartials.COILSPRING_FRAME;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.standard.single_axle.base.SingleAxleBogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
-
-import static com.railwayteam.railways.registry.CRBlockPartials.COILSPRING_FRAME;
 
 public class CoilspringBogeyDisplay extends SingleAxleBogeyDisplay {
     public CoilspringBogeyDisplay(ElementProvider<?> prov) {

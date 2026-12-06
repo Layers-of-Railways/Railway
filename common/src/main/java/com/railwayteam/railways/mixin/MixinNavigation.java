@@ -18,6 +18,30 @@
 
 package com.railwayteam.railways.mixin;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.PriorityQueue;
+import java.util.Set;
+import java.util.UUID;
+
+import org.apache.commons.lang3.mutable.MutableDouble;
+import org.apache.commons.lang3.mutable.MutableObject;
+import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Slice;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -27,7 +51,12 @@ import com.railwayteam.railways.content.buffer.TrackBuffer;
 import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
 import com.railwayteam.railways.content.switches.TrackSwitch;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock.SwitchState;
-import com.railwayteam.railways.mixin_interfaces.*;
+import com.railwayteam.railways.mixin_interfaces.IBufferBlockCheckableNavigation;
+import com.railwayteam.railways.mixin_interfaces.IBufferBlockedTrain;
+import com.railwayteam.railways.mixin_interfaces.IGenerallySearchableNavigation;
+import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
+import com.railwayteam.railways.mixin_interfaces.ILimitedGlobalStation;
+import com.railwayteam.railways.mixin_interfaces.IWaypointableNavigation;
 import com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType;
 import com.railwayteam.railways.util.MixinVariables;
 import com.simibubi.create.Create;
@@ -45,25 +74,12 @@ import com.simibubi.create.content.trains.signal.SignalEdgeGroup;
 import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import com.simibubi.create.content.trains.station.GlobalStation;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
+
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import org.apache.commons.lang3.mutable.MutableDouble;
-import org.apache.commons.lang3.mutable.MutableObject;
-import org.objectweb.asm.Opcodes;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.Slice;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.*;
 
 @Mixin(value = Navigation.class, remap = false)
 public abstract class MixinNavigation implements IWaypointableNavigation, IGenerallySearchableNavigation, IBufferBlockCheckableNavigation {
@@ -71,13 +87,17 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
     @Shadow
     public Train train;
 
-    @Shadow public int ticksWaitingForSignal;
+    @Shadow
+    public int ticksWaitingForSignal;
 
-    @Shadow public GlobalStation destination;
+    @Shadow
+    public GlobalStation destination;
 
-    @Shadow private TravellingPoint signalScout;
+    @Shadow
+    private TravellingPoint signalScout;
 
-    @Shadow public abstract TravellingPoint.ITrackSelector controlSignalScout();
+    @Shadow
+    public abstract TravellingPoint.ITrackSelector controlSignalScout();
 
     @Override
     public boolean railways$isWaypointMode() {
@@ -103,10 +123,10 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
     }
 
     @WrapOperation(method = "tick", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lcom/simibubi/create/content/trains/entity/Navigation;waitingForSignal:Lnet/createmod/catnip/data/Pair;"),
-    slice = @Slice(
-        from = @At(value = "CONSTANT", args = {"doubleValue=0.25d"}),
-        to = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/Train;leaveStation()V")
-    ))
+        slice = @Slice(
+            from = @At(value = "CONSTANT", args = {"doubleValue=0.25d"}),
+            to = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/Train;leaveStation()V")
+        ))
     private Pair<UUID, Boolean> brakeProperlyAtWaypoints(Navigation instance, Operation<Pair<UUID, Boolean>> original) {
         return railways$isWaypointMode() ? null : original.call(instance);
     }
@@ -118,7 +138,7 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
             return 10;
         return original.call(instance);
     }
-    
+
     @WrapOperation(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/station/GlobalStation;getPresentTrain()Lcom/simibubi/create/content/trains/entity/Train;"))
     private Train replacePresentTrain(GlobalStation instance, Operation<Train> original) {
         return ((ILimitedGlobalStation) instance).orDisablingTrain(original.call(instance), train);
@@ -195,24 +215,24 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
                     continue;
                 int navigationPenalty = otherTrain.getNavigationPenalty();
                 otherTrain.getEndpointEdges()
-                        .forEach(nodes -> {
-                            if (nodes.either(Objects::isNull))
-                                return;
-                            for (boolean flip : Iterate.trueAndFalse) {
-                                TrackEdge e = graph.getConnection(flip ? nodes.swap() : nodes);
-                                if (e == null)
-                                    continue;
-                                int existing = penalties.getOrDefault(e, 0);
-                                penalties.put(e, existing + navigationPenalty / 2);
-                            }
-                        });
+                    .forEach(nodes -> {
+                        if (nodes.either(Objects::isNull))
+                            return;
+                        for (boolean flip : Iterate.trueAndFalse) {
+                            TrackEdge e = graph.getConnection(flip ? nodes.swap() : nodes);
+                            if (e == null)
+                                continue;
+                            int existing = penalties.getOrDefault(e, 0);
+                            penalties.put(e, existing + navigationPenalty / 2);
+                        }
+                    });
             }
         }
 
         TravellingPoint startingPoint = forward ? train.carriages.get(0)
-                .getLeadingPoint()
-                : train.carriages.get(train.carriages.size() - 1)
-                .getTrailingPoint();
+            .getLeadingPoint()
+            : train.carriages.get(train.carriages.size() - 1)
+            .getTrailingPoint();
 
         Set<TrackEdge> visited = new HashSet<>();
         Map<TrackEdge, Pair<Boolean, Couple<TrackNode>>> reachedVia = new IdentityHashMap<>();
@@ -221,7 +241,7 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
         TrackNode initialNode1 = forward ? startingPoint.node1 : startingPoint.node2;
         TrackNode initialNode2 = forward ? startingPoint.node2 : startingPoint.node1;
         TrackEdge initialEdge = graph.getConnectionsFrom(initialNode1)
-                .get(initialNode2);
+            .get(initialNode2);
         if (initialEdge == null)
             return;
 
@@ -230,7 +250,8 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
         frontier.add(new FrontierEntry(distanceToNode2, 0, initialNode1, initialNode2, initialEdge));
         int signalWeight = Mth.clamp(ticksWaitingForSignal * 2, AccessorTrain.AccessorPenalties.railways$getRedSignal(), 200);
 
-        Search: while (!frontier.isEmpty()) {
+        Search:
+        while (!frontier.isEmpty()) {
             FrontierEntry entry = frontier.poll();
             if (!visited.add(entry.edge))
                 continue;
@@ -279,13 +300,13 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
                         if (presentTrain != null && !isOwnStation)
                             penalty += AccessorTrain.AccessorPenalties.railways$getStationWithTrain();
                         if (station.canApproachFrom(node2) && pointTest.test(distance, distance + penalty, reachedVia,
-                                Pair.of(Couple.create(node1, node2), edge), station))
+                            Pair.of(Couple.create(node1, node2), edge), station))
                             return;
                         if (!isOwnStation)
                             penalty += AccessorTrain.AccessorPenalties.railways$getStation();
                     }
                     if (pointTest.test(distance, distance + penalty, reachedVia,
-                            Pair.of(Couple.create(node1, node2), edge), point))
+                        Pair.of(Couple.create(node1, node2), edge), point))
                         return;
                 }
             }
@@ -475,7 +496,8 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
                     }
 
                     return false;
-                }, (distance, edge) -> {});
+                }, (distance, edge) -> {
+                });
 
             if (railways$manualBufferDistance >= Double.MAX_VALUE)
                 return;

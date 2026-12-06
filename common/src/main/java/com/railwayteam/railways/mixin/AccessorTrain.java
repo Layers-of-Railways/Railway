@@ -18,9 +18,10 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.simibubi.create.content.trains.entity.Train;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+
+import com.simibubi.create.content.trains.entity.Train;
 
 @Mixin(Train.class)
 public interface AccessorTrain {

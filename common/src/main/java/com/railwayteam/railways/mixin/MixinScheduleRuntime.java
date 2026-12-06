@@ -18,14 +18,6 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.llamalad7.mixinextras.sugar.Local;
-import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
-import com.simibubi.create.content.trains.entity.Train;
-import com.simibubi.create.content.trains.schedule.Schedule;
-import com.simibubi.create.content.trains.schedule.ScheduleEntry;
-import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
-import net.minecraft.world.level.Level;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -34,21 +26,35 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.llamalad7.mixinextras.sugar.Local;
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.schedule.Schedule;
+import com.simibubi.create.content.trains.schedule.ScheduleEntry;
+import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
+
+import net.minecraft.world.level.Level;
+
 @Mixin(value = ScheduleRuntime.class, remap = false)
 public abstract class MixinScheduleRuntime {
     @Shadow
-	public Schedule schedule;
-
-    @Shadow public int currentEntry;
-
-    @Shadow public ScheduleRuntime.State state;
-
-    @Shadow public boolean isAutoSchedule;
-
-    @Shadow public abstract void discardSchedule();
+    public Schedule schedule;
 
     @Shadow
-	public Train train;
+    public int currentEntry;
+
+    @Shadow
+    public ScheduleRuntime.State state;
+
+    @Shadow
+    public boolean isAutoSchedule;
+
+    @Shadow
+    public abstract void discardSchedule();
+
+    @Shadow
+    public Train train;
 
     @Inject(method = "tickConditions", at = @At("HEAD"), cancellable = true)
     private void tickWhenNoConditions(Level level, CallbackInfo ci) {
@@ -58,7 +64,7 @@ public abstract class MixinScheduleRuntime {
             ci.cancel();
         }
     }
-    
+
     @Inject(method = "checkEndOfScheduleReached", at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/trains/schedule/ScheduleRuntime;completed:Z", opcode = Opcodes.PUTFIELD, shift = At.Shift.AFTER))
     private void discardAutoSchedule(CallbackInfoReturnable<Boolean> cir) {
         if (isAutoSchedule) {
@@ -69,7 +75,7 @@ public abstract class MixinScheduleRuntime {
 
     // waypoint instructions have no conditions, and so are handled as 'invalid' by the vanilla code (https://github.com/Layers-of-Railways/Railway/issues/329)
     @Inject(method = "estimateStayDuration",
-        at = @At(value = "INVOKE_ASSIGN", target = "Ljava/util/List;get(I)Ljava/lang/Object;", shift = At.Shift.BY, by=2),
+        at = @At(value = "INVOKE_ASSIGN", target = "Ljava/util/List;get(I)Ljava/lang/Object;", shift = At.Shift.BY, by = 2),
         cancellable = true)
     private void waypointsAreValid(int index, CallbackInfoReturnable<Integer> cir, @Local(name = "scheduleEntry") ScheduleEntry scheduleEntry) {
         if (scheduleEntry.instruction instanceof WaypointDestinationInstruction)

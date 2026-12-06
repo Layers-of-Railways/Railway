@@ -18,14 +18,16 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.unified.impl;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ScrollHandle;
-import dev.engine_room.flywheel.lib.model.baked.PartialModel;
-import dev.engine_room.flywheel.lib.transform.Affine;
-import net.createmod.catnip.render.SpriteShiftEntry;
 import org.joml.AxisAngle4f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionfc;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ScrollHandle;
+
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import dev.engine_room.flywheel.lib.transform.Affine;
+import net.createmod.catnip.render.SpriteShiftEntry;
 
 class RenderedElement implements Affine<RenderedElement> {
     final Matrix4f pose = new Matrix4f();
@@ -130,8 +132,11 @@ class RenderedElement implements Affine<RenderedElement> {
         return this;
     }
 
-    record Single(RenderedElement element, PartialModel model) {}
-    record Multiple(RenderedElement[] elements, PartialModel model) {}
+    record Single(RenderedElement element, PartialModel model) {
+    }
+
+    record Multiple(RenderedElement[] elements, PartialModel model) {
+    }
 
     static class Scrolling implements ScrollHandle {
         final RenderedElement element;

@@ -18,6 +18,18 @@
 
 package com.railwayteam.railways.content.switches;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.switches.TrackSwitchBlock.SwitchState;
 import com.railwayteam.railways.mixin_interfaces.ISwitchDisabledEdge;
 import com.railwayteam.railways.registry.CREdgePointTypes;
@@ -30,6 +42,7 @@ import com.simibubi.create.content.trains.graph.TrackNode;
 import com.simibubi.create.content.trains.graph.TrackNodeLocation;
 import com.simibubi.create.content.trains.signal.SignalPropagator;
 import com.simibubi.create.content.trains.signal.SingleBlockEntityEdgePoint;
+
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -38,17 +51,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Optional;
 
 /*
 done: actually disable edges that aren't the active target
@@ -124,9 +126,9 @@ public class TrackSwitch extends SingleBlockEntityEdgePoint {
 
     private Map<SwitchState, Optional<TrackNodeLocation>> getExistingExits() {
         return Map.of(
-                SwitchState.NORMAL, Optional.ofNullable(straightExit),
-                SwitchState.REVERSE_LEFT, Optional.ofNullable(leftExit),
-                SwitchState.REVERSE_RIGHT, Optional.ofNullable(rightExit)
+            SwitchState.NORMAL, Optional.ofNullable(straightExit),
+            SwitchState.REVERSE_LEFT, Optional.ofNullable(leftExit),
+            SwitchState.REVERSE_RIGHT, Optional.ofNullable(rightExit)
         );
     }
 
@@ -194,9 +196,9 @@ public class TrackSwitch extends SingleBlockEntityEdgePoint {
         Vec3 forward = edgeLocation.getFirst().getLocation().vectorTo(edgeLocation.getSecond().getLocation());
         exits.clear();
         exits.addAll(newExits.stream()
-                // Exit should be in the same direction switch is facing
-                .filter(e -> forward.dot(switchPoint.getLocation().vectorTo(e.getLocation())) > 0)
-                .toList());
+            // Exit should be in the same direction switch is facing
+            .filter(e -> forward.dot(switchPoint.getLocation().vectorTo(e.getLocation())) > 0)
+            .toList());
         sortExits();
         ensureValidState();
     }
@@ -289,6 +291,7 @@ public class TrackSwitch extends SingleBlockEntityEdgePoint {
 
     /**
      * Tries to set state, but fails if locked
+     *
      * @param state Which state to attempt to switch to
      * @return success or failure
      */
@@ -367,11 +370,11 @@ public class TrackSwitch extends SingleBlockEntityEdgePoint {
         locked = nbt.getBoolean("Locked");
         autoTrainsSwitch = nbt.getBoolean("AutoTrainsSwitch");
         updateExits(
-                TrackNodeLocation.read(nbt.getCompound("SwitchPoint"), dimensions),
-                nbt.getList("Exits", Tag.TAG_COMPOUND)
-                        .stream()
-                        .map(t -> TrackNodeLocation.read((CompoundTag) t, dimensions))
-                        .toList()
+            TrackNodeLocation.read(nbt.getCompound("SwitchPoint"), dimensions),
+            nbt.getList("Exits", Tag.TAG_COMPOUND)
+                .stream()
+                .map(t -> TrackNodeLocation.read((CompoundTag) t, dimensions))
+                .toList()
         );
     }
 
@@ -382,8 +385,8 @@ public class TrackSwitch extends SingleBlockEntityEdgePoint {
         automatic = buffer.readBoolean();
         locked = buffer.readBoolean();
         updateExits(
-                TrackNodeLocation.receive(buffer, dimensions),
-                buffer.readList(buf -> TrackNodeLocation.receive(buf, dimensions))
+            TrackNodeLocation.receive(buffer, dimensions),
+            buffer.readList(buf -> TrackNodeLocation.receive(buf, dimensions))
         );
     }
 

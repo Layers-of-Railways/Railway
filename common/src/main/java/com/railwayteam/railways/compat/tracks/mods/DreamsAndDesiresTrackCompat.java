@@ -28,6 +28,7 @@ public class DreamsAndDesiresTrackCompat extends GenericTrackCompat {
     }
 
     private static boolean registered = false;
+
     public static void register() {
         if (registered) {
             Railways.LOGGER.error("Duplicate registration of Dreams and Desires compat");
@@ -36,10 +37,10 @@ public class DreamsAndDesiresTrackCompat extends GenericTrackCompat {
         registered = true;
         Railways.LOGGER.info("Registering tracks for Dreams and Desires");
         new DreamsAndDesiresTrackCompat().register(
-                "rose",
-                "rubber",
-                "smoked",
-                "spirit"
+            "rose",
+            "rubber",
+            "smoked",
+            "spirit"
         );
     }
 }

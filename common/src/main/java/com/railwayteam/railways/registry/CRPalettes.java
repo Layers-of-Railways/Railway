@@ -18,6 +18,31 @@
 
 package com.railwayteam.railways.registry;
 
+import static com.railwayteam.railways.util.TextUtils.join;
+import static com.railwayteam.railways.util.TextUtils.joinSpace;
+import static com.railwayteam.railways.util.TextUtils.joinUnderscore;
+import static com.railwayteam.railways.util.TextUtils.snakeCaseToTitleCase;
+import static com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour.interactionBehaviour;
+import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
+import static com.simibubi.create.foundation.data.CreateRegistrate.connectedTextures;
+import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
+
+import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.ModSetup;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.EnumFilledList;
@@ -43,7 +68,6 @@ import com.simibubi.create.AllTags;
 import com.simibubi.create.content.contraptions.behaviour.TrapdoorMovingInteraction;
 import com.simibubi.create.content.decoration.MetalLadderBlock;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorMovementBehaviour;
-import com.simibubi.create.content.kinetics.flywheel.FlywheelBlock;
 import com.simibubi.create.foundation.block.connected.SimpleCTBehaviour;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -52,6 +76,7 @@ import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -67,27 +92,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Arrays;
-import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-import java.util.function.Supplier;
-
-import static com.railwayteam.railways.util.TextUtils.*;
-import static com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour.interactionBehaviour;
-import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
-import static com.simibubi.create.foundation.data.CreateRegistrate.connectedTextures;
-import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
 
 public class CRPalettes {
     private static final CreateRegistrate REGISTRATE = Railways.registrate();
@@ -110,7 +114,7 @@ public class CRPalettes {
     static {
         for (PalettesColor palettesColor : PalettesColor.values()) {
             for (CycleGroupCategory category : CycleGroupCategory.values()) {
-                CYCLE_GROUPS.put(Pair.of(palettesColor, category), CRTags.optionalTag(BuiltInRegistries.ITEM, Railways.asResource("palettes/cycle_groups/" + palettesColor.getSerializedName()+"/"+category.getSerializedName())));
+                CYCLE_GROUPS.put(Pair.of(palettesColor, category), CRTags.optionalTag(BuiltInRegistries.ITEM, Railways.asResource("palettes/cycle_groups/" + palettesColor.getSerializedName() + "/" + category.getSerializedName())));
             }
         }
     }
@@ -119,13 +123,13 @@ public class CRPalettes {
         for (PalettesColor color : PalettesColor.values()) {
             String colorLangName = color.isNetherite() ? null : snakeCaseToTitleCase(color.getName());
             for (CycleGroupCategory category : CycleGroupCategory.values()) {
-                consumer.accept("tag.item.railways.palettes.cycle_groups."+color.getName()+"."+category.getSerializedName(), joinSpace(colorLangName, category.langName));
+                consumer.accept("tag.item.railways.palettes.cycle_groups." + color.getName() + "." + category.getSerializedName(), joinSpace(colorLangName, category.langName));
             }
         }
 
         for (Styles style : Styles.values()) {
-            consumer.accept("tag.item.railways.palettes.dye_groups."+style.name().toLowerCase(Locale.ROOT), style.dyeGroupLang);
-            consumer.accept("tag.block.railways.palettes.dye_groups."+style.name().toLowerCase(Locale.ROOT), style.dyeGroupLang);
+            consumer.accept("tag.item.railways.palettes.dye_groups." + style.name().toLowerCase(Locale.ROOT), style.dyeGroupLang);
+            consumer.accept("tag.block.railways.palettes.dye_groups." + style.name().toLowerCase(Locale.ROOT), style.dyeGroupLang);
         }
 
         for (PalettesColor color : PalettesColor.values()) {
@@ -158,7 +162,7 @@ public class CRPalettes {
         FLAT_SLASHED(CRPalettes::flatSlashedLocometal, "Flat Slashed Locometal"),
         PLATED(CRPalettes::platedLocometal, "Plated Locometal"),
         PILLAR(CRPalettes::locometalPillar, "Locometal Pillars"),
-        SMOKEBOX(CRPalettes.locometalSmokebox(null),"Locometal Smokeboxes"),
+        SMOKEBOX(CRPalettes.locometalSmokebox(null), "Locometal Smokeboxes"),
         BRASS_WRAPPED_SMOKEBOX(CRPalettes.locometalSmokebox(Wrapping.BRASS), "Brass Wrapped Locometal Smokeboxes", CycleGroupCategory.WRAPPED_BRASS),
         COPPER_WRAPPED_SMOKEBOX(CRPalettes.locometalSmokebox(Wrapping.COPPER), "Copper Wrapped Locometal Smokeboxes", CycleGroupCategory.WRAPPED_COPPER),
         IRON_WRAPPED_SMOKEBOX(CRPalettes.locometalSmokebox(Wrapping.IRON), "Iron Wrapped Locometal Smokeboxes", CycleGroupCategory.WRAPPED_IRON),
@@ -185,7 +189,9 @@ public class CRPalettes {
 
         private static final Map<CycleGroupCategory, Styles[]> CYCLING = new HashMap<>(CycleGroupCategory.values().length, 2);
 
-        /** It is illegal to modify the return value */
+        /**
+         * It is illegal to modify the return value
+         */
         private static Styles[] getCyclingValues(CycleGroupCategory category) {
             if (!CYCLING.containsKey(category)) {
                 int cyclingCount = 0;
@@ -783,8 +789,7 @@ public class CRPalettes {
         ROUND_PANE,
         SINGLE_PANE,
         TWO_PANE,
-        FOUR_PANE
-        ;
+        FOUR_PANE;
 
         public String getSerializedName() {
             return name().toLowerCase(Locale.ROOT);

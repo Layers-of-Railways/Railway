@@ -18,15 +18,17 @@
 
 package com.railwayteam.railways.mixin.client;
 
-import com.railwayteam.railways.content.conductor.ConductorCapItem;
-import com.railwayteam.railways.registry.CRBlockPartials;
-import net.minecraft.client.renderer.ItemModelShaper;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import com.railwayteam.railways.content.conductor.ConductorCapItem;
+import com.railwayteam.railways.registry.CRBlockPartials;
+
+import net.minecraft.client.renderer.ItemModelShaper;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.world.item.ItemStack;
 
 @Mixin(value = ItemModelShaper.class, remap = false)
 public abstract class MixinItemModelShaper {

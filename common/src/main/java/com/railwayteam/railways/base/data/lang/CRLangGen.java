@@ -18,6 +18,9 @@
 
 package com.railwayteam.railways.base.data.lang;
 
+import java.util.Map;
+import java.util.function.BiConsumer;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.railwayteam.railways.Railways;
@@ -26,10 +29,8 @@ import com.railwayteam.railways.registry.CRPalettes;
 import com.railwayteam.railways.registry.CRTags;
 import com.simibubi.create.foundation.utility.FilesHelper;
 import com.tterrag.registrate.providers.RegistrateLangProvider;
-import net.createmod.ponder.foundation.PonderIndex;
 
-import java.util.Map;
-import java.util.function.BiConsumer;
+import net.createmod.ponder.foundation.PonderIndex;
 
 public class CRLangGen {
     public static void generate(RegistrateLangProvider provider) {

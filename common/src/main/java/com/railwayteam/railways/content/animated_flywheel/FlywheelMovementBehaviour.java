@@ -28,6 +28,7 @@ import com.simibubi.create.content.kinetics.flywheel.FlywheelBlockEntity;
 import com.simibubi.create.content.trains.entity.CarriageContraption;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
+
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -56,7 +57,8 @@ public class FlywheelMovementBehaviour implements MovementBehaviour {
         if (!context.world.isClientSide || Minecraft.getInstance().isPaused()) return;
         if (!(context.contraption instanceof CarriageContraption carriageContraption)) return;
         if (!(carriageContraption.entity instanceof CarriageContraptionEntity carriageContraptionEntity)) return;
-        if (!(context.contraption.getOrCreateClientContraptionLazy().getBlockEntity(context.localPos) instanceof FlywheelBlockEntity flywheelBlockEntity)) return;
+        if (!(context.contraption.getOrCreateClientContraptionLazy().getBlockEntity(context.localPos) instanceof FlywheelBlockEntity flywheelBlockEntity))
+            return;
         if (flywheelBlockEntity.getBlockState().getValue(BlockStateProperties.AXIS).isVertical()) return;
         // It wasn't that bad was it? :^)
 
@@ -64,8 +66,12 @@ public class FlywheelMovementBehaviour implements MovementBehaviour {
         Direction.Axis flwAxis = flywheelBlockEntity.getBlockState().getValue(BlockStateProperties.AXIS);
 
         switch (dir) {
-            case NORTH, SOUTH -> { if (flwAxis == Direction.Axis.Z) return; }
-            case EAST, WEST -> { if (flwAxis == Direction.Axis.X) return; }
+            case NORTH, SOUTH -> {
+                if (flwAxis == Direction.Axis.Z) return;
+            }
+            case EAST, WEST -> {
+                if (flwAxis == Direction.Axis.X) return;
+            }
         }
 
         TemporaryData td = temporaryDataBackup instanceof TemporaryData tempDat ? tempDat : new TemporaryData();
@@ -88,7 +94,8 @@ public class FlywheelMovementBehaviour implements MovementBehaviour {
 
     @Override
     public void renderInContraption(MovementContext context, VirtualRenderWorld renderWorld, ContraptionMatrices matrices, MultiBufferSource buffer) {
-        if (!(context.contraption.getOrCreateClientContraptionLazy().getBlockEntity(context.localPos) instanceof FlywheelBlockEntity flywheelBlockEntity)) return;
+        if (!(context.contraption.getOrCreateClientContraptionLazy().getBlockEntity(context.localPos) instanceof FlywheelBlockEntity flywheelBlockEntity))
+            return;
         if (!(context.temporaryData instanceof TemporaryData temporaryData)) return;
 
         ((ICarriageFlywheel) flywheelBlockEntity).railways$setAngle(Mth.lerp(

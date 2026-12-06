@@ -36,9 +36,9 @@ import com.railwayteam.railways.content.custom_tracks.casing.CasingCollisionBloc
 import com.railwayteam.railways.content.custom_tracks.generic_crossing.GenericCrossingBlockEntity;
 import com.railwayteam.railways.content.semaphore.SemaphoreBlockEntity;
 import com.railwayteam.railways.content.semaphore.SemaphoreRenderer;
+import com.railwayteam.railways.content.smokestack.block.be.SmokeStackBlockEntity;
 import com.railwayteam.railways.content.smokestack.block.diesel.DieselSmokeStackBlockEntity;
 import com.railwayteam.railways.content.smokestack.block.diesel.DieselSmokeStackRenderer;
-import com.railwayteam.railways.content.smokestack.block.be.SmokeStackBlockEntity;
 import com.railwayteam.railways.content.switches.TrackSwitchBlockEntity;
 import com.railwayteam.railways.content.switches.TrackSwitchRenderer;
 import com.simibubi.create.content.trains.bogey.BogeyBlockEntityRenderer;
@@ -67,26 +67,26 @@ public class CRBlockEntities {
         .register();
 
     public static final BlockEntityEntry<TrackSwitchBlockEntity> ANDESITE_SWITCH = REGISTRATE.blockEntity("track_switch_andesite", TrackSwitchBlockEntity::new)
-      .validBlocks(CRBlocks.ANDESITE_SWITCH)
-      .renderer(() -> TrackSwitchRenderer::new)
-      .register();
+        .validBlocks(CRBlocks.ANDESITE_SWITCH)
+        .renderer(() -> TrackSwitchRenderer::new)
+        .register();
 
     public static final BlockEntityEntry<TrackSwitchBlockEntity> BRASS_SWITCH = REGISTRATE.blockEntity("track_switch_brass", TrackSwitchBlockEntity::new)
-      .validBlocks(CRBlocks.BRASS_SWITCH)
-      .renderer(() -> TrackSwitchRenderer::new)
-      .register();
+        .validBlocks(CRBlocks.BRASS_SWITCH)
+        .renderer(() -> TrackSwitchRenderer::new)
+        .register();
 
     public static final BlockEntityEntry<MonoBogeyBlockEntity> MONO_BOGEY = REGISTRATE
-            .blockEntity("mono_bogey", MonoBogeyBlockEntity::new)
-            .renderer(() -> BogeyBlockEntityRenderer::new)
-            .validBlocks(CRBlocks.MONO_BOGEY)
-            .register();
+        .blockEntity("mono_bogey", MonoBogeyBlockEntity::new)
+        .renderer(() -> BogeyBlockEntityRenderer::new)
+        .validBlocks(CRBlocks.MONO_BOGEY)
+        .register();
 
     public static final BlockEntityEntry<InvisibleBogeyBlockEntity> INVISIBLE_BOGEY = REGISTRATE
-            .blockEntity("invisible_bogey", InvisibleBogeyBlockEntity::new)
-            .renderer(() -> BogeyBlockEntityRenderer::new)
-            .validBlocks(CRBlocks.INVISIBLE_BOGEY)
-            .register();
+        .blockEntity("invisible_bogey", InvisibleBogeyBlockEntity::new)
+        .renderer(() -> BogeyBlockEntityRenderer::new)
+        .validBlocks(CRBlocks.INVISIBLE_BOGEY)
+        .register();
 
     public static final BlockEntityEntry<InvisibleMonoBogeyBlockEntity> INVISIBLE_MONO_BOGEY = REGISTRATE
         .blockEntity("invisible_mono_bogey", InvisibleMonoBogeyBlockEntity::new)
@@ -95,17 +95,17 @@ public class CRBlockEntities {
         .register();
 
     public static final BlockEntityEntry<CRBogeyBlockEntity> BOGEY = REGISTRATE
-            .blockEntity("bogey", CRBogeyBlockEntity::new)
-            .renderer(() -> BogeyBlockEntityRenderer::new)
-            .validBlocks(CRBlocks.SINGLEAXLE_BOGEY, CRBlocks.DOUBLEAXLE_BOGEY,CRBlocks.LARGE_PLATFORM_DOUBLEAXLE_BOGEY,
-                CRBlocks.TRIPLEAXLE_BOGEY, CRBlocks.WIDE_DOUBLEAXLE_BOGEY, CRBlocks.WIDE_SCOTCH_BOGEY,
-                CRBlocks.WIDE_COMICALLY_LARGE_BOGEY, CRBlocks.NARROW_SMALL_BOGEY, CRBlocks.NARROW_SCOTCH_BOGEY,
-                CRBlocks.NARROW_DOUBLE_SCOTCH_BOGEY, CRBlocks.HANDCAR, CRBlocks.MEDIUM_BOGEY,
-                CRBlocks.MEDIUM_TRIPLE_WHEEL, CRBlocks.MEDIUM_QUADRUPLE_WHEEL, CRBlocks.MEDIUM_QUINTUPLE_WHEEL,
-                CRBlocks.MEDIUM_2_0_2_TRAILING, CRBlocks.MEDIUM_4_0_4_TRAILING, CRBlocks.LARGE_CREATE_STYLE_0_4_0,
-                CRBlocks.LARGE_CREATE_STYLE_0_6_0, CRBlocks.LARGE_CREATE_STYLE_0_8_0, CRBlocks.LARGE_CREATE_STYLE_0_10_0,
-                CRBlocks.LARGE_CREATE_STYLE_0_12_0)
-            .register();
+        .blockEntity("bogey", CRBogeyBlockEntity::new)
+        .renderer(() -> BogeyBlockEntityRenderer::new)
+        .validBlocks(CRBlocks.SINGLEAXLE_BOGEY, CRBlocks.DOUBLEAXLE_BOGEY, CRBlocks.LARGE_PLATFORM_DOUBLEAXLE_BOGEY,
+            CRBlocks.TRIPLEAXLE_BOGEY, CRBlocks.WIDE_DOUBLEAXLE_BOGEY, CRBlocks.WIDE_SCOTCH_BOGEY,
+            CRBlocks.WIDE_COMICALLY_LARGE_BOGEY, CRBlocks.NARROW_SMALL_BOGEY, CRBlocks.NARROW_SCOTCH_BOGEY,
+            CRBlocks.NARROW_DOUBLE_SCOTCH_BOGEY, CRBlocks.HANDCAR, CRBlocks.MEDIUM_BOGEY,
+            CRBlocks.MEDIUM_TRIPLE_WHEEL, CRBlocks.MEDIUM_QUADRUPLE_WHEEL, CRBlocks.MEDIUM_QUINTUPLE_WHEEL,
+            CRBlocks.MEDIUM_2_0_2_TRAILING, CRBlocks.MEDIUM_4_0_4_TRAILING, CRBlocks.LARGE_CREATE_STYLE_0_4_0,
+            CRBlocks.LARGE_CREATE_STYLE_0_6_0, CRBlocks.LARGE_CREATE_STYLE_0_8_0, CRBlocks.LARGE_CREATE_STYLE_0_10_0,
+            CRBlocks.LARGE_CREATE_STYLE_0_12_0)
+        .register();
 
     public static final BlockEntityEntry<ConductorWhistleFlagBlockEntity> CONDUCTOR_WHISTLE_FLAG = REGISTRATE.blockEntity("conductor_whistle", ConductorWhistleFlagBlockEntity::new)
         .validBlocks(CRBlocks.CONDUCTOR_WHISTLE_FLAG)
@@ -146,5 +146,6 @@ public class CRBlockEntities {
         .validBlocks(CRBlocks.COPYCAT_HEADSTOCK)
         .register();
 
-    public static void register() {}
+    public static void register() {
+    }
 }

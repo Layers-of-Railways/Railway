@@ -18,14 +18,9 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.google.common.collect.ImmutableMap;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.railwayteam.railways.mixin_interfaces.IFuelInventory;
-import com.railwayteam.railways.util.AbstractionUtils;
-import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorage;
-import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
-import com.simibubi.create.content.contraptions.MountedStorageManager;
-import net.minecraft.core.BlockPos;
+import java.util.Map;
+import java.util.function.Predicate;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -33,34 +28,41 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.Map;
-import java.util.function.Predicate;
+import com.google.common.collect.ImmutableMap;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.railwayteam.railways.mixin_interfaces.IFuelInventory;
+import com.railwayteam.railways.util.AbstractionUtils;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorage;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
+import com.simibubi.create.content.contraptions.MountedStorageManager;
+
+import net.minecraft.core.BlockPos;
 
 @Mixin(MountedStorageManager.class)
 public abstract class MixinMountedStorageManager implements IFuelInventory {
-	@Shadow(remap = false)
-	private static <K, V> ImmutableMap<K, V> subMap(Map<K, V> map, Predicate<V> predicate) {
-		throw new AssertionError();
-	}
+    @Shadow(remap = false)
+    private static <K, V> ImmutableMap<K, V> subMap(Map<K, V> map, Predicate<V> predicate) {
+        throw new AssertionError();
+    }
 
-	@Unique
-	private MountedFluidStorageWrapper railways$fluidFuels;
-	
-	@Inject(method = "initialize", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/api/contraption/storage/fluid/MountedFluidStorageWrapper;<init>(Lcom/google/common/collect/ImmutableMap;)V"), remap = false)
-	private void railways$initFluidFuels(CallbackInfo ci, @Local(ordinal = 1) ImmutableMap<BlockPos, MountedFluidStorage> fluids) {
-		ImmutableMap<BlockPos, MountedFluidStorage> fuelMap = subMap(fluids, (s) -> 
-				AbstractionUtils.isInstanceOfFuelTankMountedStorageType(s.type)
-		);
-		this.railways$fluidFuels = fuelMap.isEmpty() ? null : new MountedFluidStorageWrapper(fuelMap);
-	}
+    @Unique
+    private MountedFluidStorageWrapper railways$fluidFuels;
 
-	@Inject(method = "reset", at = @At("RETURN"), remap = false)
-	private void railways$resetFluidFuels(CallbackInfo ci) {
-		this.railways$fluidFuels = null;
-	}
+    @Inject(method = "initialize", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/api/contraption/storage/fluid/MountedFluidStorageWrapper;<init>(Lcom/google/common/collect/ImmutableMap;)V"), remap = false)
+    private void railways$initFluidFuels(CallbackInfo ci, @Local(ordinal = 1) ImmutableMap<BlockPos, MountedFluidStorage> fluids) {
+        ImmutableMap<BlockPos, MountedFluidStorage> fuelMap = subMap(fluids, (s) ->
+            AbstractionUtils.isInstanceOfFuelTankMountedStorageType(s.type)
+        );
+        this.railways$fluidFuels = fuelMap.isEmpty() ? null : new MountedFluidStorageWrapper(fuelMap);
+    }
 
-	@Override
-	public MountedFluidStorageWrapper railways$getFluidFuels() {
-		return railways$fluidFuels;
-	}
+    @Inject(method = "reset", at = @At("RETURN"), remap = false)
+    private void railways$resetFluidFuels(CallbackInfo ci) {
+        this.railways$fluidFuels = null;
+    }
+
+    @Override
+    public MountedFluidStorageWrapper railways$getFluidFuels() {
+        return railways$fluidFuels;
+    }
 }

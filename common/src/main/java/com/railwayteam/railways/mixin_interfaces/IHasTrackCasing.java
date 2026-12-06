@@ -18,23 +18,27 @@
 
 package com.railwayteam.railways.mixin_interfaces;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.simibubi.create.content.trains.track.TrackBlock;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 
 public interface IHasTrackCasing {
     @Nullable
     Block railways$getTrackCasing();
+
     void railways$setTrackCasing(@Nullable Block trackCasing);
 
     default boolean railways$isAlternate() {
         return false;
     }
 
-    default void railways$setAlternate(boolean alternate) {}
+    default void railways$setAlternate(boolean alternate) {
+    }
 
     static @Nullable Block getTrackCasing(Level world, BlockPos pos) {
         if (world.getBlockEntity(pos) instanceof IHasTrackCasing te) {

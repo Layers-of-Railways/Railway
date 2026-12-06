@@ -23,6 +23,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
 import com.simibubi.create.content.trains.bogey.StandardBogeyBlockEntity;
+
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.render.CachedBuffers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -34,7 +35,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public final class VirtualCouplerRendering {
-    private VirtualCouplerRendering() {}
+    private VirtualCouplerRendering() {
+    }
 
     public static void renderCoupler(Direction direction, double couplingDistance, boolean front, float partialTicks,
                                      PoseStack ms, MultiBufferSource buffer, int light, int overlay,

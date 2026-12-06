@@ -19,6 +19,7 @@
 package com.railwayteam.railways.registry;
 
 import com.railwayteam.railways.mixin.AccessorBlockSetType;
+
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -42,5 +43,6 @@ public class CRBlockSetTypes {
         return AccessorBlockSetType.invokeRegister(value);
     }
 
-    public static void register() {}
+    public static void register() {
+    }
 }

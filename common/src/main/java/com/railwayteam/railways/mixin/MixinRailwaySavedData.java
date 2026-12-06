@@ -18,17 +18,11 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.google.common.collect.Iterables;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.railwayteam.railways.mixin_interfaces.IShadowTrain;
-import com.railwayteam.railways.mixin_interfaces.RailwaySavedDataDuck;
-import com.simibubi.create.content.trains.RailwaySavedData;
-import com.simibubi.create.content.trains.entity.Train;
-import com.simibubi.create.content.trains.graph.DimensionPalette;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Function;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -38,14 +32,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-import java.util.function.Function;
+import com.google.common.collect.Iterables;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.railwayteam.railways.mixin_interfaces.IShadowTrain;
+import com.railwayteam.railways.mixin_interfaces.RailwaySavedDataDuck;
+import com.simibubi.create.content.trains.RailwaySavedData;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.graph.DimensionPalette;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceLocation;
 
 @Mixin(RailwaySavedData.class)
 public class MixinRailwaySavedData implements RailwaySavedDataDuck {
-    @Shadow private Map<UUID, Train> trains;
+    @Shadow
+    private Map<UUID, Train> trains;
 
     @Unique
     private Map<UUID, Train> railways$shadowTrains = new HashMap<>();
@@ -66,7 +69,7 @@ public class MixinRailwaySavedData implements RailwaySavedDataDuck {
     @Inject(method = "lambda$load$5", at = @At(value = "INVOKE", target = "Ljava/util/Map;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
         cancellable = true, locals = LocalCapture.CAPTURE_FAILSOFT, remap = false)
     private static void railways$deleteEmptyTrains(RailwaySavedData sd, DimensionPalette dimensions, CompoundTag c,
-                                              CallbackInfo ci, Train train) { // delete trains with 0 carriages
+                                                   CallbackInfo ci, Train train) { // delete trains with 0 carriages
         if (train.carriages.isEmpty()) // just don't add it to the list of trains
             ci.cancel();
     }

@@ -18,13 +18,16 @@
 
 package com.railwayteam.railways.base.reload;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.RailwaysClient;
+
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import org.jetbrains.annotations.NotNull;
 
 public class ClientResourceReloadListener implements ResourceManagerReloadListener {
     public static final ClientResourceReloadListener INSTANCE = new ClientResourceReloadListener();
+
     @Override
     public void onResourceManagerReload(@NotNull ResourceManager resourceManager) {
         RailwaysClient.invalidateRenderers();

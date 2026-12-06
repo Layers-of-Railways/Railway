@@ -18,10 +18,13 @@
 
 package com.railwayteam.railways.content.smokestack;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.smokestack.particles.legacy.SmokeParticleData;
 import com.railwayteam.railways.content.smokestack.particles.puffs.PuffSmokeParticle;
 import com.railwayteam.railways.content.smokestack.particles.puffs.PuffSmokeParticleData;
+
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -30,7 +33,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
 
 public record SmokeEmissionParams(
     Vec3 particleSpawnOffset,
@@ -64,10 +66,10 @@ public record SmokeEmissionParams(
             case VANILLA -> {
                 SimpleParticleType particleType = isSignalFire ? ParticleTypes.CAMPFIRE_SIGNAL_SMOKE : ParticleTypes.CAMPFIRE_COSY_SMOKE;
                 level.addAlwaysVisibleParticle(particleType, true,
-                    pos.x() + particleSpawnOffset.x + random.nextDouble() * particleSpawnDelta.x * (double)(random.nextBoolean() ? 1 : -1),
+                    pos.x() + particleSpawnOffset.x + random.nextDouble() * particleSpawnDelta.x * (double) (random.nextBoolean() ? 1 : -1),
                     pos.y() + random.nextDouble() * particleSpawnDelta.y + particleSpawnOffset.y,
-                    pos.z() + particleSpawnOffset.z + random.nextDouble() * particleSpawnDelta.z * (double)(random.nextBoolean() ? 1 : -1),
-                    0.0D, 0.07D*speedMultiplier / (stationary ? 1. : 25.), 0.0D);
+                    pos.z() + particleSpawnOffset.z + random.nextDouble() * particleSpawnDelta.z * (double) (random.nextBoolean() ? 1 : -1),
+                    0.0D, 0.07D * speedMultiplier / (stationary ? 1. : 25.), 0.0D);
             }
             case OLD -> {
                 ParticleOptions particleType;
@@ -103,10 +105,10 @@ public record SmokeEmissionParams(
         // extra
         if (smokeType != SmokeType.CARTOON) {
             level.addParticle(ParticleTypes.SMOKE,
-                pos.x() + particleSpawnOffset.x + random.nextDouble() * particleSpawnDelta.x * 0.75d * (double)(random.nextBoolean() ? 1 : -1),
+                pos.x() + particleSpawnOffset.x + random.nextDouble() * particleSpawnDelta.x * 0.75d * (double) (random.nextBoolean() ? 1 : -1),
                 pos.y() + particleSpawnOffset.y - 0.1d,
-                pos.z() + particleSpawnOffset.z + random.nextDouble() * particleSpawnDelta.z * 0.75d * (double)(random.nextBoolean() ? 1 : -1),
-                0.0D, 0.005D*speedMultiplier, 0.0D);
+                pos.z() + particleSpawnOffset.z + random.nextDouble() * particleSpawnDelta.z * 0.75d * (double) (random.nextBoolean() ? 1 : -1),
+                0.0D, 0.005D * speedMultiplier, 0.0D);
         }
     }
 }

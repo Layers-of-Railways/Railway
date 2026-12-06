@@ -18,13 +18,14 @@
 
 package com.railwayteam.railways.compat.tracks.mods;
 
+import java.util.Map;
+
 import com.google.common.collect.ImmutableMap;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.compat.tracks.GenericTrackCompat;
-import net.minecraft.resources.ResourceLocation;
 
-import java.util.Map;
+import net.minecraft.resources.ResourceLocation;
 
 public class TwilightForestTrackCompat extends GenericTrackCompat {
     TwilightForestTrackCompat() {
@@ -39,10 +40,11 @@ public class TwilightForestTrackCompat extends GenericTrackCompat {
     @Override
     protected ResourceLocation getSlabLocation(String name) {
         if (slab_map.containsKey(name)) return asResource(slab_map.get(name));
-        return asResource(name.replaceAll("wood", "")+"_slab");
+        return asResource(name.replaceAll("wood", "") + "_slab");
     }
 
     private static boolean registered = false;
+
     public static void register() {
         if (registered) {
             Railways.LOGGER.error("Duplicate registration of Twilight Forest track compat");

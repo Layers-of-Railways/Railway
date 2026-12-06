@@ -18,10 +18,12 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.mojang.datafixers.DSL.TypeReference;
-import net.minecraft.util.datafix.DataFixTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+
+import com.mojang.datafixers.DSL.TypeReference;
+
+import net.minecraft.util.datafix.DataFixTypes;
 
 @Mixin(DataFixTypes.class)
 public interface AccessorDataFixTypes {

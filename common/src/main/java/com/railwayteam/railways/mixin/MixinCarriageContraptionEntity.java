@@ -18,6 +18,22 @@
 
 package com.railwayteam.railways.mixin;
 
+import static com.railwayteam.railways.util.BlockPosUtils.normalize;
+
+import java.lang.ref.WeakReference;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Optional;
+
+import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -27,7 +43,12 @@ import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.content.conductor.IConductorHoldingFakePlayer;
 import com.railwayteam.railways.content.switches.TrackSwitch;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock.SwitchState;
-import com.railwayteam.railways.mixin_interfaces.*;
+import com.railwayteam.railways.mixin_interfaces.IBufferBlockCheckableNavigation;
+import com.railwayteam.railways.mixin_interfaces.IBufferBlockedTrain;
+import com.railwayteam.railways.mixin_interfaces.ICarriageBufferDistanceTracker;
+import com.railwayteam.railways.mixin_interfaces.IDistanceTravelled;
+import com.railwayteam.railways.mixin_interfaces.IGenerallySearchableNavigation;
+import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
 import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.BlockPosUtils;
 import com.railwayteam.railways.util.MixinVariables;
@@ -36,7 +57,13 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.content.contraptions.OrientedContraptionEntity;
 import com.simibubi.create.content.contraptions.actors.trainControls.ControlsBlock;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
-import com.simibubi.create.content.trains.entity.*;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.CarriageBogey;
+import com.simibubi.create.content.trains.entity.CarriageContraption;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
+import com.simibubi.create.content.trains.entity.Navigation;
+import com.simibubi.create.content.trains.entity.Train;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -49,33 +76,21 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.phys.Vec3;
-import org.objectweb.asm.Opcodes;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.lang.ref.WeakReference;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Optional;
-
-import static com.railwayteam.railways.util.BlockPosUtils.normalize;
 
 @Mixin(value = CarriageContraptionEntity.class, remap = false)
 public abstract class MixinCarriageContraptionEntity extends OrientedContraptionEntity implements IDistanceTravelled {
-    @Shadow private Carriage carriage;
+    @Shadow
+    private Carriage carriage;
 
     private MixinCarriageContraptionEntity(EntityType<?> type, Level world) {
         super(type, world);
     }
 
-    @Unique private boolean railways$fakePlayer = false;
+    @Unique
+    private boolean railways$fakePlayer = false;
 
-    @Unique private double railways$distanceTravelled;
+    @Unique
+    private double railways$distanceTravelled;
 
     @Inject(method = "control", at = @At("HEAD"))
     private void recordFakePlayer(BlockPos controlsLocalPos, Collection<Integer> heldControls, Player player, CallbackInfoReturnable<Boolean> cir) {
@@ -108,12 +123,12 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         Navigation nav = carriage.train.navigation;
 
         StructureBlockInfo info = contraption.getBlocks()
-                .get(controlsLocalPos);
+            .get(controlsLocalPos);
         Direction initialOrientation = getInitialOrientation().getCounterClockWise();
         boolean inverted = false;
         if (info != null && info.state().hasProperty(ControlsBlock.FACING))
             inverted = !info.state().getValue(ControlsBlock.FACING)
-                    .equals(initialOrientation);
+                .equals(initialOrientation);
 
         int targetSpeed = 0;
         if (heldControls.contains(0))
@@ -144,14 +159,14 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         if (lookAhead != null) {
             // try to reserve switch
             if (CRConfigs.server().flipDistantSwitches.get() && spaceDown && lookAhead.isAutomatic()
-                    && !lookAhead.isLocked() && !carriage.train.navigation.isActive()) {
+                && !lookAhead.isLocked() && !carriage.train.navigation.isActive()) {
                 if (headOn) {
                     lookAhead.trySetSwitchState(SwitchState.fromSteerDirection(carriage.train.manualSteer, forward));
                 } else targetState.ifPresent(lookAhead::trySetSwitchState);
             }
             boolean wrong = headOn ?
-                    SwitchState.fromSteerDirection(carriage.train.manualSteer, forward) != lookAhead.getSwitchState() :
-                    targetState.isPresent() && lookAhead.getSwitchState() != targetState.get();
+                SwitchState.fromSteerDirection(carriage.train.manualSteer, forward) != lookAhead.getSwitchState() :
+                targetState.isPresent() && lookAhead.getSwitchState() != targetState.get();
             displayApproachSwitchMessage(player, lookAhead, wrong);
         } else
             cleanUpApproachSwitchMessage(player);
@@ -160,7 +175,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
     @Inject(method = "control", at = @At("TAIL"))
     private void railways$handcarHungerDepletion(BlockPos controlsLocalPos, Collection<Integer> heldControls, Player player, CallbackInfoReturnable<Boolean> cir) {
         if (((IHandcarTrain) this.carriage.train).railways$isHandcar()
-                && !player.getItemInHand(InteractionHand.MAIN_HAND).is(AllItems.EXTENDO_GRIP.get()))
+            && !player.getItemInHand(InteractionHand.MAIN_HAND).is(AllItems.EXTENDO_GRIP.get()))
             player.causeFoodExhaustion((float) Math.abs(carriage.train.speed) * CRConfigs.server().handcarHungerMultiplier.getF());
     }
 
@@ -183,8 +198,8 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         boolean automatic = sw.isAutomatic();
         boolean locked = sw.isLocked();
         if (railways$switchMessage && player == railways$switchMessagePlayer.get() &&
-                state == railways$lastSwitchState && automatic == railways$lastSwitchAutomatic &&
-                isWrong == railways$lastSwitchWrong && locked == railways$lastSwitchLocked)
+            state == railways$lastSwitchState && automatic == railways$lastSwitchAutomatic &&
+            isWrong == railways$lastSwitchWrong && locked == railways$lastSwitchLocked)
             return;
         sendSwitchInfo(player, state, automatic, isWrong, locked);
         railways$switchMessage = true;
@@ -223,7 +238,8 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         ICarriageBufferDistanceTracker distanceTracker = (ICarriageBufferDistanceTracker) carriage;
         if (level.isClientSide) return;
 
-        if (distanceTracker.railways$getLeadingDistance() != null && distanceTracker.railways$getTrailingDistance() != null) return;
+        if (distanceTracker.railways$getLeadingDistance() != null && distanceTracker.railways$getTrailingDistance() != null)
+            return;
 
         BlockPos leadingBogeyPos = null;
         BlockPos trailingBogeyPos = null;
@@ -266,7 +282,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
 
     @Inject(method = "control", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/Train;getCurrentStation()Lcom/simibubi/create/content/trains/station/GlobalStation;"))
     private void noBufferOverrun(BlockPos controlsLocalPos, Collection<Integer> heldControls, Player player,
-                                 CallbackInfoReturnable<Boolean> cir, @Local(name="targetSpeed") LocalIntRef targetSpeedRef) {
+                                 CallbackInfoReturnable<Boolean> cir, @Local(name = "targetSpeed") LocalIntRef targetSpeedRef) {
         double targetSpeed = targetSpeedRef.get();
         if (targetSpeed == 0) return;
 

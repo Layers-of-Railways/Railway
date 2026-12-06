@@ -18,17 +18,20 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.simibubi.create.content.trains.entity.TrainRelocator;
-import net.minecraft.world.phys.Vec3;
+import java.util.UUID;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-import java.util.UUID;
+import com.simibubi.create.content.trains.entity.TrainRelocator;
+
+import net.minecraft.world.phys.Vec3;
 
 @Mixin(TrainRelocator.class)
 public interface AccessorTrainRelocator {
     @Accessor("relocatingTrain")
-    static void railways$setRelocatingTrain(UUID trainId) {;
+    static void railways$setRelocatingTrain(UUID trainId) {
+        ;
         throw new AssertionError("Mixin failed to apply");
     }
 

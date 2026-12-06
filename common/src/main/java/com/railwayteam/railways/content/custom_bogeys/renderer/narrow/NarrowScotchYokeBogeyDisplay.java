@@ -18,16 +18,20 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.narrow;
 
+import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_SCOTCH_FRAME;
+import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_SCOTCH_PISTONS;
+import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_SCOTCH_WHEELS;
+import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_SCOTCH_WHEEL_PINS;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.simibubi.create.AllPartialModels;
+
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.math.AngleHelper;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-
-import static com.railwayteam.railways.registry.CRBlockPartials.*;
 
 public class NarrowScotchYokeBogeyDisplay implements BogeyDisplay {
     private final Affine<?> frame;

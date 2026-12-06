@@ -18,10 +18,11 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.simibubi.create.content.trains.entity.Train;
-import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 
 @Mixin(value = ScheduleRuntime.class, remap = false)
 public interface AccessorScheduleRuntime {

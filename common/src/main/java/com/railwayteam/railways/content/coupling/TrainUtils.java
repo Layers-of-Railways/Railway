@@ -18,6 +18,13 @@
 
 package com.railwayteam.railways.content.coupling;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
+
+import org.apache.commons.lang3.mutable.MutableObject;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.mixin.AccessorAbstractContraptionEntity;
 import com.railwayteam.railways.mixin.AccessorOrientedContraptionEntity;
@@ -45,6 +52,7 @@ import com.simibubi.create.content.trains.graph.TrackNode;
 import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import com.simibubi.create.content.trains.station.GlobalStation;
+
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
@@ -53,19 +61,14 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import org.apache.commons.lang3.mutable.MutableObject;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
 
 public class TrainUtils {
     private static final int FIRST = 0, MIDDLE = 1, LAST = 2, BOTH = 3;
 
     /**
      * Splits the train into two trains, with the last carriage of the original train being the first carriage of the new train.
-     * @param train The train to split.
+     *
+     * @param train        The train to split.
      * @param numberOffEnd The number of carriages to move to the new train.
      * @return The new train.
      */
@@ -78,14 +81,14 @@ public class TrainUtils {
         if (!allCarriagesLoaded(train))
             return train;
 
-        Integer frontSpacingBackup  = null;
+        Integer frontSpacingBackup = null;
         Carriage[] lastCarriages = new Carriage[numberOffEnd];
         Integer[] lastCarriageSpacings = new Integer[numberOffEnd - 1];
 
-        for (int i = numberOffEnd-1; i >= 0; i--) {
+        for (int i = numberOffEnd - 1; i >= 0; i--) {
             lastCarriages[i] = train.carriages.remove(train.carriages.size() - 1);
             if (i > 0) {
-                lastCarriageSpacings[i-1] = train.carriageSpacing.remove(train.carriageSpacing.size() - 1);
+                lastCarriageSpacings[i - 1] = train.carriageSpacing.remove(train.carriageSpacing.size() - 1);
             } else { //discard front spacing - there is no spacing between the front carriage and nothing (or the back carriage and nothing)
                 frontSpacingBackup = train.carriageSpacing.remove(train.carriageSpacing.size() - 1);
             }
@@ -110,11 +113,9 @@ public class TrainUtils {
             return train;
         }
         train.doubleEnded = train.carriages.stream().anyMatch(carriage -> carriage.anyAvailableEntity().getContraption() instanceof CarriageContraption carriageContraption && carriageContraption.hasBackwardControls());
-        if(!train.name.getString().contains("Split off from: ")){
-            newTrain.name = Component.literal("Split off from: "+train.name.getString());
-        }
-        else newTrain.name = Component.literal(train.name.getString());
-
+        if (!train.name.getString().contains("Split off from: ")) {
+            newTrain.name = Component.literal("Split off from: " + train.name.getString());
+        } else newTrain.name = Component.literal(train.name.getString());
 
 
 //        lastCarriage.setTrain(newTrain);
@@ -200,7 +201,7 @@ public class TrainUtils {
             leadingCarriage.travel(null, train.graph, -offsetDist, null, null, leadingType);
             TravellingPoint discoveryPoint = copy(leadingCarriage.getLeadingPoint());
             MutableObject<GlobalStation> targetStation = new MutableObject<>(null);
-            double distance = discoveryPoint.travel(train.graph, maxDistance+offsetDist, discoveryPoint.steer(TravellingPoint.SteerDirection.NONE, new Vec3(0, 1, 0)), (Double a, Pair<TrackEdgePoint, Couple<TrackNode>> couple) -> {
+            double distance = discoveryPoint.travel(train.graph, maxDistance + offsetDist, discoveryPoint.steer(TravellingPoint.SteerDirection.NONE, new Vec3(0, 1, 0)), (Double a, Pair<TrackEdgePoint, Couple<TrackNode>> couple) -> {
                 if (couple.getFirst() instanceof GlobalStation station && station.canApproachFrom(couple.getSecond().getSecond())
                     && (station.getNearestTrain() == null || station.getNearestTrain() == train) && station.getPresentTrain() == null) {
                     targetStation.setValue(station);
@@ -215,7 +216,7 @@ public class TrainUtils {
                 train.navigation = new Navigation(train);
                 train.runtime = new ScheduleRuntime(train);
                 train.navigation.destination = targetStation.getValue();
-                leadingCarriage.travel(null, train.graph, Math.max(0.01, distance)+offsetDist, discoveryPoint, null, leadingType);
+                leadingCarriage.travel(null, train.graph, Math.max(0.01, distance) + offsetDist, discoveryPoint, null, leadingType);
                 targetStation.getValue().reserveFor(train);
                 train.navigation.train = null; // prevent reference cycle
                 train.runtime = oldRuntime;
@@ -284,7 +285,7 @@ public class TrainUtils {
         PlayerSelection allPlayers = PlayerSelection.all();
         CRPackets.PACKETS.sendTo(allPlayers, new AddTrainEndPacket(frontTrain, backTrain, carriageSpacing, backTrain.doubleEnded));
         frontTrain.carriages.forEach(carriage -> carriage.forEachPresentEntity(cce ->
-                CRPackets.PACKETS.sendTo(allPlayers, new CarriageContraptionEntityUpdatePacket(cce, frontTrain))
+            CRPackets.PACKETS.sendTo(allPlayers, new CarriageContraptionEntityUpdatePacket(cce, frontTrain))
         ));
 //        frontTrain.carriages.forEach(carriage -> carriage.forEachPresentEntity(CarriageContraptionEntity::syncCarriage));
         if (frontTrain.runtime.getSchedule() == null && backTrain.runtime.getSchedule() != null) {

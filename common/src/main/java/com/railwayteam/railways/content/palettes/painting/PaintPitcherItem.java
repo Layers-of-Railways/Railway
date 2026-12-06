@@ -18,6 +18,18 @@
 
 package com.railwayteam.railways.content.palettes.painting;
 
+import static com.railwayteam.railways.util.ItemUtils.copyStackData;
+import static com.railwayteam.railways.util.ItemUtils.oppositeHand;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.mixin_interfaces.ItemStackDuck;
 import com.railwayteam.railways.multiloader.fluid.FluidUnits;
@@ -25,6 +37,7 @@ import com.railwayteam.railways.registry.CRAdvancements;
 import com.railwayteam.railways.registry.CRItems;
 import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.ItemUtils;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -49,16 +62,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
-
-import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
-import static com.railwayteam.railways.util.ItemUtils.copyStackData;
-import static com.railwayteam.railways.util.ItemUtils.oppositeHand;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
@@ -90,7 +93,7 @@ public abstract class PaintPitcherItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.round((float)getLevels(stack) * 13.0F / (float)MAX_LEVELS);
+        return Math.round((float) getLevels(stack) * 13.0F / (float) MAX_LEVELS);
     }
 
     protected boolean railways$shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
@@ -254,7 +257,7 @@ public abstract class PaintPitcherItem extends Item {
                     // Only consider faces of the cube
                     if (!(x0 == -r || x0 == r || y0 == -r || y0 == r || z0 == -r || z0 == r)) continue;
 
-                    float dist = Mth.sqrt((float)(x0 * x0 + y0 * y0 + z0 * z0));
+                    float dist = Mth.sqrt((float) (x0 * x0 + y0 * y0 + z0 * z0));
                     float dx = rActual * x0 / dist;
                     float dy = rActual * y0 / dist;
                     float dz = rActual * z0 / dist;

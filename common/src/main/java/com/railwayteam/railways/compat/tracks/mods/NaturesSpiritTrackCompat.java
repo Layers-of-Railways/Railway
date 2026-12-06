@@ -28,6 +28,7 @@ public class NaturesSpiritTrackCompat extends GenericTrackCompat {
     }
 
     private static boolean registered = false;
+
     public static void register() {
         if (registered) {
             Railways.LOGGER.error("Duplicate registration of Nature's Spirit track compat");
@@ -36,18 +37,18 @@ public class NaturesSpiritTrackCompat extends GenericTrackCompat {
         registered = true;
         Railways.LOGGER.info("Registering tracks for Nature's Spirit");
         new NaturesSpiritTrackCompat().register(
-                "redwood",
-                "sugi",
-                "wisteria",
-                "fir",
-                "willow",
-                "aspen",
-                "maple",
-                "cypress",
-                "olive",
-                "joshua",
-                "ghaf",
-                "palo_verde"
+            "redwood",
+            "sugi",
+            "wisteria",
+            "fir",
+            "willow",
+            "aspen",
+            "maple",
+            "cypress",
+            "olive",
+            "joshua",
+            "ghaf",
+            "palo_verde"
         );
     }
 }

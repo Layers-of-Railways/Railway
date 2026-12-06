@@ -21,6 +21,7 @@ package com.railwayteam.railways.content.custom_bogeys.renderer.standard.triple_
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.simibubi.create.AllPartialModels;
+
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Iterate;
@@ -42,7 +43,7 @@ public class TripleAxleBogeyDisplay implements BogeyDisplay {
 
     @Override
     public void update(CompoundTag bogeyData, float wheelAngle) {
-        for (int i: Iterate.zeroAndOne) {
+        for (int i : Iterate.zeroAndOne) {
             shafts[i]
                 .translate(-.5f, .25f, .5f + i * -2)
                 .center()

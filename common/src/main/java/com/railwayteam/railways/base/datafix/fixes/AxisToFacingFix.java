@@ -18,15 +18,16 @@
 
 package com.railwayteam.railways.base.datafix.fixes;
 
+import java.util.Optional;
+
 import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.DataFix;
 import com.mojang.datafixers.TypeRewriteRule;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.serialization.Dynamic;
+
 import net.minecraft.core.Direction;
 import net.minecraft.util.datafix.fixes.References;
-
-import java.util.Optional;
 
 /*
  * Converts ?[axis="z"] to ?[facing="north"]

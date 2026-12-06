@@ -16,25 +16,27 @@
  */
 package com.railwayteam.railways.base.datafixerapi;
 
-import com.mojang.datafixers.DSL.TypeReference;
-import com.mojang.datafixers.DataFixUtils;
-import com.mojang.datafixers.DataFixer;
-import com.mojang.datafixers.schemas.Schema;
-import com.mojang.serialization.Dynamic;
-import com.railwayteam.railways.Railways;
-import net.minecraft.SharedConstants;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.datafix.DataFixTypes;
-import net.minecraft.util.datafix.DataFixers;
+import static com.google.common.base.Preconditions.checkArgument;
+
+import java.util.function.BiFunction;
+
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 
-import java.util.function.BiFunction;
+import com.mojang.datafixers.DSL.TypeReference;
+import com.mojang.datafixers.DataFixUtils;
+import com.mojang.datafixers.DataFixer;
+import com.mojang.datafixers.schemas.Schema;
+import com.mojang.serialization.Dynamic;
+import com.railwayteam.railways.Railways;
 
-import static com.google.common.base.Preconditions.checkArgument;
+import net.minecraft.SharedConstants;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.datafix.DataFixTypes;
+import net.minecraft.util.datafix.DataFixers;
 
 @ApiStatus.Internal
 public abstract class DataFixesInternals {
@@ -47,7 +49,8 @@ public abstract class DataFixesInternals {
         };
     }
 
-    public record DataFixerEntry(DataFixer dataFixer, int currentVersion) {}
+    public record DataFixerEntry(DataFixer dataFixer, int currentVersion) {
+    }
 
     @Contract(pure = true)
     @Range(from = 0, to = Integer.MAX_VALUE)
@@ -92,7 +95,7 @@ public abstract class DataFixesInternals {
     public abstract @Nullable DataFixerEntry getFixerEntry();
 
     @Contract(value = "_ -> new", pure = true)
-    public abstract @NotNull Schema createBaseSchema(@NotNull  BiFunction<Integer, Schema, Schema> factory);
+    public abstract @NotNull Schema createBaseSchema(@NotNull BiFunction<Integer, Schema, Schema> factory);
 
     public abstract <T> @NotNull Dynamic<T> updateWithAllFixers(@NotNull DataFixTypes dataFixTypes, @NotNull Dynamic<T> dynamic);
 

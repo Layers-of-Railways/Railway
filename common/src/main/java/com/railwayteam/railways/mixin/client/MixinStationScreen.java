@@ -18,6 +18,15 @@
 
 package com.railwayteam.railways.mixin.client;
 
+import java.util.List;
+
+import org.jetbrains.annotations.NotNull;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.mixin_interfaces.ILimited;
 import com.railwayteam.railways.registry.CRPackets;
@@ -30,23 +39,17 @@ import com.simibubi.create.content.trains.station.StationScreen;
 import com.simibubi.create.content.trains.station.TrainEditPacket;
 import com.simibubi.create.foundation.gui.widget.ScrollInput;
 import com.simibubi.create.foundation.utility.CreateLang;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.NotNull;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.List;
 
 @Mixin(value = StationScreen.class, remap = false)
 public abstract class MixinStationScreen extends AbstractStationScreen {
-    @Shadow private EditBox trainNameBox;
+    @Shadow
+    private EditBox trainNameBox;
     private Checkbox limitEnableCheckbox;
     private List<ResourceLocation> iconTypes;
     private ScrollInput iconTypeScroll;
@@ -77,12 +80,12 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
         addRenderableWidget(limitEnableCheckbox);
 
         iconTypes = TrainIconType.REGISTRY.keySet()
-                .stream()
-                .toList();
+            .stream()
+            .toList();
         iconTypeScroll = new ScrollInput(x + 4, y + 17, 184, 14).titled(CreateLang.translateDirect("station.icon_type"));
         iconTypeScroll.withRange(0, iconTypes.size());
         iconTypeScroll.withStepFunction(ctx -> -iconTypeScroll.standardStep()
-                .apply(ctx));
+            .apply(ctx));
         iconTypeScroll.calling(s -> {
             Train train = displayedTrain.get();
             if (train != null) {

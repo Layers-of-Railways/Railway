@@ -20,5 +20,8 @@ package com.railwayteam.railways.content.custom_tracks;
 
 import com.simibubi.create.content.trains.track.ITrackBlock;
 
-/** marker interface */
-public interface TransparentSegmentTrackBlock extends ITrackBlock {}
+/**
+ * marker interface
+ */
+public interface TransparentSegmentTrackBlock extends ITrackBlock {
+}

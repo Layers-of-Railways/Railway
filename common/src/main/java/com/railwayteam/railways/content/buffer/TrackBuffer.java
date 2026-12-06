@@ -32,6 +32,7 @@ public class TrackBuffer extends SingleBlockEntityEdgePoint {
 
     /**
      * Prevent trains from stopping directly on buffers
+     *
      * @return padding to add to the train's stopping distance
      */
     public static int getBufferRoom(Train train) {
@@ -40,6 +41,7 @@ public class TrackBuffer extends SingleBlockEntityEdgePoint {
 
     /**
      * Prevent trains from stopping directly on buffers
+     *
      * @return padding to add to the train's stopping distance
      */
     public static int getBufferRoom(Train train, boolean backwards) {

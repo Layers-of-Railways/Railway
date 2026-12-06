@@ -18,6 +18,20 @@
 
 package com.railwayteam.railways.base.data.recipe;
 
+import static com.railwayteam.railways.compat.tracks.TrackCompatUtils.TRACK_COMPAT_MODS;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Stream;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.mixin.AccessorIngredient$TagValue;
 import com.railwayteam.railways.registry.CRItems;
@@ -29,17 +43,11 @@ import com.simibubi.create.content.kinetics.saw.CuttingRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipeBuilder;
 import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.simibubi.create.foundation.data.recipe.CommonMetal;
+
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.*;
-import java.util.function.Function;
-import java.util.stream.Stream;
-
-import static com.railwayteam.railways.compat.tracks.TrackCompatUtils.TRACK_COMPAT_MODS;
 
 public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
     public RailwaysSequencedAssemblyRecipeGen(PackOutput output) {
@@ -56,9 +64,10 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
 
     final EnumMap<DyeColor, GeneratedRecipe> CONDUCTOR_CAPS = new EnumMap<>(DyeColor.class);
     final Map<TrackMaterial, GeneratedRecipe> TRACKS = new HashMap<>();
+
     {
         for (DyeColor color : DyeColor.values()) {
-            String colorReg  = color.getName().toLowerCase(Locale.ROOT);
+            String colorReg = color.getName().toLowerCase(Locale.ROOT);
             CONDUCTOR_CAPS.put(color, create(colorReg + "_conductor_cap", b -> b.require(CRItems.woolByColor(color))
                 .transitionTo(CRItems.ITEM_INCOMPLETE_CONDUCTOR_CAP.get(color).get())
                 .addOutput(CRItems.ITEM_CONDUCTOR_CAP.get(color).get(), 1)
@@ -90,7 +99,7 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
                     if (sleeperIngredient.isEmpty()) continue;
                     TRACKS.put(material, create(
                         "track_" + (material.id.getNamespace().equals(Railways.MOD_ID)
-                            ? "" : material.id.getNamespace()+"_") + material.resourceName(),
+                            ? "" : material.id.getNamespace() + "_") + material.resourceName(),
                         b -> b.conditionalMaterial(material).require(baseMaterial.getBlock())
                             .transitionTo(CRItems.ITEM_INCOMPLETE_TRACK.get(material).get())
                             .addOutput(material.getBlock(), 1)
@@ -115,8 +124,8 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
                     Ingredient railsIngredient = baseMaterial.railsIngredient;
                     if (railsIngredient.values.length == 2 && Arrays.stream(railsIngredient.values).allMatch((value) -> {
                         return value instanceof Ingredient.TagValue tagValue
-                            && (((AccessorIngredient$TagValue)tagValue).getTag().equals(CommonMetal.IRON.nuggets)
-                            || ((AccessorIngredient$TagValue)tagValue).getTag().equals(CommonMetal.ZINC.nuggets));
+                            && (((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.IRON.nuggets)
+                            || ((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.ZINC.nuggets));
                     })) {
                         railsIngredient = Ingredient.fromValues(Stream.of(
                             AccessorIngredient$TagValue.railways$create(Ingredients.ironNugget()),
@@ -126,7 +135,7 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
                     Ingredient finalRailsIngredient = railsIngredient;
                     TRACKS.put(material, create(
                         "track_" + (material.id.getNamespace().equals(Railways.MOD_ID)
-                            ? "" : material.id.getNamespace()+"_") + material.resourceName(),
+                            ? "" : material.id.getNamespace() + "_") + material.resourceName(),
                         b -> b.conditionalMaterial(material).require(sleeperIngredient)
                             .transitionTo(CRItems.ITEM_INCOMPLETE_TRACK.get(material).get())
                             .addOutput(material.getBlock(), 1)
@@ -154,7 +163,7 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
 
             TRACKS.put(material, create(
                 "track_" + (material.id.getNamespace().equals(Railways.MOD_ID)
-                    ? "" : material.id.getNamespace()+"_") + material.resourceName(),
+                    ? "" : material.id.getNamespace() + "_") + material.resourceName(),
                 b -> b.conditionalMaterial(material).require(material.sleeperIngredient)
                     .transitionTo(CRItems.ITEM_INCOMPLETE_TRACK.get(material).get())
                     .addOutput(material.getBlock(), 1)

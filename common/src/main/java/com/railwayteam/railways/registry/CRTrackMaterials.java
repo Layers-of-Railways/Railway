@@ -18,6 +18,14 @@
 
 package com.railwayteam.railways.registry;
 
+import static com.simibubi.create.content.trains.track.TrackMaterialFactory.make;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.google.common.collect.ImmutableSet;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.custom_tracks.NoCollisionCustomTrackBlock;
@@ -29,28 +37,22 @@ import com.railwayteam.railways.mixin.AccessorBlockEntityType;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
-
-import static com.simibubi.create.content.trains.track.TrackMaterialFactory.make;
 
 public class CRTrackMaterials {
     public static final TrackMaterial
         ACACIA = make(Railways.asResource("acacia"))
-            .lang("Acacia")
-            .block(() -> CRBlocks.ACACIA_TRACK)
-            .particle(new ResourceLocation("block/acacia_planks"))
-            .sleeper(Blocks.ACACIA_SLAB)
-            .standardModels()
-            .build(),
+        .lang("Acacia")
+        .block(() -> CRBlocks.ACACIA_TRACK)
+        .particle(new ResourceLocation("block/acacia_planks"))
+        .sleeper(Blocks.ACACIA_SLAB)
+        .standardModels()
+        .build(),
         BIRCH = make(Railways.asResource("birch"))
             .lang("Birch")
             .block(() -> CRBlocks.BIRCH_TRACK)
@@ -175,8 +177,7 @@ public class CRTrackMaterials {
             .standardModels()
             .build(),
         WIDE_GAUGE_ANDESITE = wideVariant(TrackMaterial.ANDESITE),
-        NARROW_GAUGE_ANDESITE = narrowVariant(TrackMaterial.ANDESITE)
-        ;
+        NARROW_GAUGE_ANDESITE = narrowVariant(TrackMaterial.ANDESITE);
 
     public static final Map<TrackMaterial, TrackMaterial> WIDE_GAUGE = new HashMap<>();
     public static final Map<TrackMaterial, TrackMaterial> WIDE_GAUGE_REVERSE = new HashMap<>();
@@ -274,7 +275,8 @@ public class CRTrackMaterials {
         }
     }
 
-    public static void register() {}
+    public static void register() {
+    }
 
     public static void addToBlockEntityType(TrackBlock block) {
         BlockEntityType<?> type;

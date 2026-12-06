@@ -18,11 +18,11 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.standard.triple_axle;
 
+import static com.railwayteam.railways.registry.CRBlockPartials.RADIAL_FRAME;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.standard.triple_axle.base.TripleAxleBogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.simibubi.create.AllPartialModels;
-
-import static com.railwayteam.railways.registry.CRBlockPartials.RADIAL_FRAME;
 
 public class RadialBogeyDisplay extends TripleAxleBogeyDisplay {
     public RadialBogeyDisplay(ElementProvider<?> prov) {

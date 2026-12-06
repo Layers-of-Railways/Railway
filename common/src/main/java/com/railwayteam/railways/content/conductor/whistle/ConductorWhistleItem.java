@@ -18,6 +18,15 @@
 
 package com.railwayteam.railways.content.conductor.whistle;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+import org.apache.commons.lang3.mutable.MutableObject;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.mixin.AccessorCarriage;
@@ -45,6 +54,7 @@ import com.simibubi.create.content.trains.track.ITrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlockOutline;
 import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
 import com.simibubi.create.foundation.utility.CreateLang;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -72,14 +82,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import org.apache.commons.lang3.mutable.MutableObject;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
 
 public class ConductorWhistleItem extends TrackTargetingBlockItem {
 
@@ -88,14 +90,15 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
     public ConductorWhistleItem(Block block, Item.Properties properties) {
         super(block, properties, EdgePointType.STATION);
     }
+
     @Override
     public boolean useOnCurve(TrackBlockOutline.BezierPointSelection selection, ItemStack stack) { //Not worth the effort
         return false;
     }
 
     private static InteractionResult fail(Player player, String message) {
-        player.displayClientMessage(Component.translatable("railways.whistle.failure."+message).withStyle(ChatFormatting.RED), true);
-        player.displayClientMessage(Component.translatable("railways.whistle.failure."+message).withStyle(ChatFormatting.RED), false);
+        player.displayClientMessage(Component.translatable("railways.whistle.failure." + message).withStyle(ChatFormatting.RED), true);
+        player.displayClientMessage(Component.translatable("railways.whistle.failure." + message).withStyle(ChatFormatting.RED), false);
         return InteractionResult.FAIL;
     }
 
@@ -163,14 +166,16 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
         BlockState state = level.getBlockState(pos);
         Player player = pContext.getPlayer();
         CompoundTag stackTag = stack.getTag();
-        if(stackTag == null) return InteractionResult.FAIL;
+        if (stackTag == null) return InteractionResult.FAIL;
         UUID trainId = stackTag.getUUID("SelectedTrain");
         Train train = Create.RAILWAYS.trains.get(trainId);
 
         if (player == null || train == null)
             return InteractionResult.FAIL;
 
-        if (player instanceof DeployerFakePlayer && state.getBlock() instanceof AirBlock && train.runtime.isAutoSchedule) {train.runtime.discardSchedule();}
+        if (player instanceof DeployerFakePlayer && state.getBlock() instanceof AirBlock && train.runtime.isAutoSchedule) {
+            train.runtime.discardSchedule();
+        }
 
 
         if (player.isSteppingCarefully() && stack.hasTag()) {
@@ -217,7 +222,7 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
             if (state.getBlock() instanceof ITrackBlock track) {
                 Vec3 lookAngle = player.getLookAngle();
                 boolean front = track.getNearestTrackAxis(level, pos, state, lookAngle)
-                        .getSecond() == Direction.AxisDirection.POSITIVE;
+                    .getSecond() == Direction.AxisDirection.POSITIVE;
 
                 stackTag.put("SelectedPos", NbtUtils.writeBlockPos(pos));
                 stackTag.putBoolean("SelectedDirection", front);
@@ -230,7 +235,7 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
 
                 if (result.getValue().feedback != null) {
                     player.displayClientMessage(CreateLang.translateDirect(result.getValue().feedback)
-                            .withStyle(ChatFormatting.RED), true);
+                        .withStyle(ChatFormatting.RED), true);
                     AllSoundEvents.DENY.play(level, null, pos, .5f, 1);
                     return InteractionResult.FAIL;
                 }
@@ -240,9 +245,9 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
                 for (Direction direction : directions) {
                     BlockPos placePos = pos.relative(direction);
                     Vec3 hitPos = new Vec3(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)
-                            .add(direction.getStepX() * 0.5, direction.getStepY() * 0.5, direction.getStepZ() * 0.5);
+                        .add(direction.getStepX() * 0.5, direction.getStepY() * 0.5, direction.getStepZ() * 0.5);
                     BlockPlaceContext ctx = new BlockPlaceContext(
-                            player, pContext.getHand(), stack, new BlockHitResult(hitPos, direction.getOpposite(), placePos, false)
+                        player, pContext.getHand(), stack, new BlockHitResult(hitPos, direction.getOpposite(), placePos, false)
                     );
                     if (level.getBlockState(placePos).canBeReplaced(ctx)) {
                         successDirection = direction;
@@ -278,9 +283,7 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
                 stackTag.remove("BlockEntityTag");
                 stack.setTag(stackTag);
 
-            }
-
-            else if (level.getBlockEntity(pos) instanceof StationBlockEntity stationBe) {
+            } else if (level.getBlockEntity(pos) instanceof StationBlockEntity stationBe) {
                 stationName = Objects.requireNonNull(stationBe.getStation()).name;
             }
 

@@ -18,7 +18,12 @@
 
 package com.railwayteam.railways.content.buffer;
 
+import java.util.Locale;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import com.railwayteam.railways.Railways;
+
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -28,13 +33,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
-import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.Locale;
-
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class StandardTrackBufferBlock extends WoodVariantTrackBufferBlock {
     public static final EnumProperty<Style> STYLE = EnumProperty.create("style", Style.class);
+
     public StandardTrackBufferBlock(Properties pProperties) {
         super(pProperties);
         registerDefaultState(defaultBlockState().setValue(STYLE, Style.STANDARD));
@@ -52,10 +55,10 @@ public class StandardTrackBufferBlock extends WoodVariantTrackBufferBlock {
 
     public enum Style implements StringRepresentable {
         STANDARD("buffer_stop"),
-        SHORT("buffer_stop_short_support")
-        ;
+        SHORT("buffer_stop_short_support");
 
         private final String model;
+
         Style(String model) {
             this.model = model;
         }

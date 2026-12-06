@@ -18,9 +18,12 @@
 
 package com.railwayteam.railways.content.buffer.headstock;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.buffer.IDyedBuffer;
 import com.railwayteam.railways.util.BlockStateUtils;
 import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionResult;
@@ -31,7 +34,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 
 public class CopycatHeadstockBlockEntity extends CopycatBlockEntity implements IDyedBuffer {
     @Nullable
@@ -77,7 +79,7 @@ public class CopycatHeadstockBlockEntity extends CopycatBlockEntity implements I
     }
 
     public InteractionResult applyDyeIfValid(ItemStack stack) {
-        if (!(stack.getItem()instanceof DyeItem dyeItem))
+        if (!(stack.getItem() instanceof DyeItem dyeItem))
             return InteractionResult.PASS;
         DyeColor color = dyeItem.getDyeColor();
         if (color == this.color)

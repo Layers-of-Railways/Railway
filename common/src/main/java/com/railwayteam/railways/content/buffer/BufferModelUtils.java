@@ -18,7 +18,14 @@
 
 package com.railwayteam.railways.content.buffer;
 
+import java.util.EnumMap;
+import java.util.List;
+import java.util.function.UnaryOperator;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.Railways;
+
 import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.catnip.render.StitchedSprite;
 import net.fabricmc.api.EnvType;
@@ -33,11 +40,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.EnumMap;
-import java.util.List;
-import java.util.function.UnaryOperator;
 
 @Environment(EnvType.CLIENT)
 public class BufferModelUtils {
@@ -126,5 +128,6 @@ public class BufferModelUtils {
     }
 
     // ensure that sprites get loaded
-    public static void register() {}
+    public static void register() {
+    }
 }

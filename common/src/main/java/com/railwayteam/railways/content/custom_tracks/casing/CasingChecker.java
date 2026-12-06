@@ -18,11 +18,11 @@
 
 package com.railwayteam.railways.content.custom_tracks.casing;
 
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SlabBlock;
-
 import static com.railwayteam.railways.registry.CRTags.AllBlockTags.TRACK_CASING_BLACKLIST;
 import static com.railwayteam.railways.registry.CRTags.AllBlockTags.TRACK_CASING_WHITELIST;
+
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
 
 public class CasingChecker {
     public static boolean isValid(Block block) {

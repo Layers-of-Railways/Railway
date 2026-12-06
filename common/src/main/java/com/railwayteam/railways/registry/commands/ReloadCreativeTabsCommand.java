@@ -21,6 +21,7 @@ package com.railwayteam.railways.registry.commands;
 
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.railwayteam.railways.mixin.AccessorCreativeModeTabs;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;

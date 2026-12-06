@@ -23,6 +23,7 @@ import com.simibubi.create.content.trains.graph.EdgePointType;
 import com.simibubi.create.content.trains.track.TrackBlockOutline;
 import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
 import com.tterrag.registrate.util.nullness.NonNullBiFunction;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 

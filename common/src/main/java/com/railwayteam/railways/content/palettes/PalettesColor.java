@@ -18,9 +18,17 @@
 
 package com.railwayteam.railways.content.palettes;
 
+import java.util.function.IntFunction;
+import java.util.function.Supplier;
+
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.palettes.painting.PaintFluid;
 import com.railwayteam.railways.util.Utils;
 import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.ByIdMap;
@@ -29,54 +37,52 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.MapColor;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.function.IntFunction;
-import java.util.function.Supplier;
 
 public enum PalettesColor implements StringRepresentable {
-    NETHERITE(  28, "netherite",    0x4e4449, MapColor.COLOR_BLACK,       () -> () -> Blocks.NETHERITE_BLOCK),
-    BROWN(      12, "brown",        0x564239, MapColor.COLOR_BROWN,       AllPaletteStoneTypes.SCORIA),
-    MAROON(     16, "maroon",       0x732232, MapColor.COLOR_RED),
-    RED(        14, "red",          0x953340, MapColor.COLOR_RED,         AllPaletteStoneTypes.CRIMSITE),
-    VERMILION(  29, "vermilion",    0xad4847, MapColor.COLOR_RED),
-    ORANGE(      1, "orange",       0xc75e4e, MapColor.COLOR_ORANGE),
-    GRANITE(    17, "granite",      0xa56d54, MapColor.COLOR_ORANGE,      AllPaletteStoneTypes.GRANITE),
-    DRIPSTONE(  18, "dripstone",    0x95735c, MapColor.COLOR_YELLOW,      AllPaletteStoneTypes.DRIPSTONE),
-    OCHRUM(     19, "ochrum",       0xaf8c54, MapColor.COLOR_YELLOW,      AllPaletteStoneTypes.OCHRUM),
-    YELLOW(      4, "yellow",       0xd39a4a, MapColor.COLOR_YELLOW),
-    CHARTREUSE( 20, "chartreuse",   0x7faf4a, MapColor.COLOR_LIGHT_GREEN),
-    OLIVE_GREEN(30, "olive_green",  0x49733a, MapColor.COLOR_LIGHT_GREEN),
-    LIME(        5, "lime",         0x3e882a, MapColor.COLOR_LIGHT_GREEN),
-    GREEN(      13, "green",        0x1a7537, MapColor.COLOR_GREEN),
-    PINE_GREEN( 21, "pine_green",   0x0e5331, MapColor.COLOR_GREEN),
-    CYAN(        9, "cyan",         0x1b6557, MapColor.COLOR_CYAN,        AllPaletteStoneTypes.VERIDIUM),
-    SEA_GREEN(  31, "sea_green",    0x2b5e65, MapColor.COLOR_CYAN),
-    TURQUOISE(  22, "turquoise",    0x19827f, MapColor.COLOR_CYAN),
-    LIGHT_BLUE(  3, "light_blue",   0x50a5c0, MapColor.COLOR_LIGHT_BLUE),
-    BLUE(       11, "blue",         0x43607e, MapColor.COLOR_BLUE,        AllPaletteStoneTypes.ASURINE),
-    ROYAL_BLUE( 23, "royal_blue",   0x373c69, MapColor.COLOR_BLUE),
-    PURPLE(     10, "purple",       0x673f95, MapColor.COLOR_PURPLE),
-    MAGENTA(     2, "magenta",      0xac3673, MapColor.COLOR_MAGENTA),
-    PINK(        6, "pink",         0xdd6995, MapColor.COLOR_PINK),
-    WHITE(       0, "white",        0xe6e6ee, MapColor.SNOW,              AllPaletteStoneTypes.CALCITE),
-    DIORITE(    24, "diorite",      0xbfc0c4, MapColor.SNOW,              AllPaletteStoneTypes.DIORITE),
-    LIMESTONE(  25, "limestone",    0xd1ccbe, MapColor.COLOR_LIGHT_GRAY,  AllPaletteStoneTypes.LIMESTONE),
-    LIGHT_GRAY(  8, "light_gray",   0x979796, MapColor.COLOR_LIGHT_GRAY,  AllPaletteStoneTypes.ANDESITE),
-    TUFF(       26, "tuff",         0x767670, MapColor.COLOR_LIGHT_GRAY,  AllPaletteStoneTypes.TUFF),
-    GRAY(        7, "gray",         0x545455, MapColor.COLOR_GRAY,        AllPaletteStoneTypes.DEEPSLATE),
-    SCORCHIA(   27, "scorchia",     0x28302f, MapColor.COLOR_GRAY,        AllPaletteStoneTypes.SCORCHIA),
-    BLACK(      15, "black",        0x282930, MapColor.COLOR_BLACK),
+    NETHERITE(28, "netherite", 0x4e4449, MapColor.COLOR_BLACK, () -> () -> Blocks.NETHERITE_BLOCK),
+    BROWN(12, "brown", 0x564239, MapColor.COLOR_BROWN, AllPaletteStoneTypes.SCORIA),
+    MAROON(16, "maroon", 0x732232, MapColor.COLOR_RED),
+    RED(14, "red", 0x953340, MapColor.COLOR_RED, AllPaletteStoneTypes.CRIMSITE),
+    VERMILION(29, "vermilion", 0xad4847, MapColor.COLOR_RED),
+    ORANGE(1, "orange", 0xc75e4e, MapColor.COLOR_ORANGE),
+    GRANITE(17, "granite", 0xa56d54, MapColor.COLOR_ORANGE, AllPaletteStoneTypes.GRANITE),
+    DRIPSTONE(18, "dripstone", 0x95735c, MapColor.COLOR_YELLOW, AllPaletteStoneTypes.DRIPSTONE),
+    OCHRUM(19, "ochrum", 0xaf8c54, MapColor.COLOR_YELLOW, AllPaletteStoneTypes.OCHRUM),
+    YELLOW(4, "yellow", 0xd39a4a, MapColor.COLOR_YELLOW),
+    CHARTREUSE(20, "chartreuse", 0x7faf4a, MapColor.COLOR_LIGHT_GREEN),
+    OLIVE_GREEN(30, "olive_green", 0x49733a, MapColor.COLOR_LIGHT_GREEN),
+    LIME(5, "lime", 0x3e882a, MapColor.COLOR_LIGHT_GREEN),
+    GREEN(13, "green", 0x1a7537, MapColor.COLOR_GREEN),
+    PINE_GREEN(21, "pine_green", 0x0e5331, MapColor.COLOR_GREEN),
+    CYAN(9, "cyan", 0x1b6557, MapColor.COLOR_CYAN, AllPaletteStoneTypes.VERIDIUM),
+    SEA_GREEN(31, "sea_green", 0x2b5e65, MapColor.COLOR_CYAN),
+    TURQUOISE(22, "turquoise", 0x19827f, MapColor.COLOR_CYAN),
+    LIGHT_BLUE(3, "light_blue", 0x50a5c0, MapColor.COLOR_LIGHT_BLUE),
+    BLUE(11, "blue", 0x43607e, MapColor.COLOR_BLUE, AllPaletteStoneTypes.ASURINE),
+    ROYAL_BLUE(23, "royal_blue", 0x373c69, MapColor.COLOR_BLUE),
+    PURPLE(10, "purple", 0x673f95, MapColor.COLOR_PURPLE),
+    MAGENTA(2, "magenta", 0xac3673, MapColor.COLOR_MAGENTA),
+    PINK(6, "pink", 0xdd6995, MapColor.COLOR_PINK),
+    WHITE(0, "white", 0xe6e6ee, MapColor.SNOW, AllPaletteStoneTypes.CALCITE),
+    DIORITE(24, "diorite", 0xbfc0c4, MapColor.SNOW, AllPaletteStoneTypes.DIORITE),
+    LIMESTONE(25, "limestone", 0xd1ccbe, MapColor.COLOR_LIGHT_GRAY, AllPaletteStoneTypes.LIMESTONE),
+    LIGHT_GRAY(8, "light_gray", 0x979796, MapColor.COLOR_LIGHT_GRAY, AllPaletteStoneTypes.ANDESITE),
+    TUFF(26, "tuff", 0x767670, MapColor.COLOR_LIGHT_GRAY, AllPaletteStoneTypes.TUFF),
+    GRAY(7, "gray", 0x545455, MapColor.COLOR_GRAY, AllPaletteStoneTypes.DEEPSLATE),
+    SCORCHIA(27, "scorchia", 0x28302f, MapColor.COLOR_GRAY, AllPaletteStoneTypes.SCORCHIA),
+    BLACK(15, "black", 0x282930, MapColor.COLOR_BLACK),
     ;
     private static final IntFunction<PalettesColor> BY_ID = ByIdMap.continuous(PalettesColor::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
     @SuppressWarnings("deprecation")
     public static final StringRepresentable.EnumCodec<PalettesColor> CODEC = StringRepresentable.fromEnum(PalettesColor::values);
 
-    /** guaranteed to match the appropriate {@link DyeColor}, if such exists */
+    /**
+     * guaranteed to match the appropriate {@link DyeColor}, if such exists
+     */
     private final int id;
-    /** guaranteed to match the appropriate {@link DyeColor}, if such exists */
+    /**
+     * guaranteed to match the appropriate {@link DyeColor}, if such exists
+     */
     private final @NotNull String name;
     private final int diffuseColor;
     private final @NotNull MapColor mapColor;

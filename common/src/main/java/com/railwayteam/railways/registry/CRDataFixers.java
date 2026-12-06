@@ -18,6 +18,12 @@
 
 package com.railwayteam.railways.registry;
 
+import static com.railwayteam.railways.base.datafixerapi.DataFixesInternals.baseSchema;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.BiFunction;
+
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import com.mojang.datafixers.DataFixerBuilder;
 import com.mojang.datafixers.schemas.Schema;
@@ -33,16 +39,11 @@ import com.railwayteam.railways.base.datafix.schemas.V0;
 import com.railwayteam.railways.base.datafixerapi.DataFixesInternals;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.smokestack.block.variable.VariableStackPart;
+
 import net.minecraft.SharedConstants;
 import net.minecraft.util.datafix.fixes.AddNewChoices;
 import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
-
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.function.BiFunction;
-
-import static com.railwayteam.railways.base.datafixerapi.DataFixesInternals.baseSchema;
 
 public class CRDataFixers {
     //private static final BiFunction<Integer, Schema, Schema> SAME = Schema::new;
@@ -93,7 +94,7 @@ public class CRDataFixers {
         // need to convert simple stacks into variable stacks
         Schema schemaV11 = builder.addSchema(11, SAME_NAMESPACED);
         //noinspection unchecked
-        Pair<String, VariableStackPart>[] variableStacks = new Pair[] {
+        Pair<String, VariableStackPart>[] variableStacks = new Pair[]{
             Pair.of("long", VariableStackPart.SINGLE),
             Pair.of("coalburner", VariableStackPart.DOUBLE),
             Pair.of("oilburner", VariableStackPart.DOUBLE),
@@ -102,7 +103,7 @@ public class CRDataFixers {
         };
         for (var pair : variableStacks) {
             String blockId = "railways:smokestack_" + pair.getFirst();
-            builder.addFixer(new SmokestackPartFix(schemaV11, "Fix part BlockState for "+blockId, blockId, pair.getSecond()));
+            builder.addFixer(new SmokestackPartFix(schemaV11, "Fix part BlockState for " + blockId, blockId, pair.getSecond()));
         }
     }
 }

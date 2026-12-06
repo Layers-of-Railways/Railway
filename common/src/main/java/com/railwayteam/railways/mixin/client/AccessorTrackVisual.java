@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.mixin.client;
 
-import com.simibubi.create.content.trains.track.TrackVisual;
-import net.minecraft.core.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
+import com.simibubi.create.content.trains.track.TrackVisual;
+
+import net.minecraft.core.BlockPos;
+
 @Mixin(TrackVisual.class)
 public interface AccessorTrackVisual {
-	@Accessor("visualPos")
-	BlockPos railways$getVisualPos();
+    @Accessor("visualPos")
+    BlockPos railways$getVisualPos();
 }

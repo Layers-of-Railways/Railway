@@ -18,11 +18,21 @@
 
 package com.railwayteam.railways.mixin;
 
+import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingChecker;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.simibubi.create.content.trains.track.BezierConnection;
+
 import net.createmod.catnip.data.Couple;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -37,20 +47,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = BezierConnection.class, remap = false)
 public abstract class MixinBezierConnection implements IHasTrackCasing {
-    @Shadow public Couple<BlockPos> bePositions;
+    @Shadow
+    public Couple<BlockPos> bePositions;
 
-    @Shadow public abstract Vec3 getPosition(double t);
+    @Shadow
+    public abstract Vec3 getPosition(double t);
 
     @Unique
     protected Block railways$trackCasing;
@@ -113,11 +117,11 @@ public abstract class MixinBezierConnection implements IHasTrackCasing {
         }
     }
 
-  @Inject(method = "<init>(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/BlockPos;)V", at = @At("RETURN"), remap = true)
-  private void nbtConstructor(CompoundTag compound, BlockPos localTo, CallbackInfo ci) {
-    if (compound.contains("Casing", Tag.TAG_STRING)) {
-      if (compound.getString("Casing").equals("minecraft:block")) {
-		  Railways.LOGGER.error("NBTCtor trackCasing was minecraft:block!!! for BezierConnection: primary={}, secondary={}", bePositions.getFirst(), bePositions.getSecond());
+    @Inject(method = "<init>(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/BlockPos;)V", at = @At("RETURN"), remap = true)
+    private void nbtConstructor(CompoundTag compound, BlockPos localTo, CallbackInfo ci) {
+        if (compound.contains("Casing", Tag.TAG_STRING)) {
+            if (compound.getString("Casing").equals("minecraft:block")) {
+                Railways.LOGGER.error("NBTCtor trackCasing was minecraft:block!!! for BezierConnection: primary={}, secondary={}", bePositions.getFirst(), bePositions.getSecond());
             }
             //Railways.LOGGER.warn("NBTCtor: Casing="+compound.getString("Casing"));
             railways$setTrackCasing(BuiltInRegistries.BLOCK.get(ResourceLocation.of(compound.getString("Casing"), ':')));

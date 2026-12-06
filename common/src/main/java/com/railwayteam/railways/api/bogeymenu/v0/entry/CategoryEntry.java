@@ -18,18 +18,20 @@
 
 package com.railwayteam.railways.api.bogeymenu.v0.entry;
 
-import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerClient;
-import com.railwayteam.railways.impl.bogeymenu.v0.BogeyMenuManagerImpl;
-import com.simibubi.create.content.trains.bogey.BogeyStyle;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import java.util.ArrayList;
+import java.util.List;
+
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerClient;
+import com.railwayteam.railways.impl.bogeymenu.v0.BogeyMenuManagerImpl;
+import com.simibubi.create.content.trains.bogey.BogeyStyle;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 public class CategoryEntry {
     private final @NotNull Component name;

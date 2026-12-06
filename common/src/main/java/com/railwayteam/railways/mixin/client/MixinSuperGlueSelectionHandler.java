@@ -18,26 +18,31 @@
 
 package com.railwayteam.railways.mixin.client;
 
-import com.simibubi.create.AllSpecialTextures;
-import com.simibubi.create.content.contraptions.glue.SuperGlueSelectionHandler;
-import com.simibubi.create.content.contraptions.glue.SuperGlueSelectionHelper;
-import net.createmod.catnip.outliner.Outliner;
-import net.minecraft.client.Minecraft;
-import net.minecraft.core.BlockPos;
+import java.util.Set;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.Set;
+import com.simibubi.create.AllSpecialTextures;
+import com.simibubi.create.content.contraptions.glue.SuperGlueSelectionHandler;
+import com.simibubi.create.content.contraptions.glue.SuperGlueSelectionHelper;
+
+import net.createmod.catnip.outliner.Outliner;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 
 @Mixin(value = SuperGlueSelectionHandler.class, remap = false)
 public class MixinSuperGlueSelectionHandler {
 
-    @Shadow private BlockPos hoveredPos;
-    @Shadow private Object clusterOutlineSlot;
-    @Shadow private int clusterCooldown;
+    @Shadow
+    private BlockPos hoveredPos;
+    @Shadow
+    private Object clusterOutlineSlot;
+    @Shadow
+    private int clusterCooldown;
     private static final int CONTROL_HIGHLIGHT = 0x41bdc6;
 
     @Inject(method = "tick", at = @At(value = "RETURN", ordinal = 4))

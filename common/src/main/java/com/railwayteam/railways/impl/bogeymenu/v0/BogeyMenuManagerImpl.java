@@ -18,30 +18,38 @@
 
 package com.railwayteam.railways.impl.bogeymenu.v0;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.api.bogeymenu.v0.BogeyMenuManager;
 import com.railwayteam.railways.api.bogeymenu.v0.entry.BogeyEntry;
 import com.railwayteam.railways.api.bogeymenu.v0.entry.CategoryEntry;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 @ApiStatus.Internal
 public class BogeyMenuManagerImpl implements BogeyMenuManager {
-     /** Internal use only, do NOT touch. */
-    @ApiStatus.Internal public static final List<CategoryEntry> CATEGORIES = new ArrayList<>();
-    /** Internal use only, do NOT touch. */
-    @ApiStatus.Internal public static final Map<Pair<BogeyStyle, BogeySize>, Float> SIZES_TO_SCALE = new ConcurrentHashMap<>();
+    /**
+     * Internal use only, do NOT touch.
+     */
+    @ApiStatus.Internal
+    public static final List<CategoryEntry> CATEGORIES = new ArrayList<>();
+    /**
+     * Internal use only, do NOT touch.
+     */
+    @ApiStatus.Internal
+    public static final Map<Pair<BogeyStyle, BogeySize>, Float> SIZES_TO_SCALE = new ConcurrentHashMap<>();
 
     static {
         CATEGORIES.add(CategoryEntry.FavoritesCategory.INSTANCE);

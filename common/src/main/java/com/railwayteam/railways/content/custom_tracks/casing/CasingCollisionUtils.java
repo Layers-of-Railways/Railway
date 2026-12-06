@@ -18,6 +18,14 @@
 
 package com.railwayteam.railways.content.custom_tracks.casing;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType;
@@ -26,18 +34,12 @@ import com.simibubi.create.content.trains.track.TrackBlockEntity;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
 import com.simibubi.create.content.trains.track.TrackShape;
 import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
 
 public class CasingCollisionUtils {
     private static final Map<TrackType, Map<TrackShape, Set<BlockPos>>> OFFSETS = new HashMap<>();
@@ -139,7 +141,7 @@ public class CasingCollisionUtils {
             .build()
             .s(TrackShape.CR_O)
             .o(-1, 1).o(0, 1).o(1, 1)
-            .o(-1, 0)              .o(1, 0)
+            .o(-1, 0).o(1, 0)
             .o(-1, -1).o(0, -1).o(1, -1)
             .build()
             .s(TrackShape.AE)
@@ -239,8 +241,7 @@ public class CasingCollisionUtils {
             .o(-1, 0)
             .o(-2, 0)
             .build()
-            .s(TrackShape.CR_O)
-        ;
+            .s(TrackShape.CR_O);
 
         for (int xOff = -2; xOff <= 2; xOff++) {
             for (int zOff = -2; zOff <= 2; zOff++) {

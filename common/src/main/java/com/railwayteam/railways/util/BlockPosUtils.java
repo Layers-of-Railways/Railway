@@ -25,7 +25,7 @@ public class BlockPosUtils {
 
     public static BlockPos normalize(BlockPos pos) {
         double length = Math.sqrt(pos.distSqr(Vec3i.ZERO));
-        return BlockPos.containing(Math.round(pos.getX()/length), Math.round(pos.getY()/length), Math.round(pos.getZ()/length));
+        return BlockPos.containing(Math.round(pos.getX() / length), Math.round(pos.getY() / length), Math.round(pos.getZ() / length));
     }
 
     public static BlockPos min(BlockPos a, BlockPos b) {

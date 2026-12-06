@@ -18,7 +18,10 @@
 
 package com.railwayteam.railways.registry;
 
-import static com.railwayteam.railways.registry.CRBlockPartials.*;
+import static com.railwayteam.railways.registry.CRBlockPartials.registerCustomCap;
+import static com.railwayteam.railways.registry.CRBlockPartials.registerCustomConductorNameBasedSkin;
+import static com.railwayteam.railways.registry.CRBlockPartials.registerCustomConductorOnlyCap;
+import static com.railwayteam.railways.registry.CRBlockPartials.registerCustomSkin;
 
 public class CRDevCaps {
     public static void register() {

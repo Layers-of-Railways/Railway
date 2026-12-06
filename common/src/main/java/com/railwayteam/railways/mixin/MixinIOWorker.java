@@ -18,17 +18,19 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.railwayteam.railways.base.datafixerapi.DataFixesInternals;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.chunk.storage.IOWorker;
+import java.util.concurrent.CompletableFuture;
+
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.concurrent.CompletableFuture;
+import com.railwayteam.railways.base.datafixerapi.DataFixesInternals;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.storage.IOWorker;
 
 @Mixin(IOWorker.class)
 public class MixinIOWorker {

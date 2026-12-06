@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.content.coupling.coupler;
 
+import java.util.UUID;
+
 import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.entity.Train;
@@ -26,12 +28,11 @@ import com.simibubi.create.content.trains.graph.TrackEdge;
 import com.simibubi.create.content.trains.graph.TrackGraph;
 import com.simibubi.create.content.trains.signal.SignalPropagator;
 import com.simibubi.create.content.trains.signal.SingleBlockEntityEdgePoint;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-
-import java.util.UUID;
 
 public class TrackCoupler extends SingleBlockEntityEdgePoint {
     private int activated;

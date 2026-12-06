@@ -18,20 +18,21 @@
 
 package com.railwayteam.railways.content.custom_tracks.phantom;
 
-import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
-import com.railwayteam.railways.mixin_interfaces.IPotentiallyInvisibleSpriteContents;
-import com.railwayteam.railways.registry.CRTags;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.SpriteContents;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
+import com.railwayteam.railways.mixin_interfaces.IPotentiallyInvisibleSpriteContents;
+import com.railwayteam.railways.registry.CRTags;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 
 public abstract class PhantomSpriteManager {
     private static final Map<ResourceLocation, WeakReference<SpriteContents>> map = new ConcurrentHashMap<>();
@@ -57,7 +58,7 @@ public abstract class PhantomSpriteManager {
     public static void tick(Minecraft mc) {
         visible = mc.player != null
             && (CRTags.AllItemTags.PHANTOM_TRACK_REVEALING.matches(mc.player.getItemBySlot(EquipmentSlot.MAINHAND).getItem())
-                || CRTags.AllItemTags.PHANTOM_TRACK_REVEALING.matches(mc.player.getItemBySlot(EquipmentSlot.OFFHAND).getItem()));
+            || CRTags.AllItemTags.PHANTOM_TRACK_REVEALING.matches(mc.player.getItemBySlot(EquipmentSlot.OFFHAND).getItem()));
         if (visible != lastVisible || firstRun) {
             firstRun = false;
             lastVisible = visible;

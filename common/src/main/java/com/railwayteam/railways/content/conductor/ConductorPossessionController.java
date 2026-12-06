@@ -18,6 +18,11 @@
 
 package com.railwayteam.railways.content.conductor;
 
+import java.util.Arrays;
+
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
 import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.compat.tweakeroo.TweakerooCompat;
@@ -25,6 +30,7 @@ import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.CameraMovePacket;
 import com.railwayteam.railways.util.packet.DismountCameraPacket;
 import com.railwayteam.railways.util.packet.SpyConductorInteractPacket;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -40,10 +46,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Arrays;
 
 public class ConductorPossessionController {
     @Environment(EnvType.CLIENT)
@@ -106,8 +108,7 @@ public class ConductorPossessionController {
                     dismount();
                     options.keyShift.setDown(false);
                 }
-            }
-            else {
+            } else {
                 if (wasUpPressed) {
                     //moveViewUp(cam);
                     options.keyUp.setDown(true);
@@ -182,8 +183,8 @@ public class ConductorPossessionController {
                 boolean bl5 = g != 0.0 || h != 0.0;
                 if (bl3 || bl5)
                     CRPackets.PACKETS.send(new CameraMovePacket(cam,
-                            new ServerboundMovePlayerPacket.PosRot(cam.getX(), cam.getY(), cam.getZ(),
-                                    cam.getYRot(), cam.getXRot(), cam.onGround())));
+                        new ServerboundMovePlayerPacket.PosRot(cam.getX(), cam.getY(), cam.getZ(),
+                            cam.getYRot(), cam.getXRot(), cam.onGround())));
             }
         } else if (wasMounted && !Mods.TWEAKEROO.runIfInstalled(() -> TweakerooCompat::inFreecam).orElse(false)) { // catch in case we didn't want to dismount
             wasMounted = false;
@@ -231,8 +232,7 @@ public class ConductorPossessionController {
                 if (wasMousePressed[2] = options.keyPickItem.isDown())
                     options.keyPickItem.setDown(false);
 
-            }
-            else {
+            } else {
                 /*if (wasMouseClicked[0]) {
                     KeyMapping.click(((AccessorKeyMapping) options.keyAttack).getKey());
                 }
@@ -254,8 +254,8 @@ public class ConductorPossessionController {
                         wasUsingBefore = true;
                         HitResult hitresult = mc.hitResult;
                         if (hitresult != null && hitresult.getType() == HitResult.Type.BLOCK && mc.level != null
-                                && hitresult instanceof BlockHitResult blockHitResult
-                                && ConductorEntity.canSpyInteract(mc.level.getBlockState(blockHitResult.getBlockPos()))) {
+                            && hitresult instanceof BlockHitResult blockHitResult
+                            && ConductorEntity.canSpyInteract(mc.level.getBlockState(blockHitResult.getBlockPos()))) {
                             CRPackets.PACKETS.send(new SpyConductorInteractPacket(blockHitResult.getBlockPos()));
                         }
                     }

@@ -18,6 +18,12 @@
 
 package com.railwayteam.railways.registry.commands;
 
+import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.literal;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -31,6 +37,7 @@ import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.ShadowTrainRestorePacket;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.entity.Train;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
@@ -38,12 +45,6 @@ import net.minecraft.commands.arguments.UuidArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-
-import static net.minecraft.commands.Commands.argument;
-import static net.minecraft.commands.Commands.literal;
 
 public class ShadowRealmCommand {
     public static ArgumentBuilder<CommandSourceStack, ?> register() {
@@ -118,7 +119,7 @@ public class ShadowRealmCommand {
         source.sendSuccess(() -> Component.literal("Use a wrench on a track to restore '").append(train.name).append("'"), true);
         return 1;
     }
-    
+
     private static ArgumentBuilder<CommandSourceStack, ?> kill() {
         return literal("kill")
             .then(argument("key", ResourceLocationArgument.id())

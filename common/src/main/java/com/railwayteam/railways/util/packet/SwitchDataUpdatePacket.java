@@ -21,6 +21,7 @@ package com.railwayteam.railways.util.packet;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock;
 import com.railwayteam.railways.content.switches.TrainHUDSwitchExtension;
 import com.railwayteam.railways.multiloader.S2CPacket;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;

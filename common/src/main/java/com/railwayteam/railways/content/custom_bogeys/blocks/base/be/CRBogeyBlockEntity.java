@@ -18,20 +18,21 @@
 
 package com.railwayteam.railways.content.custom_bogeys.blocks.base.be;
 
+import java.util.List;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.custom_bogeys.blocks.base.CRBogeyBlock;
 import com.railwayteam.railways.registry.CRBogeyStyles;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlockEntity;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
+
 import net.createmod.catnip.lang.Lang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.List;
 
 public class CRBogeyBlockEntity extends AbstractBogeyBlockEntity implements IHaveGoggleInformation {
     public CRBogeyBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -48,8 +49,8 @@ public class CRBogeyBlockEntity extends AbstractBogeyBlockEntity implements IHav
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         Lang.builder(Railways.MOD_ID)
-                .add(Component.empty().append(getStyle().displayName).withStyle(ChatFormatting.GOLD))
-                .forGoggles(tooltip);
+            .add(Component.empty().append(getStyle().displayName).withStyle(ChatFormatting.GOLD))
+            .forGoggles(tooltip);
         return true;
     }
 }

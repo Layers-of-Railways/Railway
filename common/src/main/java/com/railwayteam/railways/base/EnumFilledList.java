@@ -18,11 +18,13 @@
 
 package com.railwayteam.railways.base;
 
-import org.jetbrains.annotations.NotNull;
-
-import java.util.*;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.function.Function;
 import java.util.function.IntFunction;
+
+import org.jetbrains.annotations.NotNull;
 
 public class EnumFilledList<E extends Enum<E>, T> implements Iterable<T> {
     protected final Class<E> clazz;

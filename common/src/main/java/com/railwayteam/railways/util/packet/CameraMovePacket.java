@@ -18,12 +18,16 @@
 
 package com.railwayteam.railways.util.packet;
 
+import java.util.Collections;
+import java.util.Set;
+
 import com.google.common.primitives.Floats;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.multiloader.C2SPacket;
 import com.railwayteam.railways.multiloader.S2CPacket;
 import com.railwayteam.railways.registry.CRPackets;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -40,9 +44,6 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.Collections;
-import java.util.Set;
-
 public class CameraMovePacket implements C2SPacket, S2CPacket {
     final int id;
     final ServerboundMovePlayerPacket.PosRot packet;
@@ -52,7 +53,7 @@ public class CameraMovePacket implements C2SPacket, S2CPacket {
         this.id = entity.getId();
         this.packet = packet;
     }
-    
+
     public CameraMovePacket(FriendlyByteBuf buf) {
         this.id = buf.readVarInt();
         this.packet = ServerboundMovePlayerPacket.PosRot.read(buf);
@@ -156,7 +157,7 @@ public class CameraMovePacket implements C2SPacket, S2CPacket {
             if (true) {
                 float s;
                 float f2 = s = conductor.isFallFlying() ? 300.0f : 100.0f;
-                if (q - p > (double)(s * (float)r)) {// && !sender1.server.isSingleplayerOwner(sender1.getGameProfile())) {
+                if (q - p > (double) (s * (float) r)) {// && !sender1.server.isSingleplayerOwner(sender1.getGameProfile())) {
                     Railways.LOGGER.warn("{} moved too quickly! {},{},{}", sender1.getName().getString(), m, n, o);
                     teleport(sender1, conductor, conductor.getX(), conductor.getY(), conductor.getZ(), conductor.getYRot(), conductor.getXRot());
                     return;

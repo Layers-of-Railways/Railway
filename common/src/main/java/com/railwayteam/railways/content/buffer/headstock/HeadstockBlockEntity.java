@@ -18,8 +18,11 @@
 
 package com.railwayteam.railways.content.buffer.headstock;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.content.buffer.DyeableBlockEntity;
 import com.railwayteam.railways.content.buffer.IMaterialAdaptingBuffer;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
@@ -31,7 +34,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.NotNull;
 
 public class HeadstockBlockEntity extends DyeableBlockEntity implements IMaterialAdaptingBuffer {
 
@@ -48,7 +50,7 @@ public class HeadstockBlockEntity extends DyeableBlockEntity implements IMateria
     }
 
     public InteractionResult applyMaterialIfValid(ItemStack stack) {
-        if (!(stack.getItem()instanceof BlockItem blockItem))
+        if (!(stack.getItem() instanceof BlockItem blockItem))
             return InteractionResult.PASS;
         BlockState material = blockItem.getBlock()
             .defaultBlockState();

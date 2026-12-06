@@ -18,15 +18,17 @@
 
 package com.railwayteam.railways.mixin.client;
 
-import com.railwayteam.railways.registry.CRBlockPartials;
-import com.railwayteam.railways.util.AbstractionUtils;
-import com.simibubi.create.content.contraptions.actors.psi.PortableStorageInterfaceRenderer;
-import dev.engine_room.flywheel.lib.model.baked.PartialModel;
-import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import com.railwayteam.railways.registry.CRBlockPartials;
+import com.railwayteam.railways.util.AbstractionUtils;
+import com.simibubi.create.content.contraptions.actors.psi.PortableStorageInterfaceRenderer;
+
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.minecraft.world.level.block.state.BlockState;
 
 @Mixin(PortableStorageInterfaceRenderer.class)
 public class MixinPortableStorageInterfaceRenderer {
@@ -34,7 +36,7 @@ public class MixinPortableStorageInterfaceRenderer {
     private static void getMiddleForState(BlockState state, boolean lit, CallbackInfoReturnable<PartialModel> cir) {
         if (AbstractionUtils.portableFuelInterfaceBlockHasState(state))
             cir.setReturnValue(lit ? CRBlockPartials.PORTABLE_FUEL_INTERFACE_MIDDLE_POWERED
-                    : CRBlockPartials.PORTABLE_FUEL_INTERFACE_MIDDLE);
+                : CRBlockPartials.PORTABLE_FUEL_INTERFACE_MIDDLE);
     }
 
     @Inject(method = "getTopForState", at = @At("HEAD"), cancellable = true)

@@ -18,18 +18,20 @@
 
 package com.railwayteam.railways.util.packet;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerServer;
 import com.railwayteam.railways.multiloader.C2SPacket;
 import com.simibubi.create.AllBogeyStyles;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public class BogeyStyleSelectionPacket implements C2SPacket {
     final BogeyStyle style;
@@ -51,8 +53,8 @@ public class BogeyStyleSelectionPacket implements C2SPacket {
         if (buf.readBoolean()) {
             ResourceLocation sizeLoc = buf.readResourceLocation();
             size = BogeySizes.allSortedIncreasing().stream()
-                    .filter((s) -> s.id().equals(sizeLoc))
-                    .findFirst().orElse(null);
+                .filter((s) -> s.id().equals(sizeLoc))
+                .findFirst().orElse(null);
         } else {
             size = null;
         }

@@ -18,16 +18,17 @@
 
 package com.railwayteam.railways.util;
 
+import java.util.Set;
+import java.util.function.Function;
+
 import com.google.common.collect.ImmutableSet;
 import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.debug.DebugRenderer;
-
-import java.util.Set;
-import java.util.function.Function;
 
 public class DebugRendererExtensions {
     @Environment(EnvType.CLIENT)
@@ -48,8 +49,7 @@ public class DebugRendererExtensions {
         RAID(d -> d.raidDebugRenderer),
         GOAL_SELECTOR(g -> g.goalSelectorRenderer),
         GAME_TEST(g -> g.gameTestDebugRenderer),
-        GAME_EVENT(g -> g.gameEventListenerRenderer)
-        ;
+        GAME_EVENT(g -> g.gameEventListenerRenderer);
 
         private final Function<DebugRenderer, DebugRenderer.SimpleDebugRenderer> rendererSupplier;
 

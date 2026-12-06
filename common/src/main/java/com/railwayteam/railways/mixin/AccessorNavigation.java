@@ -19,13 +19,15 @@
 package com.railwayteam.railways.mixin;
 
 
-import com.simibubi.create.content.trains.entity.Navigation;
-import com.simibubi.create.content.trains.graph.TrackNode;
-import net.createmod.catnip.data.Couple;
+import java.util.List;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-import java.util.List;
+import com.simibubi.create.content.trains.entity.Navigation;
+import com.simibubi.create.content.trains.graph.TrackNode;
+
+import net.createmod.catnip.data.Couple;
 
 @Mixin(value = Navigation.class, remap = false)
 public interface AccessorNavigation {

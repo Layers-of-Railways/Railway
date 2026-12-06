@@ -18,6 +18,9 @@
 
 package com.railwayteam.railways.content.distant_signals;
 
+import java.util.Locale;
+import java.util.Optional;
+
 import com.railwayteam.railways.content.semaphore.SemaphoreBlockEntity;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkBlockEntity;
@@ -28,12 +31,10 @@ import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStat
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;
 import com.simibubi.create.content.trains.signal.SignalBlockEntity;
 import com.simibubi.create.content.trains.signal.SignalBlockEntity.SignalState;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-
-import java.util.Locale;
-import java.util.Optional;
 
 public class SignalDisplaySource extends SingleLineDisplaySource {
     @Override

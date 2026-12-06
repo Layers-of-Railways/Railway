@@ -18,6 +18,11 @@
 
 package com.railwayteam.railways.base.data.recipe;
 
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.data.compat.emi.EmiRecipeDefaultsGen;
 import com.railwayteam.railways.base.data.recipe.EnumRecipeList.PalettesRecipeList;
@@ -34,6 +39,7 @@ import com.railwayteam.railways.util.AbstractionUtils;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
+
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -51,10 +57,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCookingSerializer;
 import net.minecraft.world.level.ItemLike;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.function.Supplier;
-import java.util.function.UnaryOperator;
 
 @SuppressWarnings("unused")
 public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
@@ -299,8 +301,7 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
         HAZARD_STRIPES_DIAGONAL_BLACK_A = hazardStripesDiagonal(PalettesColor.BLACK, Styles.HAZARD_STRIPES_DIAGONAL_BLACK, false),
         HAZARD_STRIPES_DIAGONAL_BLACK_B = hazardStripesDiagonal(PalettesColor.BLACK, Styles.HAZARD_STRIPES_DIAGONAL_BLACK, true),
         HAZARD_STRIPES_DIAGONAL_WHITE_A = hazardStripesDiagonal(PalettesColor.WHITE, Styles.HAZARD_STRIPES_DIAGONAL_WHITE, false),
-        HAZARD_STRIPES_DIAGONAL_WHITE_B = hazardStripesDiagonal(PalettesColor.WHITE, Styles.HAZARD_STRIPES_DIAGONAL_WHITE, true)
-    ;
+        HAZARD_STRIPES_DIAGONAL_WHITE_B = hazardStripesDiagonal(PalettesColor.WHITE, Styles.HAZARD_STRIPES_DIAGONAL_WHITE, true);
 
     private PalettesRecipeList hazardStripesDiagonal(PalettesColor baseColor, Styles hazardStyle, boolean flipped) {
         char c1 = flipped ? '.' : '#';

@@ -18,8 +18,16 @@
 
 package com.railwayteam.railways.util;
 
+import static com.simibubi.create.content.trains.track.TrackBlock.HAS_BE;
+import static com.simibubi.create.content.trains.track.TrackBlock.SHAPE;
+import static com.simibubi.create.foundation.block.ProperWaterloggedBlock.WATERLOGGED;
+
+import java.util.HashMap;
+import java.util.Map;
+
 import com.google.common.collect.ImmutableMap;
 import com.simibubi.create.content.trains.track.TrackBlock;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -30,13 +38,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-
-import java.util.HashMap;
-import java.util.Map;
-
-import static com.simibubi.create.content.trains.track.TrackBlock.HAS_BE;
-import static com.simibubi.create.content.trains.track.TrackBlock.SHAPE;
-import static com.simibubi.create.foundation.block.ProperWaterloggedBlock.WATERLOGGED;
 
 
 public class BlockStateUtils {
@@ -79,6 +80,7 @@ public class BlockStateUtils {
         .build();
 
     private static final Map<DyeColor, Block> WOOL_MAP_REVERSE = new HashMap<>();
+
     static {
         for (Map.Entry<Block, DyeColor> entry : WOOL_MAP.entrySet()) {
             WOOL_MAP_REVERSE.put(entry.getValue(), entry.getKey());

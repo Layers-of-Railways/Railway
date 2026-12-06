@@ -18,12 +18,13 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.unified;
 
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.render.SpriteShiftEntry;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
 
 public interface ElementProvider<T extends Affine<T>> {
     @NotNull Affine<T> create(@NotNull PartialModel model);

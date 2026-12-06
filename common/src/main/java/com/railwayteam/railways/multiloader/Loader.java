@@ -18,43 +18,45 @@
 
 package com.railwayteam.railways.multiloader;
 
-import com.railwayteam.railways.compat.Mods;
-import com.railwayteam.railways.util.TextUtils;
-import dev.architectury.injectables.annotations.ExpectPlatform;
-import org.jetbrains.annotations.ApiStatus.Internal;
-
 import java.util.Locale;
 import java.util.function.Supplier;
 
+import org.jetbrains.annotations.ApiStatus.Internal;
+
+import com.railwayteam.railways.compat.Mods;
+import com.railwayteam.railways.util.TextUtils;
+
+import dev.architectury.injectables.annotations.ExpectPlatform;
+
 public enum Loader {
-	FORGE, NEOFORGE, FABRIC, QUILT;
+    FORGE, NEOFORGE, FABRIC, QUILT;
 
-	public static final Loader CURRENT = getCurrent();
+    public static final Loader CURRENT = getCurrent();
 
-	public boolean isCurrent() {
-		return this == CURRENT;
-	}
+    public boolean isCurrent() {
+        return this == CURRENT;
+    }
 
-	public void runIfCurrent(Supplier<Runnable> run) {
-		if (isCurrent())
-			run.get().run();
-	}
-	
-	public static String getFormatted() {
-		return TextUtils.titleCaseConversion(getActual().name().toLowerCase(Locale.ROOT));
-	}
+    public void runIfCurrent(Supplier<Runnable> run) {
+        if (isCurrent())
+            run.get().run();
+    }
 
-	// Returns the actual loader, ex: quilt on quilt instead of fabric for quilt
-	public static Loader getActual() {
-		//noinspection ConstantValue
-		if (FABRIC.isCurrent() && Mods.isModLoaded("quilt_loader"))
-			return QUILT;
-		return CURRENT;
-	}
+    public static String getFormatted() {
+        return TextUtils.titleCaseConversion(getActual().name().toLowerCase(Locale.ROOT));
+    }
 
-	@Internal
-	@ExpectPlatform
-	private static Loader getCurrent() {
-		throw new AssertionError();
-	}
+    // Returns the actual loader, ex: quilt on quilt instead of fabric for quilt
+    public static Loader getActual() {
+        //noinspection ConstantValue
+        if (FABRIC.isCurrent() && Mods.isModLoaded("quilt_loader"))
+            return QUILT;
+        return CURRENT;
+    }
+
+    @Internal
+    @ExpectPlatform
+    private static Loader getCurrent() {
+        throw new AssertionError();
+    }
 }

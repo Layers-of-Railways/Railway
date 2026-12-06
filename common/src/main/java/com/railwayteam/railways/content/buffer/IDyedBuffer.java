@@ -18,8 +18,9 @@
 
 package com.railwayteam.railways.content.buffer;
 
-import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.world.item.DyeColor;
 
 public interface IDyedBuffer {
     @Nullable DyeColor getColor();

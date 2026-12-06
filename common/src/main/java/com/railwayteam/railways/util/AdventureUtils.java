@@ -18,8 +18,9 @@
 
 package com.railwayteam.railways.util;
 
-import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.world.entity.player.Player;
 
 // copied from Create Fabric
 public class AdventureUtils {

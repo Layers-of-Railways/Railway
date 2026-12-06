@@ -18,10 +18,11 @@
 
 package com.railwayteam.railways.content.palettes.painting;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.registry.CRItems;
 import com.tterrag.registrate.util.entry.ItemEntry;
-import org.jetbrains.annotations.Nullable;
 
 public record PitcherColor(@Nullable PalettesColor color) {
     public static final PitcherColor SANDY_WATER = new PitcherColor(null);

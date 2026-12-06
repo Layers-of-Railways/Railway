@@ -18,6 +18,16 @@
 
 package com.railwayteam.railways.content.coupling.coupler;
 
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+
+import javax.annotation.Nullable;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.coupling.TrainUtils;
@@ -46,6 +56,7 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
+
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.lang.Lang;
 import net.createmod.catnip.lang.LangBuilder;
@@ -64,14 +75,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
-
-import javax.annotation.Nullable;
-import java.util.List;
-import java.util.Locale;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.UUID;
 
 public class TrackCouplerBlockEntity extends SmartBlockEntity implements TransformableBlockEntity, IHaveGoggleInformation {
 
@@ -289,9 +292,9 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
 
     private boolean isOkExceptGraph() {
         return cachedTrackState != null && cachedSecondaryTrackState != null &&
-                cachedTrackState.getBlock() instanceof ITrackBlock && cachedSecondaryTrackState.getBlock() instanceof ITrackBlock &&
-                cachedTrackState.hasProperty(TrackBlock.SHAPE) && cachedSecondaryTrackState.hasProperty(TrackBlock.SHAPE) &&
-                cachedTrackState.getValue(TrackBlock.SHAPE) == cachedSecondaryTrackState.getValue(TrackBlock.SHAPE);
+            cachedTrackState.getBlock() instanceof ITrackBlock && cachedSecondaryTrackState.getBlock() instanceof ITrackBlock &&
+            cachedTrackState.hasProperty(TrackBlock.SHAPE) && cachedSecondaryTrackState.hasProperty(TrackBlock.SHAPE) &&
+            cachedTrackState.getValue(TrackBlock.SHAPE) == cachedSecondaryTrackState.getValue(TrackBlock.SHAPE);
     }
 
     protected void updateOK() {
@@ -330,7 +333,7 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
         }
         if (CRConfigs.server().strictCoupler.get()) {
             edgePointsOk = edgePointLocations.getFirst().equals(secondEdgePointLocations.getFirst()) || edgePointLocations.getFirst().equals(secondEdgePointLocations.getSecond()) ||
-                    edgePointLocations.getSecond().equals(secondEdgePointLocations.getFirst()) || edgePointLocations.getSecond().equals(secondEdgePointLocations.getSecond());
+                edgePointLocations.getSecond().equals(secondEdgePointLocations.getFirst()) || edgePointLocations.getSecond().equals(secondEdgePointLocations.getSecond());
             if (!edgePointsOk)
                 setError2(Component.literal("Edge points not on same or adjacent edges"));
         } else {
@@ -374,8 +377,8 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
         Vec3 couplerSpatialPosition = Vec3.atBottomCenterOf(edgePoint.getGlobalPosition().above());
 //        return (coupler.isPrimary(relevantPoint.node1) || coupler.isPrimary(relevantPoint.node2)) && Math.abs(relevantPoint.position - (couplerPosition+0.5)) < .75;
         return (coupler.isPrimary(relevantPoint.node1) || coupler.isPrimary(relevantPoint.node2) ||
-                coupler.isPrimary(relevantPoint2.node1) || coupler.isPrimary(relevantPoint2.node2)) &&
-                wheelPosition.distanceToSqr(couplerSpatialPosition) < .8 * .8;
+            coupler.isPrimary(relevantPoint2.node1) || coupler.isPrimary(relevantPoint2.node2)) &&
+            wheelPosition.distanceToSqr(couplerSpatialPosition) < .8 * .8;
     }
 
     public AllowedOperationMode getAllowedOperationMode() {
@@ -417,7 +420,7 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
                 if (frontCarriage != null && primaryTrain.carriages.indexOf(frontCarriage) < primaryTrain.carriages.size() - 1) {
                     Carriage backCarriage = primaryTrain.carriages.get(primaryTrain.carriages.indexOf(frontCarriage) + 1);
                     if (isCarriageWheelOnPoint(backCarriage, coupler1, edgePoint1, true) &&
-                            Math.abs(primaryTrain.carriages.indexOf(frontCarriage) - primaryTrain.carriages.indexOf(backCarriage)) == 1) //Make sure that the carriages are actually next to each other
+                        Math.abs(primaryTrain.carriages.indexOf(frontCarriage) - primaryTrain.carriages.indexOf(backCarriage)) == 1) //Make sure that the carriages are actually next to each other
                         return new OperationInfo(OperationMode.DECOUPLING, frontCarriage, backCarriage);
                     else
                         setError(Component.translatable("railways.tooltip.coupler.error.carriage_alignment"));
@@ -429,7 +432,7 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
                 Carriage primaryCarriage = getCarriageOnPoint(primaryTrain, coupler1, edgePoint1, true);
                 Carriage secondaryCarriage = getCarriageOnPoint(secondaryTrain, coupler2, edgePoint2, false);
                 if (primaryCarriage != null && secondaryCarriage != null && primaryTrain.carriages.indexOf(primaryCarriage) == 0 &&
-                        secondaryTrain.carriages.indexOf(secondaryCarriage) == secondaryTrain.carriages.size() - 1) {
+                    secondaryTrain.carriages.indexOf(secondaryCarriage) == secondaryTrain.carriages.size() - 1) {
                     // ensure correct order when only one bogey (if 'outer' points are closer together than 'inner' points, then something is off
                     double outerLength = secondaryCarriage.getLeadingPoint().getPosition(secondaryTrain.graph)
                         .subtract(primaryCarriage.getTrailingPoint().getPosition(primaryTrain.graph))
@@ -481,7 +484,7 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
 
         public boolean permitted(AllowedOperationMode allowedMode) {
             return this == OperationMode.NONE || allowedMode == AllowedOperationMode.BOTH || (allowedMode == AllowedOperationMode.COUPLING && this == OperationMode.COUPLING) ||
-                    (allowedMode == AllowedOperationMode.DECOUPLING && this == OperationMode.DECOUPLING);
+                (allowedMode == AllowedOperationMode.DECOUPLING && this == OperationMode.DECOUPLING);
         }
     }
 
@@ -526,8 +529,8 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
     @Override
     protected AABB createRenderBoundingBox() {
         return new AABB(worldPosition, edgePoint.getGlobalPosition())
-                .minmax(new AABB(worldPosition, secondEdgePoint.getGlobalPosition()))
-                .inflate(2);
+            .minmax(new AABB(worldPosition, secondEdgePoint.getGlobalPosition()))
+            .inflate(2);
     }
 
     @Override
@@ -614,8 +617,8 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
 
         public boolean matches(@Nullable ClientInfo other) {
             return other != null && mode == other.mode && trainName1.equals(other.trainName1) &&
-                    trainName2.equals(other.trainName2) && edgePointsOk == other.edgePointsOk &&
-                    Objects.equals(error, other.error) && Objects.equals(error2, other.error2);
+                trainName2.equals(other.trainName2) && edgePointsOk == other.edgePointsOk &&
+                Objects.equals(error, other.error) && Objects.equals(error2, other.error2);
         }
     }
 
@@ -636,35 +639,35 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         b().translate("tooltip.coupler.header").forGoggles(tooltip);
         b().translate("tooltip.coupler.mode")
-                .style(ChatFormatting.YELLOW)
-                .forGoggles(tooltip);
+            .style(ChatFormatting.YELLOW)
+            .forGoggles(tooltip);
         b().translate("coupler.mode." + getAllowedOperationMode().getSerializedName())
-                .style(ChatFormatting.YELLOW)
-                .forGoggles(tooltip);
+            .style(ChatFormatting.YELLOW)
+            .forGoggles(tooltip);
 
         String train1 = clientInfo == null ? "None" : clientInfo.trainName1;
         String train2 = clientInfo == null ? "None" : clientInfo.trainName2;
         OperationMode operationMode = clientInfo == null ? OperationMode.NONE : clientInfo.mode;
         b().translate("tooltip.coupler.train1", train1)
-                .style(ChatFormatting.GOLD)
-                .forGoggles(tooltip);
+            .style(ChatFormatting.GOLD)
+            .forGoggles(tooltip);
         b().translate("tooltip.coupler.train2", train2)
-                .style(ChatFormatting.GOLD)
-                .forGoggles(tooltip);
+            .style(ChatFormatting.GOLD)
+            .forGoggles(tooltip);
 
         b().translate("tooltip.coupler.action." + operationMode.name().toLowerCase(Locale.ROOT))
-                .style(ChatFormatting.GREEN)
-                .forGoggles(tooltip);
+            .style(ChatFormatting.GREEN)
+            .forGoggles(tooltip);
         if (clientInfo != null) {
             if (clientInfo.error != null) {
                 b().add(clientInfo.error)
-                        .style(ChatFormatting.DARK_RED)
-                        .forGoggles(tooltip);
+                    .style(ChatFormatting.DARK_RED)
+                    .forGoggles(tooltip);
             }
             if (clientInfo.error2 != null && CRConfigs.client().showExtendedCouplerDebug.get()) {
                 b().add(clientInfo.error2)
-                        .style(ChatFormatting.DARK_PURPLE)
-                        .forGoggles(tooltip);
+                    .style(ChatFormatting.DARK_PURPLE)
+                    .forGoggles(tooltip);
             }
         }
         return true;

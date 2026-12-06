@@ -18,10 +18,11 @@
 
 package com.railwayteam.railways.content.distant_signals;
 
-import com.simibubi.create.content.trains.signal.SignalBlockEntity;
+import java.util.Optional;
+
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
+import com.simibubi.create.content.trains.signal.SignalBlockEntity;
 
 public interface IOverridableSignal {
     default void railways$refresh(@Nullable SignalBlockEntity signalBE, SignalBlockEntity.SignalState state, int ticks) {

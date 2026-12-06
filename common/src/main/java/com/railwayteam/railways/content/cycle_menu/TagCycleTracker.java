@@ -18,16 +18,18 @@
 
 package com.railwayteam.railways.content.cycle_menu;
 
-import com.google.common.collect.ImmutableList;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.google.common.collect.ImmutableList;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 
 public class TagCycleTracker {
     private final List<TagKey<Item>> CYCLING_TAGS = new ArrayList<>();

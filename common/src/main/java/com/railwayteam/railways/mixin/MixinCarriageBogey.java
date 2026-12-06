@@ -18,26 +18,30 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.railwayteam.railways.content.custom_bogeys.special.invisible.InvisibleBogeyBlock;
-import com.railwayteam.railways.content.custom_bogeys.special.monobogey.InvisibleMonoBogeyBlock;
-import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
-import com.simibubi.create.content.trains.entity.CarriageBogey;
-import net.createmod.catnip.data.Couple;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.railwayteam.railways.content.custom_bogeys.special.invisible.InvisibleBogeyBlock;
+import com.railwayteam.railways.content.custom_bogeys.special.monobogey.InvisibleMonoBogeyBlock;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
+import com.simibubi.create.content.trains.entity.CarriageBogey;
+
+import net.createmod.catnip.data.Couple;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.phys.Vec3;
+
 @Mixin(value = CarriageBogey.class, remap = false)
 public class MixinCarriageBogey {
-    @Shadow AbstractBogeyBlock<?> type;
+    @Shadow
+    AbstractBogeyBlock<?> type;
 
-    @Shadow public Couple<Vec3> couplingAnchors;
+    @Shadow
+    public Couple<Vec3> couplingAnchors;
 
     // ensure that railways:mono_bogey_upside_down is updated to railways:mono_bogey and upside_down is set to true
     @WrapOperation(method = "read", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;getString(Ljava/lang/String;)Ljava/lang/String;", remap = true))
@@ -53,7 +57,7 @@ public class MixinCarriageBogey {
 
     @Inject(method = "updateCouplingAnchor", at = @At(value = "INVOKE", target = "Lnet/createmod/catnip/data/Couple;set(ZLjava/lang/Object;)V"), cancellable = true)
     private void railways$hideInvisibleCoupler(Vec3 entityPos, float entityXRot, float entityYRot, int bogeySpacing,
-                                          float partialTicks, boolean leading, CallbackInfo ci) {
+                                               float partialTicks, boolean leading, CallbackInfo ci) {
         if (type instanceof InvisibleBogeyBlock || type instanceof InvisibleMonoBogeyBlock) {
             couplingAnchors.set(leading, null);
             ci.cancel();

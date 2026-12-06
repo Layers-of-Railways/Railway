@@ -24,17 +24,18 @@
 
 package com.railwayteam.railways.util;
 
-import com.railwayteam.railways.annotation.mixin.ConditionalMixin;
-import com.railwayteam.railways.annotation.mixin.DevEnvMixin;
-import com.railwayteam.railways.compat.Mods;
-import com.railwayteam.railways.mixin.CRMixinPlugin;
+import java.io.IOException;
+import java.util.List;
+
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.AnnotationNode;
 import org.spongepowered.asm.service.MixinService;
 import org.spongepowered.asm.util.Annotations;
 
-import java.io.IOException;
-import java.util.List;
+import com.railwayteam.railways.annotation.mixin.ConditionalMixin;
+import com.railwayteam.railways.annotation.mixin.DevEnvMixin;
+import com.railwayteam.railways.compat.Mods;
+import com.railwayteam.railways.mixin.CRMixinPlugin;
 
 public class ConditionalMixinManager {
     public static boolean shouldApply(String className) {

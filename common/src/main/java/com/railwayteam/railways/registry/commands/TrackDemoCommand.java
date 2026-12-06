@@ -18,9 +18,12 @@
 
 package com.railwayteam.railways.registry.commands;
 
+import java.util.Optional;
+
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.railwayteam.railways.compat.tracks.SoftIngredient;
 import com.simibubi.create.content.trains.track.TrackMaterial;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -36,8 +39,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
-
-import java.util.Optional;
 
 public class TrackDemoCommand {
     public static ArgumentBuilder<CommandSourceStack, ?> register() {

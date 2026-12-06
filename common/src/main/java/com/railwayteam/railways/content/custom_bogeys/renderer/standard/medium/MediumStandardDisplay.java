@@ -18,16 +18,17 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.standard.medium;
 
+import static com.railwayteam.railways.registry.CRBlockPartials.MEDIUM_SHARED_WHEELS;
+import static com.railwayteam.railways.registry.CRBlockPartials.MEDIUM_STANDARD_FRAME;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.simibubi.create.AllPartialModels;
+
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-
-import static com.railwayteam.railways.registry.CRBlockPartials.MEDIUM_SHARED_WHEELS;
-import static com.railwayteam.railways.registry.CRBlockPartials.MEDIUM_STANDARD_FRAME;
 
 public class MediumStandardDisplay implements BogeyDisplay {
     private final Affine<?> frame;

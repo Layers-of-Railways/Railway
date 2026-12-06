@@ -18,28 +18,29 @@
 
 package com.railwayteam.railways.registry;
 
-import com.railwayteam.railways.registry.advancement.CriterionTriggerBase;
-import com.railwayteam.railways.registry.advancement.SimpleRailwaysTrigger;
-import net.minecraft.advancements.CriteriaTriggers;
-
 import java.util.LinkedList;
 import java.util.List;
 
+import com.railwayteam.railways.registry.advancement.CriterionTriggerBase;
+import com.railwayteam.railways.registry.advancement.SimpleRailwaysTrigger;
+
+import net.minecraft.advancements.CriteriaTriggers;
+
 public class CRTriggers {
 
-	private static final List<CriterionTriggerBase<?>> triggers = new LinkedList<>();
+    private static final List<CriterionTriggerBase<?>> triggers = new LinkedList<>();
 
-	public static SimpleRailwaysTrigger addSimple(String id) {
-		return add(new SimpleRailwaysTrigger(id));
-	}
+    public static SimpleRailwaysTrigger addSimple(String id) {
+        return add(new SimpleRailwaysTrigger(id));
+    }
 
-	private static <T extends CriterionTriggerBase<?>> T add(T instance) {
-		triggers.add(instance);
-		return instance;
-	}
+    private static <T extends CriterionTriggerBase<?>> T add(T instance) {
+        triggers.add(instance);
+        return instance;
+    }
 
-	public static void register() {
-		triggers.forEach(CriteriaTriggers::register);
-	}
+    public static void register() {
+        triggers.forEach(CriteriaTriggers::register);
+    }
 
 }

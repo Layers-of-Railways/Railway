@@ -18,15 +18,16 @@
 
 package com.railwayteam.railways.base.datafix.schemas;
 
+import java.util.Map;
+import java.util.function.Supplier;
+
 import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.datafixers.types.templates.TypeTemplate;
 import com.railwayteam.railways.base.datafix.CRReferences;
+
 import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
-
-import java.util.Map;
-import java.util.function.Supplier;
 
 public class V0 extends NamespacedSchema {
     public V0(int versionKey, Schema parent) {
@@ -106,12 +107,13 @@ public class V0 extends NamespacedSchema {
     public Map<String, Supplier<TypeTemplate>> registerEntities(Schema schema) {
         Map<String, Supplier<TypeTemplate>> map = super.registerEntities(schema);
 
-        for (String contraptionType : new String[] {
+        for (String contraptionType : new String[]{
             "contraption",
             "stationary_contraption",
             "gantry_contraption",
             "carriage_contraption"
-        }) registerContraption(schema, map, "create:" + contraptionType);
+        })
+            registerContraption(schema, map, "create:" + contraptionType);
 
         return map;
     }

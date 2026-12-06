@@ -18,24 +18,25 @@
 
 package com.railwayteam.railways.registry.commands;
 
-import com.mojang.brigadier.builder.ArgumentBuilder;
-import com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils;
-import com.railwayteam.railways.multiloader.Env;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.network.chat.Component;
-
 import static com.railwayteam.railways.multiloader.ClientCommands.literal;
 import static com.railwayteam.railways.multiloader.ClientCommands.sendSuccess;
 
-public class ClearCasingCacheCommand {
-  public static ArgumentBuilder<SharedSuggestionProvider, ?> register() {
-    return literal("clear_casing_cache")
-        .requires(cs -> cs.hasPermission(0))
-        .executes(ctx -> {
-          Env.CLIENT.runIfCurrent(() -> CasingRenderUtils::clearModelCache);
+import com.mojang.brigadier.builder.ArgumentBuilder;
+import com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils;
+import com.railwayteam.railways.multiloader.Env;
 
-          sendSuccess(ctx.getSource(), Component.literal("cleared casing cache"));
-          return 1;
-        });
-  }
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
+
+public class ClearCasingCacheCommand {
+    public static ArgumentBuilder<SharedSuggestionProvider, ?> register() {
+        return literal("clear_casing_cache")
+            .requires(cs -> cs.hasPermission(0))
+            .executes(ctx -> {
+                Env.CLIENT.runIfCurrent(() -> CasingRenderUtils::clearModelCache);
+
+                sendSuccess(ctx.getSource(), Component.literal("cleared casing cache"));
+                return 1;
+            });
+    }
 }

@@ -18,11 +18,18 @@
 
 package com.railwayteam.railways.registry.commands;
 
+import static com.railwayteam.railways.multiloader.ClientCommands.literal;
+import static com.railwayteam.railways.multiloader.ClientCommands.sendFailure;
+import static com.railwayteam.railways.multiloader.ClientCommands.sendSuccess;
+
+import java.util.List;
+
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.railwayteam.railways.util.UsernameUtils;
 import com.simibubi.create.content.contraptions.ContraptionHandlerClient;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import com.simibubi.create.content.trains.entity.Train;
+
 import net.createmod.catnip.data.Couple;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -35,10 +42,6 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-
-import java.util.List;
-
-import static com.railwayteam.railways.multiloader.ClientCommands.*;
 
 public class IdentifyTrainCommand {
     public static ArgumentBuilder<SharedSuggestionProvider, ?> register() {

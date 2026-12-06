@@ -18,8 +18,9 @@
 
 package com.railwayteam.railways.content.buffer;
 
-import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+
+import net.minecraft.world.level.block.state.BlockState;
 
 public interface IMaterialAdaptingBuffer {
     @NotNull BlockState getMaterial();

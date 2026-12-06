@@ -18,16 +18,18 @@
 
 package com.railwayteam.railways.registry;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import org.lwjgl.glfw.GLFW;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.railwayteam.railways.Railways;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import org.lwjgl.glfw.GLFW;
-
-import java.util.HashSet;
-import java.util.Set;
 
 public enum CRKeys {
     BOGEY_MENU("bogey_menu", GLFW.GLFW_KEY_LEFT_ALT),
@@ -78,8 +80,8 @@ public enum CRKeys {
 
     public String getBoundKey() {
         return keybind.getTranslatedKeyMessage()
-                .getString()
-                .toUpperCase();
+            .getString()
+            .toUpperCase();
     }
 
     public int getBoundCode() {
@@ -88,14 +90,14 @@ public enum CRKeys {
 
     public static boolean isKeyDown(int key) {
         return InputConstants.isKeyDown(Minecraft.getInstance()
-                .getWindow()
-                .getWindow(), key);
+            .getWindow()
+            .getWindow(), key);
     }
 
     public static boolean isMouseButtonDown(int button) {
         return GLFW.glfwGetMouseButton(Minecraft.getInstance()
-                .getWindow()
-                .getWindow(), button) == 1;
+            .getWindow()
+            .getWindow(), button) == 1;
     }
 
     public static boolean ctrlDown() {

@@ -18,18 +18,19 @@
 
 package com.railwayteam.railways.content.distant_signals;
 
-import com.simibubi.create.api.behaviour.display.DisplayTarget;
-import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
-import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
-import com.simibubi.create.content.trains.signal.SignalBlockEntity;
-import net.createmod.catnip.data.Pair;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
+import static com.railwayteam.railways.content.distant_signals.SignalDisplaySource.getSignalState;
 
 import java.util.List;
 import java.util.Optional;
 
-import static com.railwayteam.railways.content.distant_signals.SignalDisplaySource.getSignalState;
+import com.simibubi.create.api.behaviour.display.DisplayTarget;
+import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
+import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
+import com.simibubi.create.content.trains.signal.SignalBlockEntity;
+
+import net.createmod.catnip.data.Pair;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 public class SemaphoreDisplayTarget extends DisplayTarget {
     @Override
@@ -52,6 +53,6 @@ public class SemaphoreDisplayTarget extends DisplayTarget {
 
     @Override
     public Component getLineOptionText(int line) {
-        return Component.translatable("railways.display_target.semaphore."+(line != 0 ? "distant" : "normal"));
+        return Component.translatable("railways.display_target.semaphore." + (line != 0 ? "distant" : "normal"));
     }
 }

@@ -18,19 +18,22 @@
 
 package com.railwayteam.railways.compat.tracks;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.Ingredient;
+import java.util.stream.Stream;
+
 import org.jetbrains.annotations.NotNull;
 
-import java.util.stream.Stream;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Ingredient;
 
 /**
  * Represents a special ingredient for datagen - it references an item that does not necessarily exist
  */
 public class SoftIngredient extends Ingredient {
     public final ResourceLocation item;
+
     public SoftIngredient(ResourceLocation item) {
         super(Stream.empty());
         this.item = item;

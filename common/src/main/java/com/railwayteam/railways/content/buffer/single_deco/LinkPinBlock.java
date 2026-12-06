@@ -18,10 +18,15 @@
 
 package com.railwayteam.railways.content.buffer.single_deco;
 
+import java.util.Locale;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.buffer.BlockStateBlockItemGroup;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRShapes;
+
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
@@ -35,9 +40,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
-
-import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.Locale;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -74,11 +76,11 @@ public class LinkPinBlock extends AbstractDyeableSingleBufferBlock implements Bl
         LINKLESS("link_and_pin_linkless", "Linkless Link 'n Pin"),
         KNUCKLE("knuckle_coupler", "Knuckle Coupler"),
         KNUCKLE_SPLIT("split_knuckle_coupler", "Split Knuckle Coupler"),
-        SCREWLINK("screwlink_coupler", "Screwlink Coupler")
-        ;
+        SCREWLINK("screwlink_coupler", "Screwlink Coupler");
 
         private final String model;
         private final String langName;
+
         Style(String model, String langName) {
             this.model = model;
             this.langName = langName;

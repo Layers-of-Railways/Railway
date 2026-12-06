@@ -18,19 +18,21 @@
 
 package com.railwayteam.railways.mixin;
 
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 import com.railwayteam.railways.content.extended_sliding_doors.SlidingDoorMode;
 import com.simibubi.create.content.contraptions.Contraption;
 import com.simibubi.create.content.contraptions.behaviour.DoorMovingInteraction;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = DoorMovingInteraction.class, remap = false)
 public class MixinDoorMovingInteraction {
@@ -43,7 +45,7 @@ public class MixinDoorMovingInteraction {
         cancellable = true
     )
     private void railways$lockSpecial(Player player, Contraption contraption, BlockPos pos,
-                                 BlockState currentState, CallbackInfoReturnable<BlockState> cir) {
+                                      BlockState currentState, CallbackInfoReturnable<BlockState> cir) {
         if (player == null) return;
         if (!(currentState.getBlock() instanceof SlidingDoorBlock)) return;
         boolean lower = currentState.getValue(SlidingDoorBlock.HALF) == DoubleBlockHalf.LOWER;

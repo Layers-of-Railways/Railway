@@ -18,10 +18,11 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.simibubi.create.content.contraptions.OrientedContraptionEntity;
-import com.simibubi.create.content.contraptions.StructureTransform;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
+
+import com.simibubi.create.content.contraptions.OrientedContraptionEntity;
+import com.simibubi.create.content.contraptions.StructureTransform;
 
 @Mixin(OrientedContraptionEntity.class)
 public interface AccessorOrientedContraptionEntity {

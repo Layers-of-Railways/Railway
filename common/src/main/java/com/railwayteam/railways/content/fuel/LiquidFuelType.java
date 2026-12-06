@@ -18,21 +18,22 @@
 
 package com.railwayteam.railways.content.fuel;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+
 import net.minecraft.ResourceLocationException;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
 
 public class LiquidFuelType {
     private final List<Supplier<Fluid>> fluids = new ArrayList<>();
@@ -41,7 +42,8 @@ public class LiquidFuelType {
     private int fuelTicks = 400;
     private boolean invalid = false;
 
-    public LiquidFuelType() { }
+    public LiquidFuelType() {
+    }
 
     public List<Supplier<Fluid>> getFluids() {
         return fluids;
@@ -82,7 +84,8 @@ public class LiquidFuelType {
                                         type.fluids.add(() -> fluid);
                                     }
                                 }
-                            } catch (ResourceLocationException ignored) {}
+                            } catch (ResourceLocationException ignored) {
+                            }
                         }
                     }
                 }
@@ -92,7 +95,8 @@ public class LiquidFuelType {
 
             parseJsonPrimitive(object, "fuel_ticks", JsonPrimitive::isNumber, primitive -> type.fuelTicks = primitive.getAsInt());
             parseJsonPrimitive(object, "invalid", JsonPrimitive::isBoolean, primitive -> type.invalid = primitive.getAsBoolean());
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         return type;
     }

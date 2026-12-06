@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.registry.commands;
 
-import com.mojang.brigadier.builder.ArgumentBuilder;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.network.chat.Component;
-import org.spongepowered.asm.mixin.MixinEnvironment;
-
 import static com.railwayteam.railways.multiloader.ClientCommands.literal;
 import static com.railwayteam.railways.multiloader.ClientCommands.sendSuccess;
+
+import org.spongepowered.asm.mixin.MixinEnvironment;
+
+import com.mojang.brigadier.builder.ArgumentBuilder;
+
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
 
 public class MixinAuditCommand {
     public static ArgumentBuilder<SharedSuggestionProvider, ?> register() {

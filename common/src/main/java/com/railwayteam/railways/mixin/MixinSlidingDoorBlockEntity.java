@@ -18,19 +18,21 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.railwayteam.railways.content.extended_sliding_doors.SlidingDoorMode;
-import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
+import java.util.List;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.List;
+import com.railwayteam.railways.content.extended_sliding_doors.SlidingDoorMode;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 
 @Mixin(value = SlidingDoorBlockEntity.class, remap = false)
 public class MixinSlidingDoorBlockEntity implements SlidingDoorMode.IHasDoorMode {

@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.ponder;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.registry.CRPonderTags;
+
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.NotNull;
 
 public class CRPonderPlugin implements PonderPlugin {
     @Override

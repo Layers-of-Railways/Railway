@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.palettes.ct;
 
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
+
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,83 +31,83 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class PalettesPillarCTBehaviour extends ConnectedTextureBehaviour.Base {
-	protected final CTSpriteShiftEntry shift;
+    protected final CTSpriteShiftEntry shift;
 
-	public PalettesPillarCTBehaviour(CTSpriteShiftEntry shift) {
-		super();
-		this.shift = shift;
-	}
+    public PalettesPillarCTBehaviour(CTSpriteShiftEntry shift) {
+        super();
+        this.shift = shift;
+    }
 
-	@Override
-	protected Direction getUpDirection(BlockAndTintGetter reader, BlockPos pos, BlockState state, Direction face) {
-		if (state.hasProperty(BlockStateProperties.FACING)) {
-			return state.getValue(BlockStateProperties.FACING);
-		}
-		if (state.hasProperty(BlockStateProperties.AXIS)) {
-			Axis axis = state.getValue(BlockStateProperties.AXIS);
-			return Direction.fromAxisAndDirection(axis, axis == Axis.Z ? AxisDirection.NEGATIVE : AxisDirection.POSITIVE);
-		}
-		return super.getUpDirection(reader, pos, state, face);
-	}
+    @Override
+    protected Direction getUpDirection(BlockAndTintGetter reader, BlockPos pos, BlockState state, Direction face) {
+        if (state.hasProperty(BlockStateProperties.FACING)) {
+            return state.getValue(BlockStateProperties.FACING);
+        }
+        if (state.hasProperty(BlockStateProperties.AXIS)) {
+            Axis axis = state.getValue(BlockStateProperties.AXIS);
+            return Direction.fromAxisAndDirection(axis, axis == Axis.Z ? AxisDirection.NEGATIVE : AxisDirection.POSITIVE);
+        }
+        return super.getUpDirection(reader, pos, state, face);
+    }
 
-	@Override
-	protected Direction getRightDirection(BlockAndTintGetter reader, BlockPos pos, BlockState state, Direction face) {
-		Direction facing;
-		if (state.hasProperty(BlockStateProperties.FACING)) {
-			facing = state.getValue(BlockStateProperties.FACING);
-		} else if (state.hasProperty(BlockStateProperties.AXIS)) {
-			Axis axis = state.getValue(BlockStateProperties.AXIS);
-			facing = Direction.fromAxisAndDirection(axis, axis == Axis.Z ? AxisDirection.NEGATIVE : AxisDirection.POSITIVE);
-		} else {
-			return super.getRightDirection(reader, pos, state, face);
-		}
-		if (facing.getAxis().isVertical()) {
-			return Direction.fromAxisAndDirection(Axis.X, face.getAxisDirection());
-		} else {
-			return facing.getClockWise();
-		}
-	}
+    @Override
+    protected Direction getRightDirection(BlockAndTintGetter reader, BlockPos pos, BlockState state, Direction face) {
+        Direction facing;
+        if (state.hasProperty(BlockStateProperties.FACING)) {
+            facing = state.getValue(BlockStateProperties.FACING);
+        } else if (state.hasProperty(BlockStateProperties.AXIS)) {
+            Axis axis = state.getValue(BlockStateProperties.AXIS);
+            facing = Direction.fromAxisAndDirection(axis, axis == Axis.Z ? AxisDirection.NEGATIVE : AxisDirection.POSITIVE);
+        } else {
+            return super.getRightDirection(reader, pos, state, face);
+        }
+        if (facing.getAxis().isVertical()) {
+            return Direction.fromAxisAndDirection(Axis.X, face.getAxisDirection());
+        } else {
+            return facing.getClockWise();
+        }
+    }
 
-	@Override
-	@SuppressWarnings("RedundantIfStatement")
-	public boolean connectsTo(BlockState state, BlockState other, BlockAndTintGetter reader, BlockPos pos, BlockPos otherPos, Direction face) {
-		if (state.getBlock() != other.getBlock()) {
-			return false;
-		}
-		if (state.hasProperty(BlockStateProperties.FACING)) {
-			if (state.getValue(BlockStateProperties.FACING) != other.getValue(BlockStateProperties.FACING)) {
-				return false;
-			}
-		} else if (state.hasProperty(BlockStateProperties.AXIS)) {
-			if (state.getValue(BlockStateProperties.AXIS) != other.getValue(BlockStateProperties.AXIS)) {
-				return false;
-			}
-		}
-		return true;
-	}
+    @Override
+    @SuppressWarnings("RedundantIfStatement")
+    public boolean connectsTo(BlockState state, BlockState other, BlockAndTintGetter reader, BlockPos pos, BlockPos otherPos, Direction face) {
+        if (state.getBlock() != other.getBlock()) {
+            return false;
+        }
+        if (state.hasProperty(BlockStateProperties.FACING)) {
+            if (state.getValue(BlockStateProperties.FACING) != other.getValue(BlockStateProperties.FACING)) {
+                return false;
+            }
+        } else if (state.hasProperty(BlockStateProperties.AXIS)) {
+            if (state.getValue(BlockStateProperties.AXIS) != other.getValue(BlockStateProperties.AXIS)) {
+                return false;
+            }
+        }
+        return true;
+    }
 
-	@Override
-	protected boolean reverseUVsVertically(BlockState state, Direction face) {
-		if (face != Direction.DOWN) {
-			return false;
-		}
-		if (state.hasProperty(BlockStateProperties.FACING)) {
-			return state.getValue(BlockStateProperties.FACING).getAxis().isHorizontal();
-		}
-		if (state.hasProperty(BlockStateProperties.AXIS)) {
-			return state.getValue(BlockStateProperties.AXIS).isHorizontal();
-		}
-		return false;
-	}
+    @Override
+    protected boolean reverseUVsVertically(BlockState state, Direction face) {
+        if (face != Direction.DOWN) {
+            return false;
+        }
+        if (state.hasProperty(BlockStateProperties.FACING)) {
+            return state.getValue(BlockStateProperties.FACING).getAxis().isHorizontal();
+        }
+        if (state.hasProperty(BlockStateProperties.AXIS)) {
+            return state.getValue(BlockStateProperties.AXIS).isHorizontal();
+        }
+        return false;
+    }
 
-	@Override
-	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
-		if (state.hasProperty(BlockStateProperties.FACING)) {
-			return state.getValue(BlockStateProperties.FACING).getAxis() != direction.getAxis() ? shift : null;
-		}
-		if (state.hasProperty(BlockStateProperties.AXIS)) {
-			return state.getValue(BlockStateProperties.AXIS) != direction.getAxis() ? shift : null;
-		}
-		return null;
-	}
+    @Override
+    public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
+        if (state.hasProperty(BlockStateProperties.FACING)) {
+            return state.getValue(BlockStateProperties.FACING).getAxis() != direction.getAxis() ? shift : null;
+        }
+        if (state.hasProperty(BlockStateProperties.AXIS)) {
+            return state.getValue(BlockStateProperties.AXIS) != direction.getAxis() ? shift : null;
+        }
+        return null;
+    }
 }

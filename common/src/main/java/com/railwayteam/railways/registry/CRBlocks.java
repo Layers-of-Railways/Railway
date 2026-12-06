@@ -18,6 +18,27 @@
 
 package com.railwayteam.railways.registry;
 
+import static com.simibubi.create.api.behaviour.display.DisplaySource.displaySource;
+import static com.simibubi.create.api.behaviour.display.DisplayTarget.displayTarget;
+import static com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour.interactionBehaviour;
+import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
+import static com.simibubi.create.foundation.data.BuilderTransformers.copycat;
+import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
+import static com.simibubi.create.foundation.data.TagGen.axeOnly;
+import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
+import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.ModSetup;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.data.BuilderTransformers;
@@ -108,7 +129,7 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
-import net.createmod.catnip.data.Couple;
+
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.client.renderer.RenderType;
@@ -124,24 +145,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
-import java.util.function.Supplier;
-
-import static com.simibubi.create.api.behaviour.display.DisplaySource.displaySource;
-import static com.simibubi.create.api.behaviour.display.DisplayTarget.displayTarget;
-import static com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour.interactionBehaviour;
-import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
-import static com.simibubi.create.foundation.data.BuilderTransformers.copycat;
-import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
-import static com.simibubi.create.foundation.data.TagGen.*;
 
 @SuppressWarnings("unused")
 public class CRBlocks {
@@ -238,13 +241,13 @@ public class CRBlocks {
             .blockstate(blockStateProvider)
             .lang(description)
             .item(styled ? BlockStateBlockItem.create(StyledSmokeStackBlock.STYLE, SmokestackStyle.STEEL, true) : BlockItem::new)
-                .lang(description)
-                .tab(CRCreativeModeTabs.getBaseTabKey())
-                .model((c, p) -> p.withExistingParent(
-                    c.getName(),
-                    p.modLoc(styled ? "block/smokestack_" + variant + "_steel" : "block/smokestack/block_" + variant)
-                ))
-                .tag(cycleTag)
+            .lang(description)
+            .tab(CRCreativeModeTabs.getBaseTabKey())
+            .model((c, p) -> p.withExistingParent(
+                c.getName(),
+                p.modLoc(styled ? "block/smokestack_" + variant + "_steel" : "block/smokestack/block_" + variant)
+            ))
+            .tag(cycleTag)
             .onRegisterAfter(Registries.ITEM, v -> {
                 if (styled)
                     ItemDescription.useKey(v, "block.railways.smokestack");
@@ -332,7 +335,7 @@ public class CRBlocks {
     public static final BlockEntry<SemaphoreBlock> SEMAPHORE = REGISTRATE.block("semaphore", SemaphoreBlock::new)
         .initialProperties(SharedProperties::softMetal)
         .transform(BuilderTransformers.semaphore())
-            .properties(p -> p.mapColor(MapColor.COLOR_GRAY))
+        .properties(p -> p.mapColor(MapColor.COLOR_GRAY))
         .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
         .transform(displayTarget(CRDisplayTargets.SEMAPHORE))
         .item(SemaphoreItem::new).transform(customItemModel())
@@ -341,24 +344,24 @@ public class CRBlocks {
         .register();
 
     public static final BlockEntry<TrackCouplerBlock> TRACK_COUPLER =
-            REGISTRATE.block("track_coupler", TrackCouplerBlock::create)
-                    .initialProperties(SharedProperties::softMetal)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .properties(BlockBehaviour.Properties::noOcclusion)
-                    .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
-                    .transform(BuilderTransformers.trackCoupler())
-                    .transform(pickaxeOnly())
-                    .transform(displaySource(CRDisplaySources.TRACK_COUPLER_INFO))
-                    .lang("Train Coupler")
-                    .item(TrackCouplerBlockItem.ofType(CREdgePointTypes.COUPLER))
-                    .transform(customItemModel("_", "block_both"))
-                    .register();
+        REGISTRATE.block("track_coupler", TrackCouplerBlock::create)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .properties(BlockBehaviour.Properties::noOcclusion)
+            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+            .transform(BuilderTransformers.trackCoupler())
+            .transform(pickaxeOnly())
+            .transform(displaySource(CRDisplaySources.TRACK_COUPLER_INFO))
+            .lang("Train Coupler")
+            .item(TrackCouplerBlockItem.ofType(CREdgePointTypes.COUPLER))
+            .transform(customItemModel("_", "block_both"))
+            .register();
 
     public static final BlockEntry<TrackSwitchBlock> ANDESITE_SWITCH =
         REGISTRATE.block("track_switch_andesite", TrackSwitchBlock::manual)
             .initialProperties(SharedProperties::softMetal)
             .transform(BuilderTransformers.trackSwitch(true))
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
+            .properties(p -> p.mapColor(MapColor.PODZOL))
             .properties(BlockBehaviour.Properties::noOcclusion)
             .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
             .transform(pickaxeOnly())
@@ -440,7 +443,7 @@ public class CRBlocks {
     }
 
     public static final BlockEntry<TrackBlock> MONORAIL_TRACK = makeTrack(
-            MonorailBlockStateGenerator.create()::generate, BlockBehaviour.Properties::randomTicks);
+        MonorailBlockStateGenerator.create()::generate, BlockBehaviour.Properties::randomTicks);
 
     static {
         ModSetup.useBaseTab();
@@ -555,94 +558,93 @@ public class CRBlocks {
             .register();
 
     public static final BlockEntry<MediumBogeyBlock> MEDIUM_BOGEY =
-            REGISTRATE.block("medium_bogey", MediumBogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Medium Bogey")
-                    .register();
+        REGISTRATE.block("medium_bogey", MediumBogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Medium Bogey")
+            .register();
 
     public static final BlockEntry<MediumTripleWheelBogeyBlock> MEDIUM_TRIPLE_WHEEL =
-            REGISTRATE.block("medium_triple_wheel", MediumTripleWheelBogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Medium Triple Wheel Bogey")
-                    .register();
+        REGISTRATE.block("medium_triple_wheel", MediumTripleWheelBogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Medium Triple Wheel Bogey")
+            .register();
 
     public static final BlockEntry<MediumQuadrupleWheelBogeyBlock> MEDIUM_QUADRUPLE_WHEEL =
-            REGISTRATE.block("medium_quadruple_wheel", MediumQuadrupleWheelBogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Medium Quadruple Wheel Bogey")
-                    .register();
+        REGISTRATE.block("medium_quadruple_wheel", MediumQuadrupleWheelBogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Medium Quadruple Wheel Bogey")
+            .register();
 
     public static final BlockEntry<MediumQuintupleWheelBogeyBlock> MEDIUM_QUINTUPLE_WHEEL =
-            REGISTRATE.block("medium_quintuple_wheel", MediumQuintupleWheelBogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Medium Quintuple Wheel Bogey")
-                    .register();
+        REGISTRATE.block("medium_quintuple_wheel", MediumQuintupleWheelBogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Medium Quintuple Wheel Bogey")
+            .register();
 
     public static final BlockEntry<Medium202TrailingBogeyBlock> MEDIUM_2_0_2_TRAILING =
-            REGISTRATE.block("medium_2_0_2_trailing", Medium202TrailingBogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Medium 2-0-2 Trailing Bogey")
-                    .register();
+        REGISTRATE.block("medium_2_0_2_trailing", Medium202TrailingBogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Medium 2-0-2 Trailing Bogey")
+            .register();
 
     public static final BlockEntry<Medium404TrailingBogeyBlock> MEDIUM_4_0_4_TRAILING =
-            REGISTRATE.block("medium_4_0_4_trailing", Medium404TrailingBogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Medium 4-0-4 Trailing Bogey")
-                    .register();
+        REGISTRATE.block("medium_4_0_4_trailing", Medium404TrailingBogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Medium 4-0-4 Trailing Bogey")
+            .register();
 
     public static final BlockEntry<LargeCreateStyle040BogeyBlock> LARGE_CREATE_STYLE_0_4_0 =
-            REGISTRATE.block("large_create_styled_0_4_0", LargeCreateStyle040BogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Large Create Styled 0-4-0")
-                    .register();
+        REGISTRATE.block("large_create_styled_0_4_0", LargeCreateStyle040BogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Large Create Styled 0-4-0")
+            .register();
 
     public static final BlockEntry<LargeCreateStyle060BogeyBlock> LARGE_CREATE_STYLE_0_6_0 =
-            REGISTRATE.block("large_create_styled_0_6_0", LargeCreateStyle060BogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Large Create Styled 0-6-0")
-                    .register();
+        REGISTRATE.block("large_create_styled_0_6_0", LargeCreateStyle060BogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Large Create Styled 0-6-0")
+            .register();
 
     public static final BlockEntry<LargeCreateStyle080BogeyBlock> LARGE_CREATE_STYLE_0_8_0 =
-            REGISTRATE.block("large_create_styled_0_8_0", LargeCreateStyle080BogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Large Create Styled 0-8-0")
-                    .register();
+        REGISTRATE.block("large_create_styled_0_8_0", LargeCreateStyle080BogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Large Create Styled 0-8-0")
+            .register();
 
     public static final BlockEntry<LargeCreateStyle0100BogeyBlock> LARGE_CREATE_STYLE_0_10_0 =
-            REGISTRATE.block("large_create_styled_0_10_0", LargeCreateStyle0100BogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Large Create Styled 0-10-0")
-                    .register();
+        REGISTRATE.block("large_create_styled_0_10_0", LargeCreateStyle0100BogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Large Create Styled 0-10-0")
+            .register();
 
     public static final BlockEntry<LargeCreateStyle0120BogeyBlock> LARGE_CREATE_STYLE_0_12_0 =
-            REGISTRATE.block("large_create_styled_0_12_0", LargeCreateStyle0120BogeyBlock::new)
-                    .properties(p -> p.mapColor(MapColor.PODZOL))
-                    .transform(BuilderTransformers.standardBogey())
-                    .lang("Large Create Styled 0-12-0")
-                    .register();
-
+        REGISTRATE.block("large_create_styled_0_12_0", LargeCreateStyle0120BogeyBlock::new)
+            .properties(p -> p.mapColor(MapColor.PODZOL))
+            .transform(BuilderTransformers.standardBogey())
+            .lang("Large Create Styled 0-12-0")
+            .register();
 
 
     public static final BlockEntry<ConductorWhistleFlagBlock> CONDUCTOR_WHISTLE_FLAG =
         REGISTRATE.block("conductor_whistle", ConductorWhistleFlagBlock::new)
             .initialProperties(SharedProperties::wooden)
             .properties(p -> p
-                    .mapColor(MapColor.COLOR_BROWN)
-                    .noOcclusion()
-                    .sound(SoundType.WOOD)
-                    .instabreak()
-                    .noLootTable()
-                    .noCollission()
+                .mapColor(MapColor.COLOR_BROWN)
+                .noOcclusion()
+                .sound(SoundType.WOOD)
+                .instabreak()
+                .noLootTable()
+                .noCollission()
 
             )
             .transform(BuilderTransformers.conductorWhistleFlag())
@@ -665,7 +667,7 @@ public class CRBlocks {
     woodburner
      */
     public static final BlockEntry<SmokeStackBlock>
-    CABOOSESTYLE_STACK = makeSmokeStack(
+        CABOOSESTYLE_STACK = makeSmokeStack(
         "caboosestyle",
         new SmokeEmissionParams(0.5, 10 / 16.0d, 0.5),
         "Caboose Smokestack",
@@ -700,7 +702,7 @@ public class CRBlocks {
     }
 
     public static final Pair<BlockEntry<VariableSmokeStackBlock>, BlockEntry<SmokeStackExtenderBlock>>
-    LONG_STACKS = makeVariableSmokeStack(
+        LONG_STACKS = makeVariableSmokeStack(
         "long",
         new SmokeEmissionParams(0.5, 10 / 16.0d, 0.5),
         "Double Smokestack",
@@ -935,7 +937,6 @@ public class CRBlocks {
             .transform(BuilderTransformers.invisibleBlockState())
             .lang("Generic Crossing")
             .register();
-
 
 
     public static void register() {

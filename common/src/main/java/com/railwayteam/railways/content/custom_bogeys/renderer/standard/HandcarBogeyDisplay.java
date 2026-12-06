@@ -18,10 +18,19 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.standard;
 
+import static com.railwayteam.railways.registry.CRBlockPartials.HANDCAR_COUPLING;
+import static com.railwayteam.railways.registry.CRBlockPartials.HANDCAR_FRAME;
+import static com.railwayteam.railways.registry.CRBlockPartials.HANDCAR_HANDLE;
+import static com.railwayteam.railways.registry.CRBlockPartials.HANDCAR_HANDLE_FIRST_PERSON;
+import static com.railwayteam.railways.registry.CRBlockPartials.HANDCAR_LARGE_COG;
+import static com.railwayteam.railways.registry.CRBlockPartials.HANDCAR_SMALL_COG;
+import static com.railwayteam.railways.registry.CRBlockPartials.HANDCAR_WHEELS;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.railwayteam.railways.content.handcar.ik.DoubleArmIK;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
+
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.client.Minecraft;
@@ -30,8 +39,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
-
-import static com.railwayteam.railways.registry.CRBlockPartials.*;
 
 public class HandcarBogeyDisplay implements BogeyDisplay.EntityAware {
     private final Affine<?>[] wheels;
@@ -82,7 +89,7 @@ public class HandcarBogeyDisplay implements BogeyDisplay.EntityAware {
         }
 
         Vec2 upperVec2 = new Vec2(0, 39 / 16f);
-        Vec2 couplingVec2 = new Vec2((float)coupling_pos.z, (float)coupling_pos.y);
+        Vec2 couplingVec2 = new Vec2((float) coupling_pos.z, (float) coupling_pos.y);
 
         //                                                                             upper         lower
         Vec2 hingeOffset = DoubleArmIK.calculateJointOffset(upperVec2, couplingVec2, 14 / 16., 18 / 16.);
@@ -99,39 +106,39 @@ public class HandcarBogeyDisplay implements BogeyDisplay.EntityAware {
         }
 
         handle
-                .translateY(39 / 16f)
-                .rotateZDegrees(180)
-                .rotateX((float) (handleAngle - Math.toRadians(90-32.5)))
-                .translateY(-34 / 16f)
-                .scale(firstPerson ? 0 : 1);
+            .translateY(39 / 16f)
+            .rotateZDegrees(180)
+            .rotateX((float) (handleAngle - Math.toRadians(90 - 32.5)))
+            .translateY(-34 / 16f)
+            .scale(firstPerson ? 0 : 1);
         handleFirstPerson
-                .translateY(39 / 16f)
-                .rotateZDegrees(180)
-                .rotateX((float) (handleAngle - Math.toRadians(90-32.5)))
-                .translateY(-34 / 16f)
-                .scale(firstPerson ? 1 : 0);
+            .translateY(39 / 16f)
+            .rotateZDegrees(180)
+            .rotateX((float) (handleAngle - Math.toRadians(90 - 32.5)))
+            .translateY(-34 / 16f)
+            .scale(firstPerson ? 1 : 0);
 
         coupling
-                .translate(coupling_pos)
-                .rotateX((float) -(couplingAngle - Mth.HALF_PI));
+            .translate(coupling_pos)
+            .rotateX((float) -(couplingAngle - Mth.HALF_PI));
 
         largeCog
-                .translate(-8 / 16f, 12 / 16f, -3.5 / 16f)
-                .rotateXDegrees((-wheelAngle / 2) + 22.5f)
-                .rotateZDegrees(90)
-                .translate(0, -7 / 16f, 0);
+            .translate(-8 / 16f, 12 / 16f, -3.5 / 16f)
+            .rotateXDegrees((-wheelAngle / 2) + 22.5f)
+            .rotateZDegrees(90)
+            .translate(0, -7 / 16f, 0);
 
         smallCog
-                .translate(-8 / 16f, 12 / 16f, -1)
-                .rotateXDegrees(wheelAngle)
-                .rotateZDegrees(90)
-                .translate(0, -7 / 16f, 0);
+            .translate(-8 / 16f, 12 / 16f, -1)
+            .rotateXDegrees(wheelAngle)
+            .rotateZDegrees(90)
+            .translate(0, -7 / 16f, 0);
 
         for (int side : Iterate.positiveAndNegative) {
             wheels[(side + 1) / 2]
-                    .translate(0, 12 / 16f, side)
-                    .rotateXDegrees(wheelAngle)
-                    .translate(0, -12 / 16f, 0);
+                .translate(0, 12 / 16f, side)
+                .rotateXDegrees(wheelAngle)
+                .translate(0, -12 / 16f, 0);
         }
     }
 }

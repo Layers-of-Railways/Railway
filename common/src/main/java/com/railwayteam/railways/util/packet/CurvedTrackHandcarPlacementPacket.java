@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.util.packet;
 
+import org.apache.commons.lang3.mutable.MutableObject;
+
 import com.railwayteam.railways.content.handcar.HandcarItem;
 import com.railwayteam.railways.multiloader.C2SPacket;
 import com.railwayteam.railways.registry.CRTrackMaterials;
@@ -29,6 +31,7 @@ import com.simibubi.create.content.trains.track.TrackBlockEntity;
 import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
 import com.simibubi.create.foundation.utility.CreateLang;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -36,7 +39,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import org.apache.commons.lang3.mutable.MutableObject;
 
 public class CurvedTrackHandcarPlacementPacket implements C2SPacket {
 

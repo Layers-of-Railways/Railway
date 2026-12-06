@@ -18,15 +18,17 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.unified;
 
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.impl.UnifiedBogeyRenderer;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.impl.UnifiedBogeyVisual;
 import com.simibubi.create.content.trains.bogey.BogeyRenderer;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import com.simibubi.create.content.trains.bogey.BogeyVisualizer;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
+
 import net.minecraft.nbt.CompoundTag;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
 
 public interface BogeyDisplay {
     void update(CompoundTag bogeyData, float wheelAngle);

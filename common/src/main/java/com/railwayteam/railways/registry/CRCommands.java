@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.registry;
 
+import static net.minecraft.commands.Commands.literal;
+
+import java.util.Collections;
+
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -34,13 +38,10 @@ import com.railwayteam.railways.registry.commands.SplitTrainCommand;
 import com.railwayteam.railways.registry.commands.TrackDemoCommand;
 import com.railwayteam.railways.registry.commands.TrainInfoCommand;
 import com.railwayteam.railways.util.Utils;
+
 import net.createmod.catnip.command.CatnipCommands;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
-
-import java.util.Collections;
-
-import static net.minecraft.commands.Commands.literal;
 
 public class CRCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, boolean dedicated, CommandBuildContext context) {

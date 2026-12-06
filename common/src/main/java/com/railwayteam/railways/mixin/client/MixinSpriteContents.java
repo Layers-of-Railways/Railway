@@ -18,14 +18,6 @@
 
 package com.railwayteam.railways.mixin.client;
 
-import com.mojang.blaze3d.platform.NativeImage;
-import com.railwayteam.railways.content.custom_tracks.phantom.PhantomSpriteManager;
-import com.railwayteam.railways.mixin_interfaces.AnimatedTextureDuck;
-import com.railwayteam.railways.mixin_interfaces.IPotentiallyInvisibleSpriteContents;
-import net.minecraft.client.renderer.texture.SpriteContents;
-import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
-import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -36,10 +28,23 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.mojang.blaze3d.platform.NativeImage;
+import com.railwayteam.railways.content.custom_tracks.phantom.PhantomSpriteManager;
+import com.railwayteam.railways.mixin_interfaces.AnimatedTextureDuck;
+import com.railwayteam.railways.mixin_interfaces.IPotentiallyInvisibleSpriteContents;
+
+import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
+import net.minecraft.client.resources.metadata.animation.FrameSize;
+import net.minecraft.resources.ResourceLocation;
+
 @Mixin(SpriteContents.class)
 public abstract class MixinSpriteContents implements IPotentiallyInvisibleSpriteContents {
 
-    @Shadow @Final @Nullable private SpriteContents.AnimatedTexture animatedTexture;
+    @Shadow
+    @Final
+    @Nullable
+    private SpriteContents.AnimatedTexture animatedTexture;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void railways$onInit(ResourceLocation name, FrameSize frameSize, NativeImage originalImage, AnimationMetadataSection metadata, CallbackInfo ci) {
@@ -75,7 +80,8 @@ public abstract class MixinSpriteContents implements IPotentiallyInvisibleSprite
         @Final
         private SpriteContents field_28469;
 
-        @Shadow abstract void uploadFrame(int x, int y, int frameIndex);
+        @Shadow
+        abstract void uploadFrame(int x, int y, int frameIndex);
 
         @Unique
         private int railways$uploadX = 0;

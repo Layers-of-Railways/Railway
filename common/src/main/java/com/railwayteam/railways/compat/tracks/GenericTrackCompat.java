@@ -18,6 +18,17 @@
 
 package com.railwayteam.railways.compat.tracks;
 
+import static com.railwayteam.railways.Railways.registrate;
+import static com.railwayteam.railways.compat.tracks.TrackCompatUtils.buildCompatModels;
+import static com.railwayteam.railways.compat.tracks.TrackCompatUtils.makeTrack;
+import static com.railwayteam.railways.registry.CRItems.ITEM_INCOMPLETE_TRACK;
+import static com.simibubi.create.content.trains.track.TrackMaterialFactory.make;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Stream;
+
 import com.railwayteam.railways.ModSetup;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.compat.Mods;
@@ -37,21 +48,11 @@ import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.stream.Stream;
-
-import static com.railwayteam.railways.Railways.registrate;
-import static com.railwayteam.railways.compat.tracks.TrackCompatUtils.buildCompatModels;
-import static com.railwayteam.railways.compat.tracks.TrackCompatUtils.makeTrack;
-import static com.railwayteam.railways.registry.CRItems.ITEM_INCOMPLETE_TRACK;
-import static com.simibubi.create.content.trains.track.TrackMaterialFactory.make;
 
 public class GenericTrackCompat {
     private static final Map<String, GenericTrackCompat> ALL = new HashMap<>();
@@ -99,7 +100,7 @@ public class GenericTrackCompat {
             TrackMaterial standardMaterial = buildCompatModels(this, make(asResource(name))
                 .lang(langName(name))
                 .block(() -> BLOCKS.get(name))
-                .particle(asResource("block/track/"+name+"/standard_track_crossing_"+name))
+                .particle(asResource("block/track/" + name + "/standard_track_crossing_" + name))
                 .sleeper(baseBlock.map(Ingredient::of).orElseGet(() -> SoftIngredient.of(getSlabLocation(name))))
                 .rails(getIngredientForRail())
             );
@@ -115,7 +116,7 @@ public class GenericTrackCompat {
 
             // wide gauge
             TrackMaterial wideMaterial = wideVariant(standardMaterial);
-            MATERIALS.put(name+"_wide", wideMaterial);
+            MATERIALS.put(name + "_wide", wideMaterial);
             CRTrackMaterials.WIDE_GAUGE.put(standardMaterial, wideMaterial);
             CRTrackMaterials.WIDE_GAUGE_REVERSE.put(wideMaterial, standardMaterial);
 
@@ -125,7 +126,7 @@ public class GenericTrackCompat {
                 TextureMaps.WIDE.map
             )::generate);
             CRBlocks.WIDE_GAUGE_TRACKS.put(wideMaterial, wideBlock);
-            BLOCKS.put(name+"_wide", wideBlock);
+            BLOCKS.put(name + "_wide", wideBlock);
 
             ITEM_INCOMPLETE_TRACK.put(wideMaterial, registrate().item("track_incomplete_" + modid + "_" + wideMaterial.resourceName(), SequencedAssemblyItem::new)
                 .model((c, p) -> p.generated(c, asResource("item/track_incomplete/track_incomplete_" + wideMaterial.resourceName())))
@@ -134,7 +135,7 @@ public class GenericTrackCompat {
 
             // narrow gauge
             TrackMaterial narrowMaterial = narrowVariant(standardMaterial);
-            MATERIALS.put(name+"_narrow", narrowMaterial);
+            MATERIALS.put(name + "_narrow", narrowMaterial);
             CRTrackMaterials.NARROW_GAUGE.put(standardMaterial, narrowMaterial);
             CRTrackMaterials.NARROW_GAUGE_REVERSE.put(narrowMaterial, standardMaterial);
 
@@ -144,7 +145,7 @@ public class GenericTrackCompat {
                 TextureMaps.NARROW.map
             )::generate);
             CRBlocks.NARROW_GAUGE_TRACKS.put(narrowMaterial, narrowBlock);
-            BLOCKS.put(name+"_narrow", narrowBlock);
+            BLOCKS.put(name + "_narrow", narrowBlock);
 
             ITEM_INCOMPLETE_TRACK.put(narrowMaterial, registrate().item("track_incomplete_" + modid + "_" + narrowMaterial.resourceName(), SequencedAssemblyItem::new)
                 .model((c, p) -> p.generated(c, asResource("item/track_incomplete/track_incomplete_" + narrowMaterial.resourceName())))
@@ -162,7 +163,7 @@ public class GenericTrackCompat {
     }
 
     protected ResourceLocation getSlabLocation(String name) {
-        return asResource(name+"_slab");
+        return asResource(name + "_slab");
     }
 
     protected String getLang(String name) {
@@ -171,8 +172,8 @@ public class GenericTrackCompat {
 
     protected Ingredient getIngredientForRail() {
         return Ingredient.fromValues(Stream.of(
-                AccessorIngredient$TagValue.railways$create(CommonTags.IRON_NUGGETS.tag),
-                AccessorIngredient$TagValue.railways$create(CommonTags.ZINC_NUGGETS.tag)
+            AccessorIngredient$TagValue.railways$create(CommonTags.IRON_NUGGETS.tag),
+            AccessorIngredient$TagValue.railways$create(CommonTags.ZINC_NUGGETS.tag)
         ));
     }
 

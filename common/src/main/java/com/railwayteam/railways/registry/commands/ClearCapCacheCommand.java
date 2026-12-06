@@ -18,24 +18,25 @@
 
 package com.railwayteam.railways.registry.commands;
 
-import com.mojang.brigadier.builder.ArgumentBuilder;
-import com.railwayteam.railways.content.conductor.ConductorCapModel;
-import com.railwayteam.railways.multiloader.Env;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.network.chat.Component;
-
 import static com.railwayteam.railways.multiloader.ClientCommands.literal;
 import static com.railwayteam.railways.multiloader.ClientCommands.sendSuccess;
 
-public class ClearCapCacheCommand {
-  public static ArgumentBuilder<SharedSuggestionProvider, ?> register() {
-    return literal("clear_cap_cache")
-        .requires(cs -> cs.hasPermission(0))
-        .executes(ctx -> {
-          Env.CLIENT.runIfCurrent(() -> ConductorCapModel::clearModelCache);
+import com.mojang.brigadier.builder.ArgumentBuilder;
+import com.railwayteam.railways.content.conductor.ConductorCapModel;
+import com.railwayteam.railways.multiloader.Env;
 
-          sendSuccess(ctx.getSource(), Component.literal("cleared cap cache"));
-          return 1;
-        });
-  }
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
+
+public class ClearCapCacheCommand {
+    public static ArgumentBuilder<SharedSuggestionProvider, ?> register() {
+        return literal("clear_cap_cache")
+            .requires(cs -> cs.hasPermission(0))
+            .executes(ctx -> {
+                Env.CLIENT.runIfCurrent(() -> ConductorCapModel::clearModelCache);
+
+                sendSuccess(ctx.getSource(), Component.literal("cleared cap cache"));
+                return 1;
+            });
+    }
 }

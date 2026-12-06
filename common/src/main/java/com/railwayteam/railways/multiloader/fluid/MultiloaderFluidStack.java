@@ -18,16 +18,18 @@
 
 package com.railwayteam.railways.multiloader.fluid;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.serialization.Codec;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public abstract class MultiloaderFluidStack {
 
@@ -77,8 +79,7 @@ public abstract class MultiloaderFluidStack {
     /**
      * Determines if the FluidIDs and NBT Tags are equal. This does not check amounts.
      *
-     * @param other
-     *            The FluidStack for comparison
+     * @param other The FluidStack for comparison
      * @return true if the Fluids (IDs and NBT Tags) are the same
      */
     public abstract boolean isFluidEqual(MultiloaderFluidStack other);
@@ -143,8 +144,7 @@ public abstract class MultiloaderFluidStack {
     /**
      * Determines if the FluidIDs, Amounts, and NBT Tags are all equal.
      *
-     * @param other
-     *            - the FluidStack for comparison
+     * @param other - the FluidStack for comparison
      * @return true if the two FluidStacks are exactly the same
      */
     public abstract boolean isFluidStackIdentical(MultiloaderFluidStack other);
@@ -153,8 +153,7 @@ public abstract class MultiloaderFluidStack {
      * Determines if the FluidIDs and NBT Tags are equal compared to a registered container
      * ItemStack. This does not check amounts.
      *
-     * @param other
-     *            The ItemStack for comparison
+     * @param other The ItemStack for comparison
      * @return true if the Fluids (IDs and NBT Tags) are the same
      */
     public abstract boolean isFluidEqual(@NotNull ItemStack other);

@@ -18,9 +18,15 @@
 
 package com.railwayteam.railways.mixin_interfaces;
 
+import java.util.List;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.simibubi.create.content.trains.track.TrackShape;
+
 import net.createmod.catnip.data.Pair;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -29,14 +35,11 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 public interface IGenericCrossingTrackBE {
     @Nullable
     Pair<TrackMaterial, TrackShape> railways$getFirstCrossingPiece();
+
     @Nullable
     Pair<TrackMaterial, TrackShape> railways$getSecondCrossingPiece();
 

@@ -22,15 +22,19 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.track.TrackMaterial;
+
 import net.minecraft.resources.ResourceLocation;
 
 public interface TrackGenTemplate {
     ResourceLocation getTexture(TrackMaterial material, TextureKey key);
+
     ResourceLocation getParentModel(TrackMaterial material, String model);
 
     TrackGenTemplate DEFAULT = new Default();
+
     class Default implements TrackGenTemplate {
-        protected Default() {}
+        protected Default() {
+        }
 
         @Override
         public ResourceLocation getTexture(TrackMaterial material, TextureKey key) {

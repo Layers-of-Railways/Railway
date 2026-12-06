@@ -18,11 +18,11 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.standard.double_axle;
 
+import static com.railwayteam.railways.registry.CRBlockPartials.ARCHBAR_FRAME;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.standard.double_axle.base.CrossShaftDoubleAxleBogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.simibubi.create.AllPartialModels;
-
-import static com.railwayteam.railways.registry.CRBlockPartials.ARCHBAR_FRAME;
 
 public class ArchbarBogeyDisplay extends CrossShaftDoubleAxleBogeyDisplay {
     public ArchbarBogeyDisplay(ElementProvider<?> prov) {

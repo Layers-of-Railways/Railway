@@ -23,6 +23,7 @@ import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.INamedIconOptions;
 import com.simibubi.create.foundation.gui.AllIcons;
+
 import net.createmod.catnip.lang.Lang;
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.math.VecHelper;
@@ -36,18 +37,21 @@ import net.minecraft.world.phys.Vec3;
 public enum SlidingDoorMode implements INamedIconOptions {
     NORMAL(CRIcons.I_DOOR_NORMAL), //shouldOpen -> noChange; shouldUpdate -> noChange; - default behaviour
     MANUAL(CRIcons.I_DOOR_MANUAL) { //shouldOpen -> noChange; shouldUpdate -> never; // done block redstone operation
+
         @Override
         public boolean canOpenSpecially() {
             return false;
         }
     },
     SPECIAL(CRIcons.I_DOOR_SPECIAL) { //shouldOpen -> &= at right station; shouldUpdate -> noChange; // done block hand operation (shift-use works on trains/contraptions though)
+
         @Override
         public boolean canOpenManually() {
             return false;
         }
     },
     SPECIAL_INVERTED(CRIcons.I_DOOR_SPECIAL_INVERTED) { //shouldOpen -> &= at right station; shouldUpdate -> !shouldUpdate; // done block hand operation (shift-use works on trains/contraptions though)
+
         @Override
         public boolean canOpenManually() {
             return false;
@@ -70,6 +74,7 @@ public enum SlidingDoorMode implements INamedIconOptions {
     public boolean canOpenManually() {
         return true;
     }
+
     public boolean canOpenSpecially() {
         return true;
     }
@@ -111,7 +116,7 @@ public enum SlidingDoorMode implements INamedIconOptions {
             location = VecHelper.rotateCentered(location, AngleHelper.verticalAngle(getSide()), Direction.Axis.X);
             return location;
         }
-        
+
         /*@Override
         protected void rotate(BlockState state, PoseStack ms) {
             float yRot = AngleHelper.horizontalAngle(getSide()) + 180;

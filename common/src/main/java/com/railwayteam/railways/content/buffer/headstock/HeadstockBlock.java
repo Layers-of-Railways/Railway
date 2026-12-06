@@ -18,6 +18,11 @@
 
 package com.railwayteam.railways.content.buffer.headstock;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.buffer.BlockStateBlockItemGroup;
 import com.railwayteam.railways.registry.CRBlockEntities;
 import com.railwayteam.railways.registry.CRBlocks;
@@ -27,6 +32,7 @@ import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
+
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -50,10 +56,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import javax.annotation.ParametersAreNonnullByDefault;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -120,7 +122,7 @@ public class HeadstockBlock extends HorizontalDirectionalBlock implements IBE<He
         if (state.getValue(UPSIDE_DOWN)) {
             AABB toErase = CRShapes.HEADSTOCK_PLAIN.get(dir).toAabbs().get(0);
             return new AllShapes.Builder(shape)
-                .erase(toErase.minX*16, toErase.minY*16, toErase.minZ*16, toErase.maxX*16, toErase.maxY*16, toErase.maxZ*16)
+                .erase(toErase.minX * 16, toErase.minY * 16, toErase.minZ * 16, toErase.maxX * 16, toErase.maxY * 16, toErase.maxZ * 16)
                 .add(CRShapes.HEADSTOCK_PLAIN.get(dir).move(0, -4 / 16., 0))
                 .build();
         } else {

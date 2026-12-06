@@ -18,14 +18,16 @@
 
 package com.railwayteam.railways.mixin.client;
 
-import com.google.gson.JsonObject;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.client.renderer.block.model.BlockElement;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import com.google.gson.JsonObject;
+import com.llamalad7.mixinextras.sugar.Local;
+
+import net.minecraft.client.renderer.block.model.BlockElement;
 
 @Mixin(BlockElement.Deserializer.class)
 public class MixinBlockElement_Deserializer {

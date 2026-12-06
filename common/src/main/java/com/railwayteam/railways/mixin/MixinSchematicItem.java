@@ -18,19 +18,21 @@
 
 package com.railwayteam.railways.mixin;
 
+import java.io.DataInput;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.serialization.Dynamic;
 import com.railwayteam.railways.base.datafixerapi.DataFixesInternals;
 import com.simibubi.create.content.schematics.SchematicItem;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.util.datafix.DataFixTypes;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-
-import java.io.DataInput;
 
 @Mixin(SchematicItem.class)
 public class MixinSchematicItem {

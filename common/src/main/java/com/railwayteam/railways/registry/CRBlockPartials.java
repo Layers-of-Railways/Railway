@@ -18,19 +18,9 @@
 
 package com.railwayteam.railways.registry;
 
-import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.registry.CRPalettes.PalettesColorList;
-import com.simibubi.create.Create;
-import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
-import com.simibubi.create.content.trains.track.TrackShape;
-import dev.engine_room.flywheel.lib.model.baked.PartialModel;
-import net.createmod.catnip.data.Couple;
-import net.createmod.catnip.lang.Lang;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
-import org.jetbrains.annotations.NotNull;
+import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.NARROW_GAUGE;
+import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.WIDE_GAUGE;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -39,8 +29,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.NARROW_GAUGE;
-import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.WIDE_GAUGE;
+import javax.annotation.Nullable;
+
+import org.jetbrains.annotations.NotNull;
+
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.registry.CRPalettes.PalettesColorList;
+import com.simibubi.create.Create;
+import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
+import com.simibubi.create.content.trains.track.TrackShape;
+
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.lang.Lang;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeColor;
 
 public class CRBlockPartials {
     public static final Map<DyeColor, PartialModel> TOOLBOX_BODIES = new EnumMap<>(DyeColor.class);
@@ -52,21 +55,21 @@ public class CRBlockPartials {
     public static final Map<String, ResourceLocation> CUSTOM_CONDUCTOR_SKINS_FOR_NAME = new HashMap<>(); // for if a conductor is renamed, rather than the cap
 
     public static void registerCustomCap(String itemName, String modelLoc) {
-        CUSTOM_CONDUCTOR_CAPS.put(itemName, PartialModel.of(Railways.asResource("item/dev_caps/"+modelLoc)));
+        CUSTOM_CONDUCTOR_CAPS.put(itemName, PartialModel.of(Railways.asResource("item/dev_caps/" + modelLoc)));
     }
 
     public static void registerCustomCap(String itemName, String modelLoc, boolean preventTilting) {
-        CUSTOM_CONDUCTOR_CAPS.put(itemName, PartialModel.of(Railways.asResource("item/dev_caps/"+modelLoc)));
+        CUSTOM_CONDUCTOR_CAPS.put(itemName, PartialModel.of(Railways.asResource("item/dev_caps/" + modelLoc)));
         if (preventTilting)
             NO_TILT_CAPS.add(itemName);
     }
 
     public static void registerCustomConductorOnlyCap(String itemName, String modelLoc) {
-        CUSTOM_CONDUCTOR_ONLY_CAPS.put(itemName, PartialModel.of(Railways.asResource("item/dev_caps/"+modelLoc)));
+        CUSTOM_CONDUCTOR_ONLY_CAPS.put(itemName, PartialModel.of(Railways.asResource("item/dev_caps/" + modelLoc)));
     }
 
     public static void registerCustomConductorOnlyCap(String itemName, String modelLoc, boolean preventTilting) {
-        CUSTOM_CONDUCTOR_ONLY_CAPS.put(itemName, PartialModel.of(Railways.asResource("item/dev_caps/"+modelLoc)));
+        CUSTOM_CONDUCTOR_ONLY_CAPS.put(itemName, PartialModel.of(Railways.asResource("item/dev_caps/" + modelLoc)));
         if (preventTilting)
             NO_TILT_CAPS.add(itemName);
     }
@@ -76,11 +79,11 @@ public class CRBlockPartials {
     }
 
     public static void registerCustomSkin(String itemName, String textureLoc) {
-        CUSTOM_CONDUCTOR_SKINS.put(itemName, Railways.asResource("textures/entity/custom_conductors/"+textureLoc));
+        CUSTOM_CONDUCTOR_SKINS.put(itemName, Railways.asResource("textures/entity/custom_conductors/" + textureLoc));
     }
 
     public static void registerCustomConductorNameBasedSkin(String conductorName, String textureLoc) {
-        CUSTOM_CONDUCTOR_SKINS_FOR_NAME.put(conductorName, Railways.asResource("textures/entity/custom_conductors/"+textureLoc));
+        CUSTOM_CONDUCTOR_SKINS_FOR_NAME.put(conductorName, Railways.asResource("textures/entity/custom_conductors/" + textureLoc));
     }
 
     public static final PartialModel
@@ -126,7 +129,7 @@ public class CRBlockPartials {
         private double zShift = 0;
 
         private boolean shiftSet = false;
-        
+
         public TrackCasingSpec(PartialModel model, int topSurfacePixelHeight) {
             this(model, ModelTransform.ZERO, topSurfacePixelHeight);
         }
@@ -259,7 +262,7 @@ public class CRBlockPartials {
         aw = block("track_casing/aw"),
 
 
-        xo_wide = block("track_casing/xo_wide"),
+    xo_wide = block("track_casing/xo_wide"),
         zo_wide = block("track_casing/zo_wide"),
         pd_wide = block("track_casing/pd_wide"),
         nd_wide = block("track_casing/nd_wide"),
@@ -269,7 +272,7 @@ public class CRBlockPartials {
         ae_wide = block("track_casing/ae_wide"),
         aw_wide = block("track_casing/aw_wide"),
 
-        xo_narrow = block("track_casing/xo_narrow"),
+    xo_narrow = block("track_casing/xo_narrow"),
         zo_narrow = block("track_casing/zo_narrow"),
         pd_narrow = block("track_casing/pd_narrow"),
         nd_narrow = block("track_casing/nd_narrow"),
@@ -281,7 +284,7 @@ public class CRBlockPartials {
 
     public static void registerCasingSpecs() {
         TRACK_CASINGS.clear();
-        
+
         TrackCasingSpec spec_5x5 = new TrackCasingSpec(TRACK_CASING_FLAT, 3);
         for (int xOff = -2; xOff <= 2; xOff++) {
             for (int zOff = -2; zOff <= 2; zOff++) {
@@ -417,8 +420,7 @@ public class CRBlockPartials {
         SWITCH_3WAY_LEFT = block("track_overlay/switch_3way_left"),
         SWITCH_3WAY_RIGHT = block("track_overlay/switch_3way_right"),
         SWITCH_2WAY_LEFT = block("track_overlay/switch_2way_left"),
-        SWITCH_2WAY_RIGHT = block("track_overlay/switch_2way_right")
-    ;
+        SWITCH_2WAY_RIGHT = block("track_overlay/switch_2way_right");
 
     public static final PartialModel
         MONORAIL_SEGMENT_TOP = block("monorail/monorail/segment_top"),
@@ -431,7 +433,7 @@ public class CRBlockPartials {
     public static final PartialModel
         LONG_SHAFTED_WHEELS = block("bogey/wheels/long_shaft_wheels"),
 
-        SINGLEAXLE_FRAME = block("bogey/singleaxle/frame"),
+    SINGLEAXLE_FRAME = block("bogey/singleaxle/frame"),
         LEAFSPRING_FRAME = block("bogey/leafspring/frame"),
         COILSPRING_FRAME = block("bogey/coilspring/frame"),
         FREIGHT_FRAME = block("bogey/freight/frame"),
@@ -443,23 +445,20 @@ public class CRBlockPartials {
         HEAVYWEIGHT_FRAME = block("bogey/heavyweight/frame"),
         RADIAL_FRAME = block("bogey/radial/frame"),
         CR_WIDE_BOGEY_WHEELS = block("bogey/wide/wheels"),
-        WIDE_DEFAULT_FRAME = block("bogey/wide/default/frame")
-    ;
+        WIDE_DEFAULT_FRAME = block("bogey/wide/default/frame");
 
     public static final PartialModel
         WIDE_SCOTCH_FRAME = block("bogey/wide/scotch_yoke/frame"),
         WIDE_SCOTCH_BELT = block("bogey/wide/scotch_yoke/belt"), // FIXME: UVs are rotated 180 degrees right now
         WIDE_SCOTCH_PINS = block("bogey/wide/scotch_yoke/pins"),
         WIDE_SCOTCH_PISTONS = block("bogey/wide/scotch_yoke/pistons"),
-        WIDE_SCOTCH_WHEELS = block("bogey/wide/scotch_yoke/wheels")
-    ;
+        WIDE_SCOTCH_WHEELS = block("bogey/wide/scotch_yoke/wheels");
 
     public static final PartialModel
         WIDE_COMICALLY_LARGE_FRAME = block("bogey/wide/comically_large/frame"),
         WIDE_COMICALLY_LARGE_PINS = block("bogey/wide/comically_large/pins"),
         WIDE_COMICALLY_LARGE_PISTONS = block("bogey/wide/comically_large/pistons"),
-        WIDE_COMICALLY_LARGE_WHEELS = block("bogey/wide/comically_large/wheels")
-    ;
+        WIDE_COMICALLY_LARGE_WHEELS = block("bogey/wide/comically_large/wheels");
 
     public static final PartialModel
         NARROW_WHEELS = block("bogey/narrow/wheels"),
@@ -469,8 +468,7 @@ public class CRBlockPartials {
         NARROW_SCOTCH_FRAME = block("bogey/narrow/default_scotch/frame"),
         NARROW_SCOTCH_PISTONS = block("bogey/narrow/default_scotch/pistons"),
         NARROW_DOUBLE_SCOTCH_FRAME = block("bogey/narrow/double_scotch/frame"),
-        NARROW_DOUBLE_SCOTCH_PISTONS = block("bogey/narrow/double_scotch/pistons")
-    ;
+        NARROW_DOUBLE_SCOTCH_PISTONS = block("bogey/narrow/double_scotch/pistons");
 
     public static final PartialModel
         HANDCAR_WHEELS = block("bogey/handcar/wheels"),
@@ -479,52 +477,48 @@ public class CRBlockPartials {
         HANDCAR_HANDLE = block("bogey/handcar/handle"),
         HANDCAR_HANDLE_FIRST_PERSON = block("bogey/handcar/handle_first_person"),
         HANDCAR_LARGE_COG = block("bogey/handcar/large_cog"),
-        HANDCAR_SMALL_COG = block("bogey/handcar/small_cog")
-    ;
+        HANDCAR_SMALL_COG = block("bogey/handcar/small_cog");
 
     public static final PartialModel
         PORTABLE_FUEL_INTERFACE_MIDDLE = block("portable_fuel_interface/block_middle"),
         PORTABLE_FUEL_INTERFACE_MIDDLE_POWERED = block("portable_fuel_interface/block_middle_powered"),
-        PORTABLE_FUEL_INTERFACE_TOP = block("portable_fuel_interface/block_top")
-    ;
+        PORTABLE_FUEL_INTERFACE_TOP = block("portable_fuel_interface/block_top");
 
     public static final PartialModel
         MEDIUM_SHARED_WHEELS = block("bogey/medium/shared/wheels"),
 
 
-        MEDIUM_STANDARD_FRAME = block("bogey/medium/standard/frame"),
+    MEDIUM_STANDARD_FRAME = block("bogey/medium/standard/frame"),
         MEDIUM_SINGLE_WHEEL_FRAME = block("bogey/medium/single_wheel/frame"),
         MEDIUM_TRIPLE_WHEEL_FRAME = block("bogey/medium/triple_wheel/frame"),
         MEDIUM_QUADRUPLE_WHEEL_FRAME = block("bogey/medium/quadruple_wheel/frame"),
         MEDIUM_QUINTUPLE_WHEEL_FRAME = block("bogey/medium/quintuple_wheel/frame"),
 
-        MEDIUM_2_0_2_TRAILING_FRAME = block("bogey/medium/2_0_2_trailing/frame"),
+    MEDIUM_2_0_2_TRAILING_FRAME = block("bogey/medium/2_0_2_trailing/frame"),
         MEDIUM_4_0_4_TRAILING_FRAME = block("bogey/medium/4_0_4_trailing/frame"),
         MEDIUM_6_0_6_TRAILING_FRAME = block("bogey/medium/6_0_6_trailing/frame"),
         MEDIUM_6_0_6_TENDER_FRAME = block("bogey/medium/6_0_6_tender/frame"),
         MEDIUM_8_0_8_TENDER_FRAME = block("bogey/medium/8_0_8_tender/frame"),
-        MEDIUM_10_0_10_TENDER_FRAME = block("bogey/medium/10_0_10_tender/frame")
-    ;
+        MEDIUM_10_0_10_TENDER_FRAME = block("bogey/medium/10_0_10_tender/frame");
 
     public static final PartialModel
         LC_STYLE_SEMI_BLIND_WHEELS = block("bogey/large/wheels/semi_blind_wheels"),
         LC_STYLE_FULL_BLIND_WHEELS = block("bogey/large/wheels/full_blind_wheels"),
 
-        LARGE_CREATE_STYLED_0_4_0_FRAME = block("bogey/large/create_styled_0_4_0/frame/frame"),
+    LARGE_CREATE_STYLED_0_4_0_FRAME = block("bogey/large/create_styled_0_4_0/frame/frame"),
         LARGE_CREATE_STYLED_0_4_0_PISTON = block("bogey/large/create_styled_0_4_0/piston/piston"),
 
-        LARGE_CREATE_STYLED_0_6_0_FRAME = block("bogey/large/create_styled_0_6_0/frame/frame"),
+    LARGE_CREATE_STYLED_0_6_0_FRAME = block("bogey/large/create_styled_0_6_0/frame/frame"),
         LARGE_CREATE_STYLED_0_6_0_PISTON = block("bogey/large/create_styled_0_6_0/piston/piston"),
 
-        LARGE_CREATE_STYLED_0_8_0_FRAME = block("bogey/large/create_styled_0_8_0/frame/frame"),
+    LARGE_CREATE_STYLED_0_8_0_FRAME = block("bogey/large/create_styled_0_8_0/frame/frame"),
         LARGE_CREATE_STYLED_0_8_0_PISTON = block("bogey/large/create_styled_0_8_0/piston/piston"),
 
-        LARGE_CREATE_STYLED_0_10_0_FRAME = block("bogey/large/create_styled_0_10_0/frame/frame"),
+    LARGE_CREATE_STYLED_0_10_0_FRAME = block("bogey/large/create_styled_0_10_0/frame/frame"),
         LARGE_CREATE_STYLED_0_10_0_PISTON = block("bogey/large/create_styled_0_10_0/piston/piston"),
 
-        LARGE_CREATE_STYLED_0_12_0_FRAME = block("bogey/large/create_styled_0_12_0/frame/frame"),
-        LARGE_CREATE_STYLED_0_12_0_PISTON = block("bogey/large/create_styled_0_12_0/piston/piston")
-    ;
+    LARGE_CREATE_STYLED_0_12_0_FRAME = block("bogey/large/create_styled_0_12_0/frame/frame"),
+        LARGE_CREATE_STYLED_0_12_0_PISTON = block("bogey/large/create_styled_0_12_0/piston/piston");
 
     public static final PartialModel DIESEL_STACK_FAN = block("smokestack/block_diesel_fan");
     public static final PartialModel CONDUCTOR_ANTENNA = block("conductor_antenna");
@@ -562,10 +556,11 @@ public class CRBlockPartials {
     static {
         for (DyeColor color : DyeColor.values()) {
             TOOLBOX_BODIES.put(color, createBlock(Lang.asId(color.name()) + "_toolbox"));
-            CONDUCTOR_WHISTLE_FLAGS.put(color, block("conductor_whistle/flag_"+ Lang.asId(color.name())));
+            CONDUCTOR_WHISTLE_FLAGS.put(color, block("conductor_whistle/flag_" + Lang.asId(color.name())));
         }
     }
 
     @SuppressWarnings("EmptyMethod")
-    public static void init() {}
+    public static void init() {
+    }
 }

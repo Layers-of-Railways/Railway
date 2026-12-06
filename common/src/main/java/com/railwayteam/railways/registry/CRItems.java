@@ -18,6 +18,14 @@
 
 package com.railwayteam.railways.registry;
 
+import static com.railwayteam.railways.util.TextUtils.snakeCaseToTitleCase;
+
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.ModSetup;
 import com.railwayteam.railways.Railways;
@@ -40,6 +48,7 @@ import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.RegistrateRecipeProvider;
 import com.tterrag.registrate.util.entry.ItemEntry;
+
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -52,14 +61,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MinecartItem;
 
-import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-
-import static com.railwayteam.railways.util.TextUtils.snakeCaseToTitleCase;
-
 public class CRItems {
     private static final CreateRegistrate REGISTRATE = Railways.registrate();
 
@@ -71,7 +72,7 @@ public class CRItems {
 
     private static ItemBuilder<? extends Item, ?> makeMinecart(String name, AbstractMinecart.Type type) {
         return REGISTRATE.item(name, (props) -> new MinecartItem(type, props))
-            .model((ctx,prov)-> prov.withExistingParent(name, prov.mcLoc("item/minecart")).texture("layer0", prov.modLoc("item/" + name)));
+            .model((ctx, prov) -> prov.withExistingParent(name, prov.mcLoc("item/minecart")).texture("layer0", prov.modLoc("item/" + name)));
     }
 
     public static Item woolByColor(DyeColor color) {
@@ -96,12 +97,12 @@ public class CRItems {
     }
 
     public static final ItemEntry<? extends Item> ITEM_BENCHCART = makeMinecart("benchcart", MinecartWorkbench.TYPE)
-        .recipe((ctx,prov)-> ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ctx.get()).requires(Items.MINECART).requires(CommonTags.WORKBENCH.tag)
+        .recipe((ctx, prov) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ctx.get()).requires(Items.MINECART).requires(CommonTags.WORKBENCH.tag)
             .unlockedBy("hasitem", InventoryChangeTrigger.TriggerInstance.hasItems(Items.MINECART)).save(prov))
         .lang("Minecart with Workbench")
         .register();
     public static final ItemEntry<? extends Item> ITEM_JUKEBOXCART = makeMinecart("jukeboxcart", MinecartJukebox.TYPE)
-        .recipe((ctx,prov)-> ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ctx.get()).requires(Items.MINECART).requires(Items.JUKEBOX)
+        .recipe((ctx, prov) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ctx.get()).requires(Items.MINECART).requires(Items.JUKEBOX)
             .unlockedBy("hasitem", InventoryChangeTrigger.TriggerInstance.hasItems(Items.MINECART)).save(prov))
         .lang("Minecart with Jukebox")
         .register();
@@ -118,7 +119,7 @@ public class CRItems {
     static {
         for (DyeColor color : DyeColor.values()) {
             String colorName = TextUtils.titleCaseConversion(color.getName().replace("_", " "));
-            String colorReg  = color.getName().toLowerCase(Locale.ROOT);
+            String colorReg = color.getName().toLowerCase(Locale.ROOT);
             ITEM_INCOMPLETE_CONDUCTOR_CAP.put(color, REGISTRATE.item(colorReg + "_incomplete_conductor_cap", SequencedAssemblyItem::new)
                 .model(((dataGenContext, itemModelProvider) -> itemModelProvider.withExistingParent(colorReg + "_incomplete_conductor_cap", itemModelProvider.modLoc("item/incomplete_conductor_cap"))
                     .texture("cap", itemModelProvider.modLoc("entity/caps/" + colorReg + "_conductor_cap"))))
@@ -130,7 +131,7 @@ public class CRItems {
                 .lang(colorName + " Conductor's Cap")
                 .tag(CONDUCTOR_CAPS)
                 .properties(p -> p.stacksTo(1))
-                .recipe((ctx, prov)-> ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ctx.get()) // combat because of armor
+                .recipe((ctx, prov) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ctx.get()) // combat because of armor
                     .requires(CONDUCTOR_CAPS)
                     .requires(Ingredients.dye(color))
                     .unlockedBy("hasitem", RegistrateRecipeProvider.has(CONDUCTOR_CAPS))
@@ -169,7 +170,7 @@ public class CRItems {
         .register();
 
     public static final DyedOnlyPalettesColorList<ItemEntry<? extends PaintPitcherItem>> PAINT_PITCHERS = new DyedOnlyPalettesColorList<>((color) -> {
-        String colorReg  = color.getSerializedName();
+        String colorReg = color.getSerializedName();
         String colorName = snakeCaseToTitleCase(colorReg);
         return REGISTRATE.item(colorReg + "_paint_pitcher", p -> PaintPitcherItem.create(p, color))
             .transform(BuilderTransformers.paintPitcher())
@@ -195,5 +196,6 @@ public class CRItems {
     }
 
     @SuppressWarnings("EmptyMethod")
-    public static void register() {}
+    public static void register() {
+    }
 }

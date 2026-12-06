@@ -18,6 +18,12 @@
 
 package com.railwayteam.railways;
 
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
 import com.mojang.brigadier.CommandDispatcher;
 import com.railwayteam.railways.base.reload.ClientResourceReloadCallback;
 import com.railwayteam.railways.content.buffer.BufferModelUtils;
@@ -34,84 +40,79 @@ import com.railwayteam.railways.registry.CRKeys;
 import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.CustomTrackOverlayRendering;
 import com.railwayteam.railways.util.DevCapeUtils;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.commands.SharedSuggestionProvider;
 
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
-
 public class RailwaysClient {
-  private static final List<WeakReference<ClientResourceReloadCallback>> RELOAD_CALLBACKS = new ArrayList<>();
+    private static final List<WeakReference<ClientResourceReloadCallback>> RELOAD_CALLBACKS = new ArrayList<>();
 
-  public static void init() {
-    registerModelLayer(ConductorEntityModel.LAYER_LOCATION, ConductorEntityModel::createBodyLayer);
-    registerModelLayer(ConductorCapModel.LAYER_LOCATION, ConductorCapModel::createBodyLayer);
+    public static void init() {
+        registerModelLayer(ConductorEntityModel.LAYER_LOCATION, ConductorEntityModel::createBodyLayer);
+        registerModelLayer(ConductorCapModel.LAYER_LOCATION, ConductorCapModel::createBodyLayer);
 
-    registerBuiltinPack("legacy_semaphore", "Steam 'n' Rails Legacy Semaphores");
-    registerBuiltinPack("green_signals", "Steam 'n' Rails Green Signals");
-    registerBuiltinPack("legacy_palettes", "Steam 'n' Rails Legacy Palettes Textures");
+        registerBuiltinPack("legacy_semaphore", "Steam 'n' Rails Legacy Semaphores");
+        registerBuiltinPack("green_signals", "Steam 'n' Rails Green Signals");
+        registerBuiltinPack("legacy_palettes", "Steam 'n' Rails Legacy Palettes Textures");
 
-    registerClientCommands(CRCommandsClient::register);
+        registerClientCommands(CRCommandsClient::register);
 
-    CRPackets.PACKETS.registerS2CListener();
+        CRPackets.PACKETS.registerS2CListener();
 
-    // Register Ponders
-    PonderIndex.addPlugin(new CRPonderPlugin());
+        // Register Ponders
+        PonderIndex.addPlugin(new CRPonderPlugin());
 
-    CRKeys.register();
-    CRBlockPartials.init();
+        CRKeys.register();
+        CRBlockPartials.init();
 
-    CustomTrackOverlayRendering.register(CREdgePointTypes.COUPLER, CRBlockPartials.COUPLER_BOTH);
-    CustomTrackOverlayRendering.register(CREdgePointTypes.SWITCH, CRBlockPartials.SWITCH_RIGHT_TURN);
+        CustomTrackOverlayRendering.register(CREdgePointTypes.COUPLER, CRBlockPartials.COUPLER_BOTH);
+        CustomTrackOverlayRendering.register(CREdgePointTypes.SWITCH, CRBlockPartials.SWITCH_RIGHT_TURN);
 
-    CRDevCaps.register();
-    BufferModelUtils.register();
+        CRDevCaps.register();
+        BufferModelUtils.register();
 
-    CRFluids.initRendering();
+        CRFluids.initRendering();
 
-    DevCapeUtils.INSTANCE.init();
-  }
-
-  public static void registerReloadCallback(ClientResourceReloadCallback callback) {
-    synchronized (RELOAD_CALLBACKS) {
-      RELOAD_CALLBACKS.add(new WeakReference<>(callback));
+        DevCapeUtils.INSTANCE.init();
     }
-  }
 
-  public static void invalidateRenderers() {
-    CasingRenderUtils.clearModelCache();
-
-    synchronized (RELOAD_CALLBACKS) {
-      var iterator = RELOAD_CALLBACKS.iterator();
-      while (iterator.hasNext()) {
-        ClientResourceReloadCallback cb = iterator.next().get();
-        if (cb == null) {
-          iterator.remove();
-        } else {
-          cb.onResourceManagerReload();
+    public static void registerReloadCallback(ClientResourceReloadCallback callback) {
+        synchronized (RELOAD_CALLBACKS) {
+            RELOAD_CALLBACKS.add(new WeakReference<>(callback));
         }
-      }
     }
-  }
 
-  @ExpectPlatform
-  public static void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> consumer) {
-    throw new AssertionError();
-  }
+    public static void invalidateRenderers() {
+        CasingRenderUtils.clearModelCache();
 
-  @ExpectPlatform
-  public static void registerModelLayer(ModelLayerLocation layer, Supplier<LayerDefinition> definition) {
-    throw new AssertionError();
-  }
+        synchronized (RELOAD_CALLBACKS) {
+            var iterator = RELOAD_CALLBACKS.iterator();
+            while (iterator.hasNext()) {
+                ClientResourceReloadCallback cb = iterator.next().get();
+                if (cb == null) {
+                    iterator.remove();
+                } else {
+                    cb.onResourceManagerReload();
+                }
+            }
+        }
+    }
 
-  @ExpectPlatform
-  public static void registerBuiltinPack(String id, String name) {
-    throw new AssertionError();
-  }
+    @ExpectPlatform
+    public static void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> consumer) {
+        throw new AssertionError();
+    }
+
+    @ExpectPlatform
+    public static void registerModelLayer(ModelLayerLocation layer, Supplier<LayerDefinition> definition) {
+        throw new AssertionError();
+    }
+
+    @ExpectPlatform
+    public static void registerBuiltinPack(String id, String name) {
+        throw new AssertionError();
+    }
 }

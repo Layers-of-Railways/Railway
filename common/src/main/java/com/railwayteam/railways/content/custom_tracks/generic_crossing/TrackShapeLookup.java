@@ -18,14 +18,16 @@
 
 package com.railwayteam.railways.content.custom_tracks.generic_crossing;
 
-import com.simibubi.create.content.trains.track.TrackMaterial;
-import com.simibubi.create.content.trains.track.TrackShape;
-import net.createmod.catnip.data.Couple;
-import net.createmod.catnip.data.Pair;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.Map;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.simibubi.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.content.trains.track.TrackShape;
+
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Pair;
 
 public class TrackShapeLookup {
     private static final Map<Couple<TrackShape>, TrackShape> MERGE = new HashMap<>();
@@ -54,7 +56,6 @@ public class TrackShapeLookup {
     }
 
     /**
-     *
      * @param a supposed primary shape
      * @param b supposed secondary shape
      * @return (merged, flip) -> flip means that primary and secondary are reversed
@@ -77,6 +78,7 @@ public class TrackShapeLookup {
     }
 
 
-
-    public record GenericCrossingData(Pair<TrackShape, Boolean> merged, TrackMaterial existingMaterial, TrackMaterial overlayMaterial) {}
+    public record GenericCrossingData(Pair<TrackShape, Boolean> merged, TrackMaterial existingMaterial,
+                                      TrackMaterial overlayMaterial) {
+    }
 }

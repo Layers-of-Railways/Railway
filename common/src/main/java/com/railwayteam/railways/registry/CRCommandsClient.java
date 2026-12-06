@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.registry;
 
+import static com.railwayteam.railways.multiloader.ClientCommands.literal;
+
+import java.util.Collections;
+
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.tree.CommandNode;
@@ -28,12 +32,8 @@ import com.railwayteam.railways.registry.commands.IdentifyTrainCommand;
 import com.railwayteam.railways.registry.commands.MixinAuditCommand;
 import com.railwayteam.railways.registry.commands.ReloadDevCapesCommand;
 import com.railwayteam.railways.util.Utils;
-import com.railwayteam.railways.util.Utils;
+
 import net.minecraft.commands.SharedSuggestionProvider;
-
-import java.util.Collections;
-
-import static com.railwayteam.railways.multiloader.ClientCommands.literal;
 
 public class CRCommandsClient {
     private static final boolean FORCE_MIXIN_AUDIT_COMMAND = Boolean.getBoolean("railways.force_mixin_audit_command");
@@ -57,7 +57,7 @@ public class CRCommandsClient {
             return;
 
         dispatcher.getRoot()
-                .addChild(buildRedirect("snrc", railwaysRoot));
+            .addChild(buildRedirect("snrc", railwaysRoot));
     }
 
     /**
@@ -78,10 +78,10 @@ public class CRCommandsClient {
         // Manually adding the root command after setting the redirect doesn't fix it.
         // See https://github.com/Mojang/brigadier/issues/46). Manually clone the node instead.
         LiteralArgumentBuilder<T> builder = LiteralArgumentBuilder
-                .<T>literal(alias)
-                .requires(destination.getRequirement())
-                .forward(destination.getRedirect(), destination.getRedirectModifier(), destination.isFork())
-                .executes(destination.getCommand());
+            .<T>literal(alias)
+            .requires(destination.getRequirement())
+            .forward(destination.getRedirect(), destination.getRedirectModifier(), destination.isFork())
+            .executes(destination.getCommand());
         for (CommandNode<T> child : destination.getChildren()) {
             builder.then(child);
         }

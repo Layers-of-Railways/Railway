@@ -18,6 +18,13 @@
 
 package com.railwayteam.railways.content.palettes.boiler;
 
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Predicate;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.railwayteam.railways.mixin_interfaces.IHasCustomOutline;
@@ -27,6 +34,7 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IHaveBigOutline;
 import com.simibubi.create.foundation.placement.PoleHelper;
 import com.simibubi.create.infrastructure.config.AllConfigs;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.placement.IPlacementHelper;
@@ -60,12 +68,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
-import java.util.Locale;
-import java.util.function.Predicate;
 
 public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline, IHaveBigOutline {
     public static final int placementHelperId = PlacementHelpers.register(new PlacementHelper());
@@ -76,9 +78,9 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
     public BoilerBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState()
-                .setValue(STYLE, Style.FLAT)
-                .setValue(HORIZONTAL_AXIS, Axis.X)
-                .setValue(RAISED, false)
+            .setValue(STYLE, Style.FLAT)
+            .setValue(HORIZONTAL_AXIS, Axis.X)
+            .setValue(RAISED, false)
         );
     }
 
@@ -104,8 +106,8 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
     @Override
     public boolean skipRendering(@NotNull BlockState state, BlockState adjacentBlockState, @NotNull Direction direction) {
         return adjacentBlockState.is(this)
-                && adjacentBlockState.getValue(HORIZONTAL_AXIS) == state.getValue(HORIZONTAL_AXIS)
-                && adjacentBlockState.getValue(RAISED) == state.getValue(RAISED);
+            && adjacentBlockState.getValue(HORIZONTAL_AXIS) == state.getValue(HORIZONTAL_AXIS)
+            && adjacentBlockState.getValue(RAISED) == state.getValue(RAISED);
     }
 
     @SuppressWarnings("deprecation")
@@ -137,8 +139,8 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
         if (axis == Axis.Y)
             axis = context.getHorizontalDirection().getAxis();
         return defaultBlockState()
-                .setValue(HORIZONTAL_AXIS, axis)
-                .setValue(RAISED, raised);
+            .setValue(HORIZONTAL_AXIS, axis)
+            .setValue(RAISED, raised);
     }
 
     @Override
@@ -152,7 +154,7 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
         IPlacementHelper helper = PlacementHelpers.get(placementHelperId);
         if (helper.matchesItem(heldItem))
             return helper.getOffset(player, level, state, pos, hit)
-                    .placeInWorld(level, (BlockItem) heldItem.getItem(), player, hand, hit);
+                .placeInWorld(level, (BlockItem) heldItem.getItem(), player, hand, hit);
 
         return InteractionResult.PASS;
     }
@@ -185,7 +187,7 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
     public void customOutline(PoseStack poseStack, VertexConsumer consumer, BlockState state) {
         double offset = state.getValue(RAISED) ? 8 : 0;
 
-        for (int zeroAndOne  : Iterate.zeroAndOne) {
+        for (int zeroAndOne : Iterate.zeroAndOne) {
             int i = zeroAndOne * 16;
 
             // First line / direction on right side
@@ -250,7 +252,7 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
     private static class PlacementHelper extends PoleHelper<Direction.Axis> {
         private PlacementHelper() {
             super(state -> state.getBlock() instanceof BoilerBlock,
-                    state -> state.getValue(HORIZONTAL_AXIS), HORIZONTAL_AXIS);
+                state -> state.getValue(HORIZONTAL_AXIS), HORIZONTAL_AXIS);
         }
 
         @Override
@@ -290,7 +292,7 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
 
             if (offset.isSuccessful()) {
                 offset.withTransform(offset.getTransform()
-                        .andThen(s -> s.setValue(RAISED, state.getValue(RAISED))));
+                    .andThen(s -> s.setValue(RAISED, state.getValue(RAISED))));
             }
 
             return offset;

@@ -18,6 +18,9 @@
 
 package com.railwayteam.railways.util;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.content.custom_tracks.phantom.PhantomSpriteManager;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
@@ -37,6 +40,7 @@ import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
 import com.simibubi.create.content.trains.track.TrackRenderer;
 import com.simibubi.create.content.trains.track.TrackShape;
 import com.simibubi.create.content.trains.track.TrackTargetingBehaviour;
+
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -55,9 +59,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class CustomTrackOverlayRendering {
     public static final Map<EdgePointType<?>, PartialModel> CUSTOM_OVERLAYS = new HashMap<>();
@@ -84,8 +85,8 @@ public class CustomTrackOverlayRendering {
     //Copied from TrackTargetingBehaviour
     @Environment(EnvType.CLIENT)
     public static void renderOverlay(LevelAccessor level, BlockPos pos, Direction.AxisDirection direction,
-                              BezierTrackPointLocation bezier, PoseStack ms, MultiBufferSource buffer, int light, int overlay,
-                              PartialModel model, float scale, boolean offsetToSide) {
+                                     BezierTrackPointLocation bezier, PoseStack ms, MultiBufferSource buffer, int light, int overlay,
+                                     PartialModel model, float scale, boolean offsetToSide) {
         if (level instanceof SchematicLevel && !(level instanceof PonderLevel))
             return;
 
@@ -143,7 +144,7 @@ public class CustomTrackOverlayRendering {
                 // Translate more for slabs or monorails
                 IHasTrackCasing casingBc = (IHasTrackCasing) bc;
                 if (bc.getMaterial().trackType == CRTrackMaterials.CRTrackType.MONORAIL) {
-                    msr.translate(0, 14/16f, 0);
+                    msr.translate(0, 14 / 16f, 0);
                 } else if (casingBc.railways$getTrackCasing() != null) {
                     // Don't shift up if the curve is a slope and the casing is under the track, rather than in it
                     if (bc.bePositions.getFirst().getY() == bc.bePositions.getSecond().getY()) {
@@ -170,7 +171,7 @@ public class CustomTrackOverlayRendering {
 
         //Shift for casings and monorails
         if (bezierPoint == null && state.getBlock() instanceof TrackBlock trackBlock && trackBlock.getMaterial().trackType == CRTrackMaterials.CRTrackType.MONORAIL) {
-            msr.translate(0, 14/16f, 0);
+            msr.translate(0, 14 / 16f, 0);
         } else if (bezierPoint == null && world.getBlockEntity(pos) instanceof TrackBlockEntity trackTE && state.getBlock() instanceof TrackBlock trackBlock) {
             IHasTrackCasing casingTE = (IHasTrackCasing) trackTE;
             TrackShape shape = state.getValue(TrackBlock.SHAPE);
@@ -224,9 +225,11 @@ public class CustomTrackOverlayRendering {
                     if (Math.abs(edgePoint.getLocationOn(edge) - (target.getEdgePoint() != null ? target.getEdgePoint().getLocationOn(edge) : graphLocation.position)) < .75 && edgePoint != target.getEdgePoint() && !edgePoint.getId().equals(target.getEdgePoint().getId())) {
                         return true;
                     }
-                } catch (Exception ignored) {}
+                } catch (Exception ignored) {
+                }
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         return false;
     }

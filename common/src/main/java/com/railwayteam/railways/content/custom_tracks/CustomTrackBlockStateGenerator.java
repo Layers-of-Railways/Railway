@@ -18,16 +18,17 @@
 
 package com.railwayteam.railways.content.custom_tracks;
 
+import java.util.Map;
+
 import com.railwayteam.railways.content.custom_tracks.gen_template.OutputPrefixer;
 import com.railwayteam.railways.content.custom_tracks.gen_template.TextureKey;
 import com.railwayteam.railways.content.custom_tracks.gen_template.TrackGenTemplate;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackShape;
 import com.simibubi.create.foundation.data.SpecialBlockStateGen;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.Map;
 
 public abstract class CustomTrackBlockStateGenerator extends SpecialBlockStateGen {
     protected final OutputPrefixer outputPrefixer;

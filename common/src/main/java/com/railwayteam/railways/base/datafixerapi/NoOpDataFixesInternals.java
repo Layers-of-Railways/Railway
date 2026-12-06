@@ -16,17 +16,19 @@
  */
 package com.railwayteam.railways.base.datafixerapi;
 
-import com.mojang.datafixers.DSL.TypeReference;
-import com.mojang.datafixers.DataFixer;
-import com.mojang.datafixers.schemas.Schema;
-import com.mojang.serialization.Dynamic;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.datafix.DataFixTypes;
+import java.util.function.BiFunction;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 
-import java.util.function.BiFunction;
+import com.mojang.datafixers.DSL.TypeReference;
+import com.mojang.datafixers.DataFixer;
+import com.mojang.datafixers.schemas.Schema;
+import com.mojang.serialization.Dynamic;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.datafix.DataFixTypes;
 
 public class NoOpDataFixesInternals extends DataFixesInternals {
 
@@ -37,7 +39,8 @@ public class NoOpDataFixesInternals extends DataFixesInternals {
     }
 
     @Override
-    public void registerFixer(@Range(from = 0, to = Integer.MAX_VALUE) int currentVersion, @NotNull DataFixer dataFixer) {}
+    public void registerFixer(@Range(from = 0, to = Integer.MAX_VALUE) int currentVersion, @NotNull DataFixer dataFixer) {
+    }
 
     @Override
     public @Nullable DataFixerEntry getFixerEntry() {
@@ -60,5 +63,6 @@ public class NoOpDataFixesInternals extends DataFixesInternals {
     }
 
     @Override
-    public void addModDataVersions(@NotNull CompoundTag compound) {}
+    public void addModDataVersions(@NotNull CompoundTag compound) {
+    }
 }

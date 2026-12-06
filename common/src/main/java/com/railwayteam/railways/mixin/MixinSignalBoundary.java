@@ -18,14 +18,8 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.railwayteam.railways.registry.CREdgePointTypes;
-import com.simibubi.create.content.trains.graph.DimensionPalette;
-import com.simibubi.create.content.trains.graph.EdgePointType;
-import com.simibubi.create.content.trains.signal.SignalBoundary;
-import net.createmod.catnip.data.Couple;
-import net.createmod.catnip.data.Iterate;
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import java.util.Map;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,11 +27,20 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.Map;
+import com.railwayteam.railways.registry.CREdgePointTypes;
+import com.simibubi.create.content.trains.graph.DimensionPalette;
+import com.simibubi.create.content.trains.graph.EdgePointType;
+import com.simibubi.create.content.trains.signal.SignalBoundary;
+
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Iterate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 
 @Mixin(value = SignalBoundary.class, priority = 1023) // random priority to ensure consistent injection order
 public class MixinSignalBoundary {
-    @Shadow(remap = false) public Couple<Map<BlockPos, Boolean>> blockEntities;
+    @Shadow(remap = false)
+    public Couple<Map<BlockPos, Boolean>> blockEntities;
 
     @Inject(method = "canCoexistWith", at = @At("RETURN"), cancellable = true, remap = false)
     private void railways$switchOrCouplerCanCoexist(EdgePointType<?> otherType, boolean front, CallbackInfoReturnable<Boolean> cir) {

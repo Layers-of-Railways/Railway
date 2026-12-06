@@ -18,17 +18,18 @@
 
 package com.railwayteam.railways.util.packet;
 
+import java.util.UUID;
+
 import com.railwayteam.railways.mixin.AccessorTrain;
 import com.railwayteam.railways.multiloader.S2CPacket;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.trains.entity.Train;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
-
-import java.util.UUID;
 
 public class AddTrainEndPacket implements S2CPacket {
     final UUID trainId;

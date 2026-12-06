@@ -18,6 +18,12 @@
 
 package com.railwayteam.railways.base.data.recipe;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.buffer.headstock.HeadstockStyle;
 import com.railwayteam.railways.content.buffer.single_deco.LinkPinBlock;
@@ -32,6 +38,7 @@ import com.railwayteam.railways.registry.CRTags;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
@@ -45,11 +52,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
 
 public abstract class RailwaysRecipeProvider extends RecipeProvider {
 
@@ -122,7 +124,9 @@ public abstract class RailwaysRecipeProvider extends RecipeProvider {
             return Items.REDSTONE;
         }
 
-        public static ItemLike lever() { return Items.LEVER; }
+        public static ItemLike lever() {
+            return Items.LEVER;
+        }
 
         public static ItemLike cogwheel() {
             return AllBlocks.COGWHEEL.get();

@@ -18,15 +18,17 @@
 
 package com.railwayteam.railways.api.bogeymenu.v0;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.api.bogeymenu.v0.entry.BogeyEntry;
 import com.railwayteam.railways.api.bogeymenu.v0.entry.CategoryEntry;
 import com.railwayteam.railways.impl.bogeymenu.v0.BogeyMenuManagerImpl;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 /**
  * Handles adding bogies and categories to the Bogey UI
@@ -49,8 +51,7 @@ public interface BogeyMenuManager {
      * </pre>
      *
      * @param name The {@link Component#translatable(String)} name of the category
-     * @param id The categories id, Must be unique and must-use your modid `create:standard_bogies`
-     *
+     * @param id   The categories id, Must be unique and must-use your modid `create:standard_bogies`
      * @return The {@link CategoryEntry} that has been added.
      */
     CategoryEntry registerCategory(@NotNull Component name, @NotNull ResourceLocation id);
@@ -67,8 +68,8 @@ public interface BogeyMenuManager {
      * Add a bogey to a category
      *
      * @param categoryEntry The categories entry
-     * @param bogeyStyle The Bogey Style instance you are registering
-     * @param iconLocation The {@link ResourceLocation} of the bogie icon
+     * @param bogeyStyle    The Bogey Style instance you are registering
+     * @param iconLocation  The {@link ResourceLocation} of the bogie icon
      */
     BogeyEntry addToCategory(@NotNull CategoryEntry categoryEntry, @NotNull BogeyStyle bogeyStyle, @Nullable ResourceLocation iconLocation);
 
@@ -76,9 +77,9 @@ public interface BogeyMenuManager {
      * Add a bogey to a category
      *
      * @param categoryEntry The categories entry
-     * @param bogeyStyle The Bogey Style instance you are registering
-     * @param iconLocation The {@link ResourceLocation} of the bogie icon
-     * @param scale The scale to render the bogey at in the bogey menu
+     * @param bogeyStyle    The Bogey Style instance you are registering
+     * @param iconLocation  The {@link ResourceLocation} of the bogie icon
+     * @param scale         The scale to render the bogey at in the bogey menu
      */
     BogeyEntry addToCategory(@NotNull CategoryEntry categoryEntry, @NotNull BogeyStyle bogeyStyle, @Nullable ResourceLocation iconLocation, float scale);
 
@@ -86,7 +87,7 @@ public interface BogeyMenuManager {
      * Set a custom scale for when rendering this BogeySize in the Bogey Menu
      *
      * @param style The bogey style you want to set this custom scale for
-     * @param size The bogey size you want to set this custom scale for
+     * @param size  The bogey size you want to set this custom scale for
      * @param scale The scale you want this bogey size to render at in the bogey menu
      */
     void setScalesForBogeySizes(BogeyStyle style, BogeySizes.BogeySize size, float scale);

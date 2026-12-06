@@ -18,6 +18,14 @@
 
 package com.railwayteam.railways.registry;
 
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.buffer.BlockStateBlockItemGroup;
 import com.railwayteam.railways.content.conductor.ConductorCapItem;
@@ -27,22 +35,24 @@ import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
-import it.unimi.dsi.fastutil.objects.*;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
+import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
+import it.unimi.dsi.fastutil.objects.ReferenceLinkedOpenHashSet;
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
 
 public class CRCreativeModeTabs {
     @ExpectPlatform
@@ -79,7 +89,7 @@ public class CRCreativeModeTabs {
             return keySupplier.get();
         }
     }
-    
+
     public static final class RegistrateDisplayItemsGenerator implements CreativeModeTab.DisplayItemsGenerator {
 
         private final Tabs tab;
@@ -189,7 +199,7 @@ public class CRCreativeModeTabs {
             };
         }
 
-        private static final DyeColor[] COLOR_ORDER = new DyeColor[] {
+        private static final DyeColor[] COLOR_ORDER = new DyeColor[]{
             DyeColor.RED,
             DyeColor.ORANGE,
             DyeColor.YELLOW,
@@ -218,8 +228,8 @@ public class CRCreativeModeTabs {
 
             List<Item> items = new LinkedList<>();
             Predicate<Item> is3d = Env.unsafeRunForDist(
-                    () -> () -> item -> Minecraft.getInstance().getItemRenderer().getModel(new ItemStack(item), null, null, 0).isGui3d(),
-                    () -> () -> item -> false // don't crash servers
+                () -> () -> item -> Minecraft.getInstance().getItemRenderer().getModel(new ItemStack(item), null, null, 0).isGui3d(),
+                () -> () -> item -> false // don't crash servers
             );
             items.addAll(collectItems(tab, is3d, true, exclusionPredicate));
             items.addAll(collectBlocks(tab, exclusionPredicate));

@@ -18,6 +18,12 @@
 
 package com.railwayteam.railways.content.bogey_menu;
 
+import java.util.List;
+
+import org.joml.Quaternionf;
+import org.lwjgl.glfw.GLFW;
+import org.lwjgl.opengl.GL11;
+
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.platform.Window;
@@ -47,6 +53,7 @@ import com.simibubi.create.foundation.gui.widget.Label;
 import com.simibubi.create.foundation.gui.widget.ScrollInput;
 import com.simibubi.create.foundation.gui.widget.SelectionScrollInput;
 import com.simibubi.create.foundation.gui.widget.TooltipArea;
+
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.data.Pair;
@@ -67,18 +74,13 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Quaternionf;
-import org.lwjgl.glfw.GLFW;
-import org.lwjgl.opengl.GL11;
-
-import java.util.List;
 
 public class BogeyMenuScreen extends AbstractSimiScreen {
     private final CRGuiTextures background = CRGuiTextures.BOGEY_MENU;
     // The names of bogey categories
     private final List<Component> categoryComponentList = BogeyMenuManagerImpl.CATEGORIES.stream()
-            .map(CategoryEntry::getName)
-            .toList();
+        .map(CategoryEntry::getName)
+        .toList();
     // The category that is currently selected
     private CategoryEntry selectedCategory = BogeyMenuManagerImpl.CATEGORIES.get(0);
     private int categoryIndex = 0; // for the scroll input on window resize
@@ -122,21 +124,21 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
         // Category selector START
         Label categoryLabel = new Label(x + 14, y + 25, CommonComponents.EMPTY).withShadow();
         ScrollInput categoryScrollInput = new SelectionScrollInput(x + 9, y + 20, 77, 18)
-                .forOptions(categoryComponentList)
-                .writingTo(categoryLabel)
-                .setState(categoryIndex)
-                .calling(categoryIndex -> {
-                    scrollOffs = 0.0F;
-                    scrollTo(0.0F);
-                    this.categoryIndex = categoryIndex;
-                    setupList(selectedCategory = BogeyMenuManagerImpl.CATEGORIES.get(categoryIndex));
+            .forOptions(categoryComponentList)
+            .writingTo(categoryLabel)
+            .setState(categoryIndex)
+            .calling(categoryIndex -> {
+                scrollOffs = 0.0F;
+                scrollTo(0.0F);
+                this.categoryIndex = categoryIndex;
+                setupList(selectedCategory = BogeyMenuManagerImpl.CATEGORIES.get(categoryIndex));
 
-                    if (!selectedCategory.getBogeyEntryList().isEmpty()) {
-                        selectedBogey = selectedCategory.getBogeyEntryList().get(0);
-                    } else {
-                        selectedBogey = null;
-                    }
-                });
+                if (!selectedCategory.getBogeyEntryList().isEmpty()) {
+                    selectedBogey = selectedCategory.getBogeyEntryList().get(0);
+                } else {
+                    selectedBogey = null;
+                }
+            });
 
         addRenderableWidget(categoryLabel);
         addRenderableWidget(categoryScrollInput);
@@ -151,15 +153,15 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
         addRenderableWidget(closeButton);
 
 
-        String[] gaugeText = new String[] {"narrow", "standard", "wide"};
+        String[] gaugeText = new String[]{"narrow", "standard", "wide"};
         for (int i = 0; i < 3; i++) {
             addRenderableOnly(new TooltipArea(x + 163 + (i * 18), y + 135, 18, 18)
-                    .withTooltip(ImmutableList.of(
-                            Component.translatable("railways.gui.bogey_menu.gauge_description")
-                                    .withStyle(s -> s.withColor(0x5391E1)),
-                            Component.translatable("railways.gui.bogey_menu." + gaugeText[i] + "_gauge")
-                                    .withStyle(ChatFormatting.GRAY)
-                    ))
+                .withTooltip(ImmutableList.of(
+                    Component.translatable("railways.gui.bogey_menu.gauge_description")
+                        .withStyle(s -> s.withColor(0x5391E1)),
+                    Component.translatable("railways.gui.bogey_menu." + gaugeText[i] + "_gauge")
+                        .withStyle(ChatFormatting.GRAY)
+                ))
             );
         }
 
@@ -185,13 +187,13 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 
         // Train casing on right side of screen where arrow is pointing START
         ms.pushPose();
-        
+
         TransformStack.of(ms)
-                .pushPose()
-                .translate(x + background.width + 4, y + background.height + 4, 100)
-                .scale(40)
-                .rotateXDegrees(-22)
-                .rotateYDegrees(63);
+            .pushPose()
+            .translate(x + background.width + 4, y + background.height + 4, 100)
+            .scale(40)
+            .rotateXDegrees(-22)
+            .rotateYDegrees(63);
 
         GuiGameElement.of(AllBlocks.RAILWAY_CASING.getDefaultState()).render(guiGraphics);
 
@@ -296,12 +298,12 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 
             // Render Bogey Block & Bogey
             minecraft.getBlockRenderer().renderSingleBlock(bogeyState, ms, bufferSource, light, overlay);
-            
+
             ms.pushPose();
             ms.translate(0, 0, 1);
             renderStyle.render(renderSize, partialTicks, ms, bufferSource, light, overlay, wheelAngle, new CompoundTag(), false);
             ms.popPose();
-            
+
             // End batch, pop modelViewStack & apply and pop the pose
             bufferSource.endBatch();
             modelViewStack.popPose();
@@ -314,13 +316,13 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
                 double y0 = y + 48;
                 double w = 140;
                 double h = 77;
-                double bottom = y0+h;
+                double bottom = y0 + h;
 
                 Window window = mc.getWindow();
                 double scale = window.getGuiScale();
 
                 RenderSystem.clearDepth(0.86); // same depth as gui
-                RenderSystem.enableScissor((int) (x0*scale), window.getHeight() - (int) (bottom*scale), (int) (w*scale), (int) (h*scale));
+                RenderSystem.enableScissor((int) (x0 * scale), window.getHeight() - (int) (bottom * scale), (int) (w * scale), (int) (h * scale));
 
                 RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, false);
 
@@ -346,7 +348,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
         // Max of 6 slots, objects inside the slots will be mutated later
         for (int i = 0; i < 6; i++) {
             if (i < bogies.size()) {
-                bogeyList[i] = bogies.get(i+offset);
+                bogeyList[i] = bogies.get(i + offset);
                 bogeyMenuButtons[i].active = true;
             } else {
                 // I know, this is silly but its best way to know if rendering should be skipped
@@ -429,9 +431,9 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 
         if (!soundPlayed && scrollOffs != oldScrollOffs)
             Minecraft.getInstance()
-                    .getSoundManager()
-                    .play(SimpleSoundInstance.forUI(AllSoundEvents.SCROLL_VALUE.getMainEvent(),
-                            1.5f + 0.1f * scrollOffs));
+                .getSoundManager()
+                .play(SimpleSoundInstance.forUI(AllSoundEvents.SCROLL_VALUE.getMainEvent(),
+                    1.5f + 0.1f * scrollOffs));
         soundPlayed = true;
 
         return true;

@@ -18,13 +18,13 @@
 
 package com.railwayteam.railways.util;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Spliterator;
 import java.util.function.Consumer;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class IterableUtils {
     public static <T> Iterable<@Nullable T> nullAnd(Iterable<@NotNull T> iterable) {

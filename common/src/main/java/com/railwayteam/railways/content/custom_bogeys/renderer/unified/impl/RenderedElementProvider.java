@@ -18,15 +18,17 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.unified.impl;
 
+import java.util.List;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ScrollHandle;
+
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.render.SpriteShiftEntry;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
 
 class RenderedElementProvider implements ElementProvider<RenderedElement> {
     private final List<RenderedElement.Single> singleElements;

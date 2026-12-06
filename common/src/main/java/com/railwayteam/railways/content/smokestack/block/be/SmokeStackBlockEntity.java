@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.content.smokestack.block.be;
 
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.smokestack.SmokeEmissionParams;
 import com.railwayteam.railways.content.smokestack.block.SmokeStackBlock;
@@ -27,6 +31,7 @@ import com.railwayteam.railways.util.ColorUtils;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+
 import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
@@ -41,9 +46,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 public class SmokeStackBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     protected @Nullable DyeColor color = null;
@@ -55,7 +57,8 @@ public class SmokeStackBlockEntity extends SmartBlockEntity implements IHaveGogg
     }
 
     @Override
-    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+    }
 
     public @Nullable DyeColor getColor() {
         return color;
@@ -158,7 +161,8 @@ public class SmokeStackBlockEntity extends SmartBlockEntity implements IHaveGogg
         SmokeStackExtenderBlock extenderBlock = baseBlock.extenderBlock();
         MutableBlockPos currentPos = getBlockPos().mutable().move(Direction.UP);
         int newHeight;
-        Loop: for (newHeight = 1; newHeight < 24; newHeight += 2) {
+        Loop:
+        for (newHeight = 1; newHeight < 24; newHeight += 2) {
             BlockState state = level.getBlockState(currentPos);
             if (!state.is(extenderBlock)) break;
 

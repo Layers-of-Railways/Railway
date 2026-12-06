@@ -22,6 +22,7 @@ import com.railwayteam.railways.Railways;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.schedule.condition.ScheduleWaitCondition;
 import com.simibubi.create.content.trains.station.GlobalStation;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -56,10 +57,12 @@ public class StationLoadedCondition extends ScheduleWaitCondition {
     }
 
     @Override
-    protected void writeAdditional(CompoundTag tag) {}
+    protected void writeAdditional(CompoundTag tag) {
+    }
 
     @Override
-    protected void readAdditional(CompoundTag tag) {}
+    protected void readAdditional(CompoundTag tag) {
+    }
 
     @Override
     public ResourceLocation getId() {

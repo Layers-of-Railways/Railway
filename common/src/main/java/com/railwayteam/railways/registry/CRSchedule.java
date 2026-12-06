@@ -18,18 +18,19 @@
 
 package com.railwayteam.railways.registry;
 
+import static com.simibubi.create.content.trains.schedule.Schedule.CONDITION_TYPES;
+import static com.simibubi.create.content.trains.schedule.Schedule.INSTRUCTION_TYPES;
+
+import java.util.function.Supplier;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.schedule.RedstoneLinkInstruction;
 import com.railwayteam.railways.content.schedule.StationLoadedCondition;
 import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
 import com.simibubi.create.content.trains.schedule.condition.ScheduleWaitCondition;
 import com.simibubi.create.content.trains.schedule.destination.ScheduleInstruction;
+
 import net.createmod.catnip.data.Pair;
-
-import java.util.function.Supplier;
-
-import static com.simibubi.create.content.trains.schedule.Schedule.CONDITION_TYPES;
-import static com.simibubi.create.content.trains.schedule.Schedule.INSTRUCTION_TYPES;
 
 public class CRSchedule {
     static {
@@ -46,5 +47,6 @@ public class CRSchedule {
         CONDITION_TYPES.add(Pair.of(Railways.asResource(name), factory));
     }
 
-    public static void register() {}
+    public static void register() {
+    }
 }

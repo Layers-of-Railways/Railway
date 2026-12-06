@@ -18,6 +18,13 @@
 
 package com.railwayteam.railways.content.buffer;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.cycle_menu.TagCycleHandlerClient;
 import com.railwayteam.railways.content.cycle_menu.TagCycleHandlerServer;
@@ -28,29 +35,30 @@ import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.properties.Property;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 
 public class BlockStateBlockItemGroup<C, T extends BlockStateBlockItemGroup.IStyle<C> & Comparable<T>> {
     private static final CreateRegistrate REGISTRATE = Railways.registrate();
     private static final HashMap<ResourceLocation, BlockStateBlockItemGroup<?, ?>> ALL = new HashMap<>();
 
     private final C context;
-    @NotNull private final Property<T> property;
-    @NotNull private final T[] values;
-    @NotNull private final BlockEntry<?> blockEntry;
-    @NotNull private final TagKey<Item> cycleTag;
-    @Nullable private final T excluded;
-    @Nullable private final String tooltipTranslationKey;
+    @NotNull
+    private final Property<T> property;
+    @NotNull
+    private final T[] values;
+    @NotNull
+    private final BlockEntry<?> blockEntry;
+    @NotNull
+    private final TagKey<Item> cycleTag;
+    @Nullable
+    private final T excluded;
+    @Nullable
+    private final String tooltipTranslationKey;
 
     @NotNull
     private final NonNullUnaryOperator<ItemBuilder<BlockStateBlockItem<T>, CreateRegistrate>> itemTransformer;
@@ -141,6 +149,9 @@ public class BlockStateBlockItemGroup<C, T extends BlockStateBlockItemGroup.ISty
         String getLangName(T context);
     }
 
-    /** Marker interface */
-    public interface GroupedBlock {}
+    /**
+     * Marker interface
+     */
+    public interface GroupedBlock {
+    }
 }

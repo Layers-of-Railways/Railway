@@ -18,9 +18,6 @@
 
 package com.railwayteam.railways.util;
 
-import com.google.gson.JsonParser;
-import net.minecraft.client.Minecraft;
-
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -30,6 +27,10 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+
+import com.google.gson.JsonParser;
+
+import net.minecraft.client.Minecraft;
 
 public enum UsernameUtils {
     INSTANCE;
@@ -55,7 +56,8 @@ public enum UsernameUtils {
                     try {
                         String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
                         uuidNameMap.put(uuid, JsonParser.parseString(body).getAsJsonObject().get("name").getAsString());
-                    } catch (Exception ignored) {}
+                    } catch (Exception ignored) {
+                    }
                 });
                 tried.add(uuid);
             }

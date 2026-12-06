@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.api.bogeymenu.v0.entry;
 
-import com.simibubi.create.content.trains.bogey.BogeyStyle;
-import net.minecraft.resources.ResourceLocation;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import com.simibubi.create.content.trains.bogey.BogeyStyle;
+
+import net.minecraft.resources.ResourceLocation;
 
 public record BogeyEntry(@NotNull BogeyStyle bogeyStyle, @Nullable ResourceLocation iconLocation, float scale) {
     public static final Map<BogeyStyle, BogeyEntry> STYLE_TO_ENTRY = new ConcurrentHashMap<>();

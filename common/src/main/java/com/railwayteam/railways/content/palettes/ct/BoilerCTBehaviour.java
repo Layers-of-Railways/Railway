@@ -18,16 +18,18 @@
 
 package com.railwayteam.railways.content.palettes.ct;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.palettes.boiler.BoilerBlock;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
+
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import org.jetbrains.annotations.Nullable;
 
 public class BoilerCTBehaviour extends ConnectedTextureBehaviour.Base {
     private final CTSpriteShiftEntry shift;

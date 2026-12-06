@@ -18,6 +18,11 @@
 
 package com.railwayteam.railways.mixin.client;
 
+import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -25,11 +30,8 @@ import com.railwayteam.railways.content.custom_tracks.phantom.PhantomSpriteManag
 import com.railwayteam.railways.content.custom_tracks.phantom.PhantomTrackBlock;
 import com.simibubi.create.content.trains.observer.TrackObserverVisual;
 import com.simibubi.create.content.trains.track.ITrackBlock;
+
 import net.minecraft.core.BlockPos;
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(TrackObserverVisual.class)
 public class MixinTrackObserverVisual {

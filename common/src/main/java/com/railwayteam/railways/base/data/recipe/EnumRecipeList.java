@@ -18,14 +18,16 @@
 
 package com.railwayteam.railways.base.data.recipe;
 
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.base.EnumFilledList;
 import com.railwayteam.railways.base.data.recipe.RailwaysRecipeProvider.GeneratedRecipe;
 import com.railwayteam.railways.content.palettes.PalettesColor;
-import net.minecraft.world.item.DyeColor;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import net.minecraft.world.item.DyeColor;
 
 public class EnumRecipeList<E extends Enum<E>> extends EnumFilledList<E, GeneratedRecipe> {
 

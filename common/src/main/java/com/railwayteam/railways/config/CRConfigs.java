@@ -18,18 +18,6 @@
 
 package com.railwayteam.railways.config;
 
-import com.electronwill.nightconfig.core.CommentedConfig;
-import com.electronwill.nightconfig.core.io.ParsingException;
-import com.electronwill.nightconfig.toml.TomlParser;
-import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.util.Utils;
-import net.createmod.catnip.config.ConfigBase;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.config.ModConfig;
-import org.apache.commons.lang3.NotImplementedException;
-import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.ApiStatus;
-
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
@@ -39,6 +27,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+
+import org.apache.commons.lang3.NotImplementedException;
+import org.apache.commons.lang3.tuple.Pair;
+import org.jetbrains.annotations.ApiStatus;
+
+import com.electronwill.nightconfig.core.CommentedConfig;
+import com.electronwill.nightconfig.core.io.ParsingException;
+import com.electronwill.nightconfig.toml.TomlParser;
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.util.Utils;
+
+import net.createmod.catnip.config.ConfigBase;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.config.ModConfig;
 
 @SuppressWarnings("unused")
 public class CRConfigs {
@@ -113,7 +116,7 @@ public class CRConfigs {
 
         Map<String, String> trueMap = new HashMap<>();
         for (Map.Entry<String, String> entry : m.entrySet()) {
-            trueMap.put("general."+entry.getKey(), "client."+entry.getValue());
+            trueMap.put("general." + entry.getKey(), "client." + entry.getValue());
         }
         return migrate(contents, trueMap);
     }
@@ -125,7 +128,7 @@ public class CRConfigs {
 
         Map<String, String> trueMap = new HashMap<>();
         for (Map.Entry<String, String> entry : m.entrySet()) {
-            trueMap.put("general."+entry.getKey(), entry.getValue());
+            trueMap.put("general." + entry.getKey(), entry.getValue());
         }
         return migrate(contents, trueMap);
     }
@@ -221,7 +224,7 @@ public class CRConfigs {
 
     private static void preloadValues() {
         Path configDir = Utils.configDir();
-        Path commonConfig = configDir.resolve(Railways.MOD_ID +"-common.toml");
+        Path commonConfig = configDir.resolve(Railways.MOD_ID + "-common.toml");
         try (Reader reader = new FileReader(commonConfig.toFile())) {
             CommentedConfig config = new TomlParser().parse(reader);
             cachedDisableDatafixer = config.<Boolean>getRaw("disableDatafixer");
@@ -241,6 +244,7 @@ public class CRConfigs {
 
     private static Boolean cachedDisableDatafixer;
     private static Boolean cachedRegisterMissingTracks;
+
     public static boolean getDisableDatafixer() {
         if (common != null)
             return common.disableDatafixer.get();

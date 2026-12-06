@@ -18,6 +18,12 @@
 
 package com.railwayteam.railways.content.roller_extensions;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.simibubi.create.content.contraptions.actors.roller.PaveTask;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
@@ -26,19 +32,15 @@ import com.simibubi.create.content.trains.track.BezierConnection;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlockEntity;
+
+import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
-import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class TrackReplacePaver {
 
@@ -57,7 +59,7 @@ public class TrackReplacePaver {
             }
         }
         if ((replacedState = context.world.getBlockState(trackPos)).getBlock() instanceof ITrackBlock
-                && stateToPaveWith.getBlock() instanceof ITrackBlock newTrackBlock) {
+            && stateToPaveWith.getBlock() instanceof ITrackBlock newTrackBlock) {
             FilterItemStack filter = FilterItemStack.of(context.blockEntityData.getCompound("Filter"));
             if (replacedState.getBlock() != stateToPaveWith.getBlock()) {
                 boolean restoreBE = false;
@@ -67,8 +69,8 @@ public class TrackReplacePaver {
                     if (context.world.getBlockEntity(trackPos) instanceof TrackBlockEntity trackBE) {
                         restoreBE = true;
                         casingData = Pair.of(
-                                ((IHasTrackCasing) trackBE).railways$getTrackCasing(),
-                                ((IHasTrackCasing) trackBE).railways$isAlternate());
+                            ((IHasTrackCasing) trackBE).railways$getTrackCasing(),
+                            ((IHasTrackCasing) trackBE).railways$isAlternate());
                         connections.putAll(trackBE.getConnections());
                         //trackBE.removeInboundConnections(false);
                         trackBE.getConnections().clear();

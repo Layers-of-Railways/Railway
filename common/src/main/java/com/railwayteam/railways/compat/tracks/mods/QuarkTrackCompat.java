@@ -18,13 +18,14 @@
 
 package com.railwayteam.railways.compat.tracks.mods;
 
+import java.util.Map;
+
 import com.google.common.collect.ImmutableMap;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.compat.tracks.GenericTrackCompat;
-import net.minecraft.resources.ResourceLocation;
 
-import java.util.Map;
+import net.minecraft.resources.ResourceLocation;
 
 public class QuarkTrackCompat extends GenericTrackCompat {
     QuarkTrackCompat() {
@@ -32,14 +33,14 @@ public class QuarkTrackCompat extends GenericTrackCompat {
     }
 
     private static final Map<String, String> slab_map = ImmutableMap.of(
-            "blossom", "blossom_planks_slab",
-            "ancient", "ancient_planks_slab",
-            "azalea", "azalea_planks_slab"
+        "blossom", "blossom_planks_slab",
+        "ancient", "ancient_planks_slab",
+        "azalea", "azalea_planks_slab"
     );
 
     private static final Map<String, String> lang_map = ImmutableMap.of(
-            "blossom", "Trumpet",
-            "ancient", "Ashen"
+        "blossom", "Trumpet",
+        "ancient", "Ashen"
     );
 
     @Override
@@ -56,6 +57,7 @@ public class QuarkTrackCompat extends GenericTrackCompat {
     }
 
     private static boolean registered = false;
+
     public static void register() {
         if (registered) {
             Railways.LOGGER.error("Duplicate registration of Quark track compat");
@@ -64,9 +66,9 @@ public class QuarkTrackCompat extends GenericTrackCompat {
         registered = true;
         Railways.LOGGER.info("Registering tracks for Quark");
         new QuarkTrackCompat().register(
-                "blossom",
-                "ancient",
-                "azalea"
+            "blossom",
+            "ancient",
+            "azalea"
         );
     }
 }

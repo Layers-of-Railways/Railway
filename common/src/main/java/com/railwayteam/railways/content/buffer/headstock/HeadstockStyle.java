@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.content.buffer.headstock;
 
-import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.content.buffer.BlockStateBlockItemGroup;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.StringRepresentable;
+import java.util.Locale;
+
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Locale;
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.content.buffer.BlockStateBlockItemGroup;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.StringRepresentable;
 
 public enum HeadstockStyle implements StringRepresentable, BlockStateBlockItemGroup.IStyle<Boolean> {
     PLAIN("headstock", "Headstock"),

@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.events;
 
+import org.jetbrains.annotations.ApiStatus;
+
 import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuEventsHandler;
@@ -28,9 +30,9 @@ import com.railwayteam.railways.content.qol.TrackEdgePointHighlighter;
 import com.railwayteam.railways.registry.CRKeys;
 import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.ConfigureDevCapeC2SPacket;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.ApiStatus;
 
 public class ClientEvents {
 

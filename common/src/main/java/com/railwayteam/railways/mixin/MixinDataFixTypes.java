@@ -18,13 +18,15 @@
 
 package com.railwayteam.railways.mixin;
 
+import org.spongepowered.asm.mixin.Mixin;
+
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.datafixers.DataFixer;
 import com.mojang.serialization.Dynamic;
 import com.railwayteam.railways.base.datafixerapi.DataFixesInternals;
+
 import net.minecraft.util.datafix.DataFixTypes;
-import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(DataFixTypes.class)
 public class MixinDataFixTypes {

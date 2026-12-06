@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.content.conductor.whistle;
 
+import java.util.List;
+
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.contraption.transformable.TransformableBlockEntity;
@@ -30,6 +32,7 @@ import com.simibubi.create.content.trains.station.GlobalStation;
 import com.simibubi.create.content.trains.track.TrackTargetingBehaviour;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.DyeColor;
@@ -37,8 +40,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.List;
 
 public class ConductorWhistleFlagBlockEntity extends SmartBlockEntity implements TransformableBlockEntity {
 
@@ -75,7 +76,7 @@ public class ConductorWhistleFlagBlockEntity extends SmartBlockEntity implements
             for (Train train : Create.RAILWAYS.trains.values()) {
                 Schedule schedule = train.runtime == null ? null : train.runtime.getSchedule();
                 if (schedule != null && schedule.entries.size() == 1 && schedule.entries.get(0).instruction instanceof DestinationInstruction destInst &&
-                        destInst.getData() != null && destInst.getData().getString("Text").equals(targetStationName())) {
+                    destInst.getData() != null && destInst.getData().getString("Text").equals(targetStationName())) {
                     if (!train.runtime.completed) {
                         found = true;
                         break;

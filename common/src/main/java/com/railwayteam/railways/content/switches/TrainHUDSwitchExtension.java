@@ -18,19 +18,21 @@
 
 package com.railwayteam.railways.content.switches;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.mixin.client.AccessorControlsHandler;
 import com.railwayteam.railways.registry.CRGuiTextures;
 import com.simibubi.create.content.contraptions.actors.trainControls.ControlsHandler;
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
+
 import net.createmod.catnip.animation.LerpedFloat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.GameType;
-import org.jetbrains.annotations.Nullable;
 
 public class TrainHUDSwitchExtension {
 
@@ -62,7 +64,7 @@ public class TrainHUDSwitchExtension {
         if (carriage == null)
             return;
         Entity cameraEntity = Minecraft.getInstance()
-                .getCameraEntity();
+            .getCameraEntity();
         if (cameraEntity == null)
             return;
         BlockPos localPos = ControlsHandler.getControlsPos();
@@ -75,13 +77,13 @@ public class TrainHUDSwitchExtension {
 
         if (switchProgress.getValue(partialTicks) > 0) {
             CRGuiTextures bg = isAutomaticSwitch ?
-                    CRGuiTextures.TRAIN_HUD_SWITCH_BRASS :
-                    CRGuiTextures.TRAIN_HUD_SWITCH_ANDESITE;
+                CRGuiTextures.TRAIN_HUD_SWITCH_BRASS :
+                CRGuiTextures.TRAIN_HUD_SWITCH_ANDESITE;
             //bg.render(poseStack, 131, (int) (-bg.height * switchProgress.getValue(partialTicks)));
             bg.bind();
             graphics.blit(bg.location, 131, (int) (-16 * switchProgress.getValue(partialTicks) - 0.5), 0,
-                    bg.startX, bg.startY, bg.width, (int) (bg.height * switchProgress.getValue(partialTicks) + 0.5),
-                    256, 256);
+                bg.startX, bg.startY, bg.width, (int) (bg.height * switchProgress.getValue(partialTicks) + 0.5),
+                256, 256);
         }
 
         if (switchProgress.getValue(partialTicks) > 0.99 && switchState != null) {

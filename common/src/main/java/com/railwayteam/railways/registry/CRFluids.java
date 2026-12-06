@@ -20,6 +20,7 @@ package com.railwayteam.railways.registry;
 
 import com.simibubi.create.content.fluids.VirtualFluid;
 import com.tterrag.registrate.util.entry.FluidEntry;
+
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -27,7 +28,8 @@ import net.fabricmc.api.Environment;
 public class CRFluids {
     public static final FluidEntry<VirtualFluid> PAINT = registerPaint();
 
-    public static void register() {}
+    public static void register() {
+    }
 
     @ExpectPlatform
     private static FluidEntry<VirtualFluid> registerPaint() {

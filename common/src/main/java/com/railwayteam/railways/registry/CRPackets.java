@@ -23,7 +23,25 @@ import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxDisposeA
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxEquipPacket;
 import com.railwayteam.railways.content.custom_tracks.casing.SlabUseOnCurvePacket;
 import com.railwayteam.railways.multiloader.PacketSet;
-import com.railwayteam.railways.util.packet.*;
+import com.railwayteam.railways.util.packet.AddTrainEndPacket;
+import com.railwayteam.railways.util.packet.BogeyStyleSelectionPacket;
+import com.railwayteam.railways.util.packet.CameraMovePacket;
+import com.railwayteam.railways.util.packet.CarriageContraptionEntityUpdatePacket;
+import com.railwayteam.railways.util.packet.ChopTrainEndPacket;
+import com.railwayteam.railways.util.packet.ConfigureDevCapeC2SPacket;
+import com.railwayteam.railways.util.packet.ConfigureDevCapeS2CPacket;
+import com.railwayteam.railways.util.packet.CurvedTrackHandcarPlacementPacket;
+import com.railwayteam.railways.util.packet.DismountCameraPacket;
+import com.railwayteam.railways.util.packet.JukeboxCartPacket;
+import com.railwayteam.railways.util.packet.ModVersionPacket;
+import com.railwayteam.railways.util.packet.MountedToolboxSyncPacket;
+import com.railwayteam.railways.util.packet.OverridableSignalPacket;
+import com.railwayteam.railways.util.packet.SetCameraViewPacket;
+import com.railwayteam.railways.util.packet.ShadowTrainRestorePacket;
+import com.railwayteam.railways.util.packet.SpyConductorInteractPacket;
+import com.railwayteam.railways.util.packet.SwitchDataUpdatePacket;
+import com.railwayteam.railways.util.packet.TagCycleSelectionPacket;
+import com.railwayteam.railways.util.packet.TrackCouplerClientInfoPacket;
 
 public class CRPackets {
     public static final PacketSet PACKETS = PacketSet.builder(Railways.MOD_ID, 13) // increment version on changes

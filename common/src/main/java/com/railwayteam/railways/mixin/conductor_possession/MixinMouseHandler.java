@@ -18,8 +18,9 @@
 
 package com.railwayteam.railways.mixin.conductor_possession;
 
-import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Mixin;
+
+import net.minecraft.client.MouseHandler;
 
 @Mixin(MouseHandler.class)
 public class MixinMouseHandler {

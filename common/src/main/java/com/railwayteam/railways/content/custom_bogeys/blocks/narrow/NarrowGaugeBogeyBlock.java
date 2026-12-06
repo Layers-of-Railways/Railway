@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.content.custom_bogeys.blocks.narrow;
 
+import java.util.function.Supplier;
+
 import com.railwayteam.railways.content.custom_bogeys.blocks.base.CRBogeyBlock;
 import com.railwayteam.railways.registry.CRBogeyStyles;
 import com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType;
@@ -26,9 +28,8 @@ import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
-import net.minecraft.world.phys.Vec3;
 
-import java.util.function.Supplier;
+import net.minecraft.world.phys.Vec3;
 
 public class NarrowGaugeBogeyBlock extends CRBogeyBlock {
 
@@ -64,8 +65,7 @@ public class NarrowGaugeBogeyBlock extends CRBogeyBlock {
     public enum NarrowGaugeStandardStyle {
         SMALL(() -> CRBogeyStyles.NARROW_DEFAULT, () -> BogeySizes.SMALL),
         SCOTCH_YOKE(() -> CRBogeyStyles.NARROW_DEFAULT, () -> BogeySizes.LARGE),
-        DOUBLE_SCOTCH_YOKE(() -> CRBogeyStyles.NARROW_DOUBLE_SCOTCH, () -> BogeySizes.LARGE)
-        ;
+        DOUBLE_SCOTCH_YOKE(() -> CRBogeyStyles.NARROW_DOUBLE_SCOTCH, () -> BogeySizes.LARGE);
         public final Supplier<BogeyStyle> style;
         public final Supplier<BogeySize> size;
 

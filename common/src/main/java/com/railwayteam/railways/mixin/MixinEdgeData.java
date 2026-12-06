@@ -18,10 +18,11 @@
 
 package com.railwayteam.railways.mixin;
 
+import org.spongepowered.asm.mixin.Mixin;
+
 import com.railwayteam.railways.content.switches.TrackSwitch;
 import com.railwayteam.railways.mixin_interfaces.ISwitchDisabledEdge;
 import com.simibubi.create.content.trains.graph.EdgeData;
-import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(value = EdgeData.class, remap = false)
 public class MixinEdgeData implements ISwitchDisabledEdge {

@@ -18,12 +18,15 @@
 
 package com.railwayteam.railways.content.custom_tracks;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.custom_tracks.casing.CasingChecker;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.util.AdventureUtils;
 import com.railwayteam.railways.util.EntityUtils;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.trains.track.TrackPropagator;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -34,9 +37,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jetbrains.annotations.Nullable;
 
-public class CustomTrackBlock  { //done using a brass hand on a track should call TrackPropagator.onRailAdded to update materials
+public class CustomTrackBlock { //done using a brass hand on a track should call TrackPropagator.onRailAdded to update materials
     @Nullable
     public static InteractionResult casingUse(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (AdventureUtils.isAdventure(player))

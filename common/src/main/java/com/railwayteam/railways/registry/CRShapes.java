@@ -18,19 +18,20 @@
 
 package com.railwayteam.railways.registry;
 
+import static net.minecraft.core.Direction.EAST;
+import static net.minecraft.core.Direction.NORTH;
+import static net.minecraft.core.Direction.SOUTH;
+
 import com.railwayteam.railways.content.custom_tracks.monorail.MonorailTrackVoxelShapes;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.AllShapes.Builder;
+
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
-import static net.minecraft.core.Direction.EAST;
-import static net.minecraft.core.Direction.NORTH;
-import static net.minecraft.core.Direction.SOUTH;
 
 public class CRShapes {
 
@@ -40,16 +41,15 @@ public class CRShapes {
 
     public static final VoxelShaper
         ANDESITE_SWITCH_PROJECTILE = shape(0, 0, 0, 16, 28, 16)
-            .forDirectional(NORTH),
+        .forDirectional(NORTH),
         BRASS_SWITCH_PROJECTILE = shape(0, 0, 0, 16, 19, 16)
             .forDirectional(NORTH),
         ANDESITE_SWITCH = shape(0, 0, 0, 16, 5, 16)
-                .add(3, 0, 7, 13, 15, 9)
-                .add(6, 13, 6, 10, 15, 10)
-                .forDirectional(NORTH),
+            .add(3, 0, 7, 13, 15, 9)
+            .add(6, 13, 6, 10, 15, 10)
+            .forDirectional(NORTH),
         BRASS_SWITCH = shape(0, 0, 0, 16, 5, 16)
-                .forDirectional(NORTH)
-    ;
+            .forDirectional(NORTH);
 
     public static final VoxelShape
         MONORAIL_COLLISION = shape(0, 0, 0, 16, 15, 16).build(); //This HAS to be less than a full block, or else monorails try to go diagonal
@@ -73,12 +73,12 @@ public class CRShapes {
 
     public static VoxelShaper
         HEADSTOCK_LINK_PIN = shape(3, 5, 3, 13, 11, 4)
-            .add(5, 5, 4, 11, 11, 7)
-            .add(6, 6, 7, 10, 10, 9)
-            .add(5, 6, 9, 11, 10, 12)
-            .add(4, 5, 12, 12, 11, 13)
-            .add(0, 4, 0, 16, 16, 3)
-            .forHorizontal(Direction.SOUTH),
+        .add(5, 5, 4, 11, 11, 7)
+        .add(6, 6, 7, 10, 10, 9)
+        .add(5, 6, 9, 11, 10, 12)
+        .add(4, 5, 12, 12, 11, 13)
+        .add(0, 4, 0, 16, 16, 3)
+        .forHorizontal(Direction.SOUTH),
         HEADSTOCK_BUFFER = shape(3, 5, 3, 13, 11, 4)
             .add(5, 5, 4, 11, 11, 8)
             .add(6, 6, 8, 10, 10, 12)
@@ -193,10 +193,9 @@ public class CRShapes {
 
     public static final VoxelShape
         NARROW_TRACK_CROSS = shape(NARROW_TRACK_ORTHO.get(SOUTH)).add(NARROW_TRACK_ORTHO.get(EAST))
-            .build(),
+        .build(),
         NARROW_TRACK_CROSS_DIAG = shape(NARROW_TRACK_DIAG.get(SOUTH)).add(NARROW_TRACK_DIAG.get(EAST))
-            .build()
-        ;
+            .build();
 
     public static final VoxelShape INVISIBLE_BOGEY = shape(0, 7, 0, 16, 16, 16).build();
 
@@ -207,8 +206,8 @@ public class CRShapes {
 
     public static final VoxelShaper
         LONG_STACK_SINGLE = shape(1, 0, 3, 15, 8, 13)
-            .add(0, 5, 2, 16, 7, 14)
-            .forHorizontal(Direction.WEST),
+        .add(0, 5, 2, 16, 7, 14)
+        .forHorizontal(Direction.WEST),
         LONG_STACK_DOUBLE = shape(1, 0, 3, 15, 16, 13)
             .add(0, 13, 2, 16, 15, 14)
             .forHorizontal(Direction.WEST),
@@ -217,8 +216,8 @@ public class CRShapes {
 
     public static final VoxelShape
         COAL_STACK_SINGLE = shape(4, 0, 4, 12, 8, 12)
-            .add(3, 4, 3, 13, 7, 13)
-            .build(),
+        .add(3, 4, 3, 13, 7, 13)
+        .build(),
         COAL_STACK_DOUBLE = shape(4, 0, 4, 12, 16, 12)
             .add(3, 12, 3, 13, 15, 13)
             .build(),
@@ -226,8 +225,8 @@ public class CRShapes {
 
     public static final VoxelShape
         OIL_STACK_SINGLE = shape(2, 0, 2, 14, 8, 14)
-            .add(0, 3, 0, 16, 6, 16)
-            .build(),
+        .add(0, 3, 0, 16, 6, 16)
+        .build(),
         OIL_STACK_DOUBLE = shape(2, 0, 2, 14, 16, 14)
             .add(0, 11, 0, 16, 14, 16)
             .build(),
@@ -235,7 +234,7 @@ public class CRShapes {
 
     public static final VoxelShaper
         STREAMLINED_STACK_SINGLE = shape(1, 0, 3, 15, 2, 13)
-            .forHorizontal(Direction.EAST),
+        .forHorizontal(Direction.EAST),
         STREAMLINED_STACK_DOUBLE = shape(1, 0, 3, 15, 10, 13)
             .forHorizontal(Direction.EAST),
         STREAMLINED_STACK_SEGMENT = shape(1, 0, 3, 15, 16, 13)
@@ -243,17 +242,17 @@ public class CRShapes {
 
     public static final VoxelShape
         WOOD_STACK = shape(4, 0, 4, 12, 4, 12)
-            .add(2 ,4, 2, 14, 9, 14)
-            .add(0 ,9, 0, 16, 14, 16)
-            .add(2 ,14, 2, 14, 16, 14)
-            .build();
+        .add(2, 4, 2, 14, 9, 14)
+        .add(0, 9, 0, 16, 14, 16)
+        .add(2, 14, 2, 14, 16, 14)
+        .build();
 
     public static final VoxelShaper
         CABOOSE_STACK = shape(4, 0, 4, 12, 2, 12)
-            .add(5, 2, 5, 11, 3, 11)
-            .add(6, 3, 6, 10, 10, 10)
-            .add(5, 10, 4, 11, 13, 12)
-            .forHorizontalAxis(),
+        .add(5, 2, 5, 11, 3, 11)
+        .add(6, 3, 6, 10, 10, 10)
+        .add(5, 10, 4, 11, 13, 12)
+        .forHorizontalAxis(),
         DIESEL_STACK = shape(0, 0, 0, 16, 4, 16)
             .forDirectional(Direction.UP);
 

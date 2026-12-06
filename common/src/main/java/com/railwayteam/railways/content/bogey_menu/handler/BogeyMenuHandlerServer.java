@@ -18,18 +18,21 @@
 
 package com.railwayteam.railways.content.bogey_menu.handler;
 
+import java.util.HashMap;
+import java.util.UUID;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.simibubi.create.AllBogeyStyles;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
-import net.createmod.catnip.data.Pair;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.UUID;
+import net.createmod.catnip.data.Pair;
 
 public class BogeyMenuHandlerServer {
-    @Nullable private static UUID currentPlayer = null;
+    @Nullable
+    private static UUID currentPlayer = null;
     private static final HashMap<UUID, Pair<BogeyStyle, @Nullable BogeySize>> selectedStyles = new HashMap<>();
 
 

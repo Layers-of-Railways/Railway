@@ -21,6 +21,7 @@ package com.railwayteam.railways.registry;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock;
+
 import net.createmod.catnip.gui.UIRenderHelper;
 import net.createmod.catnip.gui.element.ScreenElement;
 import net.createmod.catnip.theme.Color;

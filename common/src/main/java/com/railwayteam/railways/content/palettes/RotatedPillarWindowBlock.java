@@ -18,8 +18,13 @@
 
 package com.railwayteam.railways.content.palettes;
 
+import static net.minecraft.world.level.block.RotatedPillarBlock.rotatePillar;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import com.simibubi.create.content.decoration.palettes.ConnectedGlassBlock;
 import com.simibubi.create.content.decoration.palettes.WindowBlock;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -32,10 +37,6 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-
-import javax.annotation.ParametersAreNonnullByDefault;
-
-import static net.minecraft.world.level.block.RotatedPillarBlock.rotatePillar;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault

@@ -18,9 +18,14 @@
 
 package com.railwayteam.railways.content.buffer;
 
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.util.BlockStateUtils;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionResult;
@@ -31,9 +36,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 public class DyeableBlockEntity extends SmartBlockEntity implements IDyedBuffer {
     @Nullable
@@ -49,7 +51,8 @@ public class DyeableBlockEntity extends SmartBlockEntity implements IDyedBuffer 
     }
 
     @Override
-    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+    }
 
     @Override
     protected void write(CompoundTag tag, boolean clientPacket) {
@@ -82,7 +85,7 @@ public class DyeableBlockEntity extends SmartBlockEntity implements IDyedBuffer 
     }
 
     public InteractionResult applyDyeIfValid(ItemStack stack) {
-        if (!(stack.getItem()instanceof DyeItem dyeItem))
+        if (!(stack.getItem() instanceof DyeItem dyeItem))
             return InteractionResult.PASS;
         DyeColor color = dyeItem.getDyeColor();
         if (color == this.color)

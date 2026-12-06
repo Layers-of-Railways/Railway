@@ -18,18 +18,6 @@
 
 package com.railwayteam.railways.mixin.conductor_possession;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
-import com.railwayteam.railways.config.CRConfigs;
-import com.railwayteam.railways.content.conductor.ClientHandler;
-import com.railwayteam.railways.content.conductor.ConductorEntity;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -38,13 +26,28 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import com.railwayteam.railways.config.CRConfigs;
+import com.railwayteam.railways.content.conductor.ClientHandler;
+import com.railwayteam.railways.content.conductor.ConductorEntity;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+
 @Mixin(GameRenderer.class)
 public abstract class MixinGameRenderer {
-    @Shadow @Final
-	Minecraft minecraft;
+    @Shadow
+    @Final
+    Minecraft minecraft;
 
     @Shadow
-	abstract void loadEffect(ResourceLocation resourceLocation);
+    abstract void loadEffect(ResourceLocation resourceLocation);
 
     @Inject(method = "bobView", at = @At("HEAD"), cancellable = true)
     private void railways$bobView(PoseStack matrixStack, float partialTicks, CallbackInfo ci) {
@@ -54,10 +57,10 @@ public abstract class MixinGameRenderer {
         float f = conductor.walkDist - conductor.walkDistO;
         float g = -(conductor.walkDist + f * partialTicks);
         float h = Mth.lerp(partialTicks, conductor.oBob, conductor.bob);
-        matrixStack.translate(Mth.sin(g * (float)Math.PI) * h * 0.5f, -Math.abs(Mth.cos(g * (float)Math.PI) * h), 0.0);
+        matrixStack.translate(Mth.sin(g * (float) Math.PI) * h * 0.5f, -Math.abs(Mth.cos(g * (float) Math.PI) * h), 0.0);
 
-        matrixStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(g * (float)Math.PI) * h * 3.0f));
-        matrixStack.mulPose(Axis.XP.rotationDegrees(Math.abs(Mth.cos(g * (float)Math.PI - 0.2f) * h) * 5.0f));
+        matrixStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(g * (float) Math.PI) * h * 3.0f));
+        matrixStack.mulPose(Axis.XP.rotationDegrees(Math.abs(Mth.cos(g * (float) Math.PI - 0.2f) * h) * 5.0f));
         ci.cancel();
     }
 
@@ -74,7 +77,7 @@ public abstract class MixinGameRenderer {
             boolean flag = !minecraft.options.hideGui;
             HitResult hitresult = this.minecraft.hitResult;
             if (hitresult != null && hitresult.getType() == HitResult.Type.BLOCK && minecraft.level != null
-                    && hitresult instanceof BlockHitResult blockHitResult) {
+                && hitresult instanceof BlockHitResult blockHitResult) {
                 flag &= ConductorEntity.canSpyInteract(minecraft.level.getBlockState(blockHitResult.getBlockPos()));
             } else {
                 flag = false;

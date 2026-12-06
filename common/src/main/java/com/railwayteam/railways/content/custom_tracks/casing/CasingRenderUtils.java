@@ -18,6 +18,17 @@
 
 package com.railwayteam.railways.content.custom_tracks.casing;
 
+import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.NARROW_GAUGE;
+import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.WIDE_GAUGE;
+import static com.railwayteam.railways.util.MathUtils.copy;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -27,6 +38,7 @@ import com.railwayteam.railways.registry.CRBlockPartials;
 import com.simibubi.create.content.trains.track.BezierConnection;
 import com.simibubi.create.content.trains.track.BezierConnection.SegmentAngles;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
+
 import dev.engine_room.flywheel.api.instance.InstancerProvider;
 import dev.engine_room.flywheel.api.material.CardinalLightingMode;
 import dev.engine_room.flywheel.lib.instance.InstanceTypes;
@@ -53,16 +65,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
-import org.joml.Vector3f;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
-import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.NARROW_GAUGE;
-import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.WIDE_GAUGE;
-import static com.railwayteam.railways.util.MathUtils.copy;
 
 public abstract class CasingRenderUtils {
 
@@ -99,11 +101,11 @@ public abstract class CasingRenderUtils {
                 int light = LevelRenderer.getLightColor(level, BlockPos.containing(pos).offset(tePosition));
 
                 CachedBuffers.partial(texturedPartial, state)
-                        .translate(pos.x, pos.y, pos.z)
-                        .translate(0, shiftDown, 0)
-                        .scale(1.001f)
-                        .light(light)
-                        .renderInto(ms, vb);
+                    .translate(pos.x, pos.y, pos.z)
+                    .translate(0, shiftDown, 0)
+                    .scale(1.001f)
+                    .light(light)
+                    .renderInto(ms, vb);
                 ms.popPose();
             }
         } else {
@@ -112,7 +114,7 @@ public abstract class CasingRenderUtils {
             SegmentAngles segments = bc.getBakedSegments();
 
             TransformStack.of(ms)
-                    .nudge((int) tePosition.asLong());
+                .nudge((int) tePosition.asLong());
 
             for (int i = 1; i < segments.length; i++) {
                 if (i % 2 == 0) continue;
@@ -120,12 +122,12 @@ public abstract class CasingRenderUtils {
                 Matrix4f pose = copy(segments.tieTransform[i].pose());
                 pose.translate(new Vector3f(0, (i % 4) * 0.001f, 0));
                 CachedBuffers.partial(texturedPartial, state)
-                        .mulPose(pose)
-                        .mulNormal(segments.tieTransform[i].normal())
-                        .translate(0, shiftDown, 0)
-                        .scale(1.02f)
-                        .light(light)
-                        .renderInto(ms, vb);
+                    .mulPose(pose)
+                    .mulNormal(segments.tieTransform[i].normal())
+                    .translate(0, shiftDown, 0)
+                    .scale(1.02f)
+                    .light(light)
+                    .renderInto(ms, vb);
 
                 TrackType trackType = bc.getMaterial().trackType;
                 if (trackType == WIDE_GAUGE) {
@@ -135,11 +137,11 @@ public abstract class CasingRenderUtils {
                             Matrix4f pose2 = copy(transform.pose());
                             pose2.translate(new Vector3f(0, (i % 4) * 0.001f, 0));
                             CachedBuffers.partial(texturedPartial, state)
-                                    .mulPose(pose2)
-                                    .mulNormal(transform.normal())
-                                    .translate((first ? -(61 / 64.) : -(1 / 32.)) + (inner ? 0 : (first ? 1 : -1)), shiftDown, 0)
-                                    .light(light)
-                                    .renderInto(ms, vb);
+                                .mulPose(pose2)
+                                .mulNormal(transform.normal())
+                                .translate((first ? -(61 / 64.) : -(1 / 32.)) + (inner ? 0 : (first ? 1 : -1)), shiftDown, 0)
+                                .light(light)
+                                .renderInto(ms, vb);
                         }
                     }
                 } else {
@@ -148,11 +150,11 @@ public abstract class CasingRenderUtils {
                         Matrix4f pose2 = copy(transform.pose());
                         pose2.translate(new Vector3f(0, (i % 4) * 0.001f, 0));
                         CachedBuffers.partial(texturedPartial, state)
-                                .mulPose(pose2)
-                                .mulNormal(transform.normal())
-                                .translate(-0.5 + (trackType == NARROW_GAUGE ? (first ? 0.5 : -0.5) : 0), shiftDown, 0)
-                                .light(light)
-                                .renderInto(ms, vb);
+                            .mulPose(pose2)
+                            .mulNormal(transform.normal())
+                            .translate(-0.5 + (trackType == NARROW_GAUGE ? (first ? 0.5 : -0.5) : 0), shiftDown, 0)
+                            .light(light)
+                            .renderInto(ms, vb);
                     }
                 }
             }

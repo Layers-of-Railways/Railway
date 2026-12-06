@@ -18,6 +18,16 @@
 
 package com.railwayteam.railways.mixin;
 
+import static com.railwayteam.railways.content.distant_signals.SignalDisplaySource.isSignalTarget;
+
+import java.util.Locale;
+import java.util.Optional;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 import com.railwayteam.railways.content.distant_signals.IOverridableSignal;
 import com.railwayteam.railways.content.distant_signals.SemaphoreDisplayTarget;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
@@ -25,17 +35,9 @@ import com.simibubi.create.content.redstone.displayLink.source.NixieTubeDisplayS
 import com.simibubi.create.content.redstone.displayLink.source.SingleLineDisplaySource;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
 import com.simibubi.create.content.trains.signal.SignalBlockEntity;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.Locale;
-import java.util.Optional;
-
-import static com.railwayteam.railways.content.distant_signals.SignalDisplaySource.isSignalTarget;
 
 @Mixin(value = NixieTubeDisplaySource.class, remap = false)
 public abstract class MixinNixieTubeDisplaySource extends SingleLineDisplaySource {

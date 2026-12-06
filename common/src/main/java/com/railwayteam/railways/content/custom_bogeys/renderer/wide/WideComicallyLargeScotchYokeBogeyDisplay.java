@@ -18,16 +18,20 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.wide;
 
+import static com.railwayteam.railways.registry.CRBlockPartials.WIDE_COMICALLY_LARGE_FRAME;
+import static com.railwayteam.railways.registry.CRBlockPartials.WIDE_COMICALLY_LARGE_PINS;
+import static com.railwayteam.railways.registry.CRBlockPartials.WIDE_COMICALLY_LARGE_PISTONS;
+import static com.railwayteam.railways.registry.CRBlockPartials.WIDE_COMICALLY_LARGE_WHEELS;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.simibubi.create.AllPartialModels;
+
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.math.AngleHelper;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-
-import static com.railwayteam.railways.registry.CRBlockPartials.*;
 
 // fixme animated belts
 public class WideComicallyLargeScotchYokeBogeyDisplay implements BogeyDisplay {

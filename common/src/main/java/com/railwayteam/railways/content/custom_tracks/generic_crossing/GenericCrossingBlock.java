@@ -18,6 +18,23 @@
 
 package com.railwayteam.railways.content.custom_tracks.generic_crossing;
 
+import static com.simibubi.create.AllShapes.TRACK_ASC;
+import static com.simibubi.create.AllShapes.TRACK_CROSS;
+import static com.simibubi.create.AllShapes.TRACK_CROSS_DIAG;
+import static com.simibubi.create.AllShapes.TRACK_CROSS_DIAG_ORTHO;
+import static com.simibubi.create.AllShapes.TRACK_CROSS_ORTHO_DIAG;
+import static com.simibubi.create.AllShapes.TRACK_DIAG;
+import static com.simibubi.create.AllShapes.TRACK_ORTHO;
+import static com.simibubi.create.AllShapes.TRACK_ORTHO_LONG;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.registry.CRBlockEntities;
 import com.railwayteam.railways.registry.CRTrackMaterials;
@@ -37,6 +54,7 @@ import com.simibubi.create.content.trains.track.TrackShape;
 import com.simibubi.create.content.trains.track.TrackTargetingBehaviour.RenderedTrackOverlayType;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
+
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Iterate;
@@ -72,21 +90,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.ticks.LevelTickAccess;
-import org.jetbrains.annotations.Nullable;
-
-import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-
-import static com.simibubi.create.AllShapes.TRACK_ASC;
-import static com.simibubi.create.AllShapes.TRACK_CROSS;
-import static com.simibubi.create.AllShapes.TRACK_CROSS_DIAG;
-import static com.simibubi.create.AllShapes.TRACK_CROSS_DIAG_ORTHO;
-import static com.simibubi.create.AllShapes.TRACK_CROSS_ORTHO_DIAG;
-import static com.simibubi.create.AllShapes.TRACK_DIAG;
-import static com.simibubi.create.AllShapes.TRACK_ORTHO;
-import static com.simibubi.create.AllShapes.TRACK_ORTHO_LONG;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault

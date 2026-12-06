@@ -18,15 +18,16 @@
 
 package com.railwayteam.railways.content.custom_bogeys.renderer.narrow;
 
+import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_FRAME;
+import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_WHEELS;
+
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.simibubi.create.AllPartialModels;
+
 import dev.engine_room.flywheel.lib.transform.Affine;
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.nbt.CompoundTag;
-
-import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_FRAME;
-import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_WHEELS;
 
 public class NarrowSmallBogeyDisplay implements BogeyDisplay {
     private final Affine<?> frame;

@@ -18,9 +18,15 @@
 
 package com.railwayteam.railways.content.smokestack.particles.chimneypush;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.railwayteam.railways.content.smokestack.particles.CustomAnimatedTextureSheetParticle;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Camera;
@@ -32,16 +38,13 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
 
 @Environment(EnvType.CLIENT)
 public class ChimneyPushParticle extends CustomAnimatedTextureSheetParticle {
     protected final boolean leadOnly;
     protected final RandomSource random;
     protected final boolean small;
+
     protected ChimneyPushParticle(ClientLevel level, double x, double y, double z, RandomSource random, boolean leadOnly, boolean small) {
         super(level, x, y, z, 0.0, 0, 0.0);
         this.small = small;
@@ -52,11 +55,11 @@ public class ChimneyPushParticle extends CustomAnimatedTextureSheetParticle {
         this.friction = 0.99f;
         this.random = random;
         this.leadOnly = leadOnly;
-        setLifetime((int) (random.nextIntBetweenInclusive(15, 25) * Math.min(getAnimationFactor()*3, 1.0)));
+        setLifetime((int) (random.nextIntBetweenInclusive(15, 25) * Math.min(getAnimationFactor() * 3, 1.0)));
     }
 
     protected double getAnimationFactor() {
-        return leadOnly ? (small ? 3/9. : 3/13.) : 1;
+        return leadOnly ? (small ? 3 / 9. : 3 / 13.) : 1;
     }
 
     @Override
@@ -75,9 +78,9 @@ public class ChimneyPushParticle extends CustomAnimatedTextureSheetParticle {
     public void render(@NotNull VertexConsumer buffer, @NotNull Camera renderInfo, float partialTicks) {
         Vec3 vec3 = renderInfo.getPosition();
         float quadSize = this.getQuadSize(partialTicks);
-        float x = (float)(Mth.lerp(partialTicks, this.xo, this.x) - vec3.x());
-        float y = (float)(Mth.lerp(partialTicks, this.yo, this.y) - vec3.y()) + (quadSize/2);
-        float z = (float)(Mth.lerp(partialTicks, this.zo, this.z) - vec3.z());
+        float x = (float) (Mth.lerp(partialTicks, this.xo, this.x) - vec3.x());
+        float y = (float) (Mth.lerp(partialTicks, this.yo, this.y) - vec3.y()) + (quadSize / 2);
+        float z = (float) (Mth.lerp(partialTicks, this.zo, this.z) - vec3.z());
         Quaternionf facing;
         if (this.roll == 0.0F) {
             facing = Axis.YP.rotationDegrees(-renderInfo.getYRot());//renderInfo.rotation();
@@ -91,7 +94,7 @@ public class ChimneyPushParticle extends CustomAnimatedTextureSheetParticle {
             new Vector3f(-1.0F, -1.0F, 0.0F), new Vector3f(-1.0F, 1.0F, 0.0F), new Vector3f(1.0F, 1.0F, 0.0F), new Vector3f(1.0F, -1.0F, 0.0F)
         };
 
-        for(int i = 0; i < 4; ++i) {
+        for (int i = 0; i < 4; ++i) {
             Vector3f vertex = vertices[i];
             vertex.rotate(facing);
             vertex.mul(quadSize);
@@ -149,6 +152,7 @@ public class ChimneyPushParticle extends CustomAnimatedTextureSheetParticle {
     @Environment(EnvType.CLIENT)
     public static class Factory<T extends ChimneyPushParticleData<T>> implements ParticleProvider<T> {
         private final SpriteSet spriteSet;
+
         public Factory(SpriteSet spriteSet) {
             this.spriteSet = spriteSet;
         }

@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.content.palettes.painting;
 
+import static com.railwayteam.railways.util.ItemUtils.copyStackData;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.mixin_interfaces.CopycatDuck;
 import com.railwayteam.railways.registry.CRPalettes;
@@ -25,6 +29,7 @@ import com.railwayteam.railways.registry.CRPalettes.Styles;
 import com.railwayteam.railways.registry.CRTags;
 import com.simibubi.create.content.decoration.copycat.CopycatBlock;
 import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -34,9 +39,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import org.jetbrains.annotations.Nullable;
-
-import static com.railwayteam.railways.util.ItemUtils.copyStackData;
 
 public abstract class RepaintingTarget {
     protected final LevelAccessor level;
@@ -54,6 +56,7 @@ public abstract class RepaintingTarget {
     }
 
     public abstract PalettesColor getColor();
+
     public abstract boolean repaint(PalettesColor color);
 
     public static @Nullable RepaintingTarget get(LevelAccessor level, BlockPos pos, BlockState state) {

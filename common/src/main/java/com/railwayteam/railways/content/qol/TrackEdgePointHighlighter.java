@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.content.qol;
 
+import java.util.ArrayList;
+
+import org.apache.commons.lang3.mutable.MutableInt;
+
 import com.railwayteam.railways.content.buffer.TrackBufferBlockEntity;
 import com.railwayteam.railways.content.coupling.coupler.SecondaryTrackTargetingBehaviour;
 import com.railwayteam.railways.util.EntityUtils;
@@ -34,6 +38,7 @@ import com.simibubi.create.content.trains.track.ITrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlockOutline;
 import com.simibubi.create.content.trains.track.TrackBlockOutline.BezierPointSelection;
 import com.simibubi.create.content.trains.track.TrackTargetingBehaviour;
+
 import net.createmod.catnip.outliner.Outliner;
 import net.createmod.catnip.theme.Color;
 import net.fabricmc.api.EnvType;
@@ -48,9 +53,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import org.apache.commons.lang3.mutable.MutableInt;
-
-import java.util.ArrayList;
 
 @Environment(EnvType.CLIENT)
 public class TrackEdgePointHighlighter {
@@ -159,7 +161,8 @@ public class TrackEdgePointHighlighter {
                 .colored(Color.SPRING_GREEN)
                 .lineWidth(1 / 16f);
 
-            Arrow: if (be instanceof SignalBlockEntity) {
+            Arrow:
+            if (be instanceof SignalBlockEntity) {
                 if (!trackTarget1.hasValidTrack()) break Arrow;
                 TrackGraphLocation location = trackTarget1.determineGraphLocation();
                 if (location == null) break Arrow;
@@ -182,7 +185,7 @@ public class TrackEdgePointHighlighter {
                     sideA = arrowCenter.add(realSide).subtract(back);
                     sideB = arrowCenter.subtract(realSide).subtract(back);
                 } else {
-                    Vec3 arrowCenter = bbCenter.add(0, 1/8f, 0);
+                    Vec3 arrowCenter = bbCenter.add(0, 1 / 8f, 0);
                     Vec3 realSide = side.scale(0.45f);
 
                     point = arrowCenter.add(forward.scale(0.45f));

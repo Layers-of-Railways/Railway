@@ -18,6 +18,19 @@
 
 package com.railwayteam.railways.mixin;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -35,6 +48,7 @@ import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.DimensionPalette;
 import com.simibubi.create.content.trains.graph.TrackGraph;
+
 import net.createmod.catnip.data.Couple;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -42,31 +56,24 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
 
 @Mixin(value = Carriage.class, remap = false)
 public abstract class MixinCarriage implements ICarriageConductors, ICarriageBufferDistanceTracker {
 
-    @Shadow public Train train;
+    @Shadow
+    public Train train;
 
-    @Shadow public abstract CarriageBogey leadingBogey();
+    @Shadow
+    public abstract CarriageBogey leadingBogey();
 
-    @Shadow public abstract CarriageBogey trailingBogey();
+    @Shadow
+    public abstract CarriageBogey trailingBogey();
 
-    @Shadow public abstract TravellingPoint getLeadingPoint();
+    @Shadow
+    public abstract TravellingPoint getLeadingPoint();
 
-    @Shadow public abstract TravellingPoint getTrailingPoint();
+    @Shadow
+    public abstract TravellingPoint getTrailingPoint();
 
     private final List<UUID> railways$controllingConductors = new ArrayList<>();
 

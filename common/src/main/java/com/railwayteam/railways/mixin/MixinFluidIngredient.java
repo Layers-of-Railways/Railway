@@ -18,14 +18,15 @@
 
 package com.railwayteam.railways.mixin;
 
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.util.FluidUtils;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
 
 // mods like KubeJS bypass the ProcessingRecipeSerializer implementation, so this is a backup demangler
 @Mixin(FluidIngredient.class)

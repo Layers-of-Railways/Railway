@@ -18,16 +18,10 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.railwayteam.railways.config.CRConfigs;
-import com.railwayteam.railways.registry.CREdgePointTypes;
-import com.simibubi.create.content.trains.graph.EdgePointType;
-import com.simibubi.create.content.trains.graph.TrackGraphLocation;
-import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
-import com.simibubi.create.content.trains.track.TrackBlock;
-import com.simibubi.create.content.trains.track.TrackShape;
-import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
+
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -38,14 +32,23 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.BiConsumer;
+import com.railwayteam.railways.config.CRConfigs;
+import com.railwayteam.railways.registry.CREdgePointTypes;
+import com.simibubi.create.content.trains.graph.EdgePointType;
+import com.simibubi.create.content.trains.graph.TrackGraphLocation;
+import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackShape;
+import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 
 @Mixin(value = TrackTargetingBlockItem.class, remap = false)
 public class MixinTrackTargetingBlockItem {
 
-    @Shadow private EdgePointType<?> type;
+    @Shadow
+    private EdgePointType<?> type;
     private static final List<TrackShape> acceptableShapes = List.of(
         TrackShape.XO,
         TrackShape.ZO,
@@ -96,8 +99,8 @@ public class MixinTrackTargetingBlockItem {
         }
 
         @Inject(
-                method = "<clinit>",
-                at = @At("TAIL")
+            method = "<clinit>",
+            at = @At("TAIL")
         )
         private static void railways$addTypes(CallbackInfo ci) {
             ArrayList<TrackTargetingBlockItem.OverlapResult> types = new ArrayList<>(List.of($VALUES));

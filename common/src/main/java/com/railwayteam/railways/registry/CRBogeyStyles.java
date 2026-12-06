@@ -18,6 +18,18 @@
 
 package com.railwayteam.railways.registry;
 
+import static com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay.createSizeRenderer;
+import static com.simibubi.create.AllBogeyStyles.STANDARD;
+import static com.simibubi.create.AllBogeyStyles.STANDARD_CYCLE_GROUP;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.api.bogeymenu.v0.BogeyMenuManager;
@@ -71,15 +83,10 @@ import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import com.simibubi.create.content.trains.bogey.BogeyStyle.SizeRenderer;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
+
 import net.createmod.catnip.data.Pair;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-
-import java.util.*;
-
-import static com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay.createSizeRenderer;
-import static com.simibubi.create.AllBogeyStyles.STANDARD;
-import static com.simibubi.create.AllBogeyStyles.STANDARD_CYCLE_GROUP;
 
 public class CRBogeyStyles {
     public static final String SINGLEAXLE_CYCLE_GROUP = "singleaxles";
@@ -117,7 +124,7 @@ public class CRBogeyStyles {
     public static boolean styleFitsTrack(BogeyStyle style, TrackType trackType) {
         AbstractBogeyBlock<?> bogeyBlock = getNextBlock(style);
         return bogeyBlock.getValidPathfindingTypes(style).contains(trackType) &&
-                (trackType != CRTrackType.MONORAIL ^ bogeyBlock instanceof InvisibleMonoBogeyBlock);
+            (trackType != CRTrackType.MONORAIL ^ bogeyBlock instanceof InvisibleMonoBogeyBlock);
     }
 
     public static Optional<BogeyStyle> getMapped(BogeyStyle from, TrackType toType) {
@@ -197,8 +204,8 @@ public class CRBogeyStyles {
     // Single Axles
     public static final BogeyStyle
         SINGLEAXLE = create("singleaxle", SINGLEAXLE_CYCLE_GROUP)
-            .size(BogeySizes.SMALL, CRBlocks.SINGLEAXLE_BOGEY, () -> () -> createSizeRenderer(SingleaxleBogeyDisplay::new))
-            .build(),
+        .size(BogeySizes.SMALL, CRBlocks.SINGLEAXLE_BOGEY, () -> () -> createSizeRenderer(SingleaxleBogeyDisplay::new))
+        .build(),
         LEAFSPRING = create("leafspring", SINGLEAXLE_CYCLE_GROUP)
             .size(BogeySizes.SMALL, CRBlocks.SINGLEAXLE_BOGEY, () -> () -> createSizeRenderer(LeafspringBogeyDisplay::new))
             .build(),
@@ -209,8 +216,8 @@ public class CRBogeyStyles {
     // Double Axles
     public static final BogeyStyle
         FREIGHT = create("freight", DOUBLEAXLE_CYCLE_GROUP)
-            .size(BogeySizes.SMALL, CRBlocks.LARGE_PLATFORM_DOUBLEAXLE_BOGEY, () -> () -> createSizeRenderer(FreightBogeyDisplay::new))
-            .build(),
+        .size(BogeySizes.SMALL, CRBlocks.LARGE_PLATFORM_DOUBLEAXLE_BOGEY, () -> () -> createSizeRenderer(FreightBogeyDisplay::new))
+        .build(),
         ARCHBAR = create("archbar", DOUBLEAXLE_CYCLE_GROUP)
             .size(BogeySizes.SMALL, CRBlocks.LARGE_PLATFORM_DOUBLEAXLE_BOGEY, () -> () -> createSizeRenderer(ArchbarBogeyDisplay::new))
             .build(),
@@ -230,8 +237,8 @@ public class CRBogeyStyles {
     // Triple Axles
     public static final BogeyStyle
         HEAVYWEIGHT = create("heavyweight", TRIPLEAXLE_CYCLE_GROUP)
-            .size(BogeySizes.SMALL, CRBlocks.TRIPLEAXLE_BOGEY, () -> () -> createSizeRenderer(HeavyweightBogeyDisplay::new))
-            .build(),
+        .size(BogeySizes.SMALL, CRBlocks.TRIPLEAXLE_BOGEY, () -> () -> createSizeRenderer(HeavyweightBogeyDisplay::new))
+        .build(),
         RADIAL = create("radial", TRIPLEAXLE_CYCLE_GROUP)
             .size(BogeySizes.SMALL, CRBlocks.TRIPLEAXLE_BOGEY, () -> () -> createSizeRenderer(RadialBogeyDisplay::new))
             .build();
@@ -239,10 +246,10 @@ public class CRBogeyStyles {
     // Wide Bogeys
     public static final BogeyStyle
         WIDE_DEFAULT = create("wide_default", STANDARD_CYCLE_GROUP)
-            .displayName(Component.translatable("railways.bogeys.styles.wide_default"))
-            .size(BogeySizes.SMALL, CRBlocks.WIDE_DOUBLEAXLE_BOGEY, () -> () -> createSizeRenderer(WideDefaultBogeyDisplay::new))
-            .size(BogeySizes.LARGE, CRBlocks.WIDE_SCOTCH_BOGEY, () -> () -> createSizeRenderer(WideScotchYokeBogeyDisplay::new))
-            .build(),
+        .displayName(Component.translatable("railways.bogeys.styles.wide_default"))
+        .size(BogeySizes.SMALL, CRBlocks.WIDE_DOUBLEAXLE_BOGEY, () -> () -> createSizeRenderer(WideDefaultBogeyDisplay::new))
+        .size(BogeySizes.LARGE, CRBlocks.WIDE_SCOTCH_BOGEY, () -> () -> createSizeRenderer(WideScotchYokeBogeyDisplay::new))
+        .build(),
         WIDE_COMICALLY_LARGE = create("wide_comically_large", STANDARD_CYCLE_GROUP)
             .displayName(Component.translatable("railways.bogeys.styles.wide_comically_large"))
             .size(BogeySizes.LARGE, CRBlocks.WIDE_COMICALLY_LARGE_BOGEY, () -> () -> createSizeRenderer(WideComicallyLargeScotchYokeBogeyDisplay::new))
@@ -251,10 +258,10 @@ public class CRBogeyStyles {
     // Narrow Bogeys
     public static final BogeyStyle
         NARROW_DEFAULT = create("narrow_default", STANDARD_CYCLE_GROUP)
-            .displayName(Component.translatable("railways.bogeys.styles.narrow_default"))
-            .size(BogeySizes.SMALL, CRBlocks.NARROW_SMALL_BOGEY, () -> () -> createSizeRenderer(NarrowSmallBogeyDisplay::new))
-            .size(BogeySizes.LARGE, CRBlocks.NARROW_SCOTCH_BOGEY, () -> () -> createSizeRenderer(NarrowScotchYokeBogeyDisplay::new))
-            .build(),
+        .displayName(Component.translatable("railways.bogeys.styles.narrow_default"))
+        .size(BogeySizes.SMALL, CRBlocks.NARROW_SMALL_BOGEY, () -> () -> createSizeRenderer(NarrowSmallBogeyDisplay::new))
+        .size(BogeySizes.LARGE, CRBlocks.NARROW_SCOTCH_BOGEY, () -> () -> createSizeRenderer(NarrowScotchYokeBogeyDisplay::new))
+        .build(),
         NARROW_DOUBLE_SCOTCH = create("narrow_double_scotch", STANDARD_CYCLE_GROUP)
             .displayName(Component.translatable("railways.bogeys.styles.narrow_double_scotch"))
             .size(BogeySizes.LARGE, CRBlocks.NARROW_DOUBLE_SCOTCH_BOGEY, () -> () -> createSizeRenderer(NarrowDoubleScotchYokeBogeyDisplay::new))
@@ -269,9 +276,9 @@ public class CRBogeyStyles {
     // Medium
     public static final BogeyStyle
         MEDIUM_STANDARD = create("medium_standard", DOUBLEAXLE_CYCLE_GROUP)
-            .displayName(Component.translatable("railways.bogeys.styles.medium_standard"))
-            .size(BogeySizes.SMALL, CRBlocks.MEDIUM_BOGEY, () -> () -> createSizeRenderer(MediumStandardDisplay::new))
-            .build(),
+        .displayName(Component.translatable("railways.bogeys.styles.medium_standard"))
+        .size(BogeySizes.SMALL, CRBlocks.MEDIUM_BOGEY, () -> () -> createSizeRenderer(MediumStandardDisplay::new))
+        .build(),
         MEDIUM_SINGLE_WHEEL = create("medium_single_wheel", SINGLEAXLE_CYCLE_GROUP)
             .displayName(Component.translatable("railways.bogeys.styles.medium_single_wheel"))
             .size(BogeySizes.SMALL, CRBlocks.MEDIUM_BOGEY, () -> () -> createSizeRenderer(MediumSingleWheelDisplay::new))
@@ -316,9 +323,9 @@ public class CRBogeyStyles {
     // Large, TODO: animated belts
     public static final BogeyStyle
         LARGE_CREATE_STYLED_0_4_0 = create("large_create_style_0_4_0", DOUBLEAXLE_CYCLE_GROUP)
-            .displayName(Component.translatable("railways.bogeys.styles.large_create_style_0_4_0"))
-            .size(BogeySizes.LARGE, CRBlocks.LARGE_CREATE_STYLE_0_4_0, () -> () -> createSizeRenderer(LargeCreateStyled040Display::new))
-            .build(),
+        .displayName(Component.translatable("railways.bogeys.styles.large_create_style_0_4_0"))
+        .size(BogeySizes.LARGE, CRBlocks.LARGE_CREATE_STYLE_0_4_0, () -> () -> createSizeRenderer(LargeCreateStyled040Display::new))
+        .build(),
         LARGE_CREATE_STYLED_0_6_0 = create("large_create_style_0_6_0", TRIPLEAXLE_CYCLE_GROUP)
             .displayName(Component.translatable("railways.bogeys.styles.large_create_style_0_6_0"))
             .size(BogeySizes.LARGE, CRBlocks.LARGE_CREATE_STYLE_0_6_0, () -> () -> createSizeRenderer(LargeCreateStyled060Display::new))

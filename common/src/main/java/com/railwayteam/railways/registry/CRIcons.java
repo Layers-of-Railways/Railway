@@ -18,11 +18,14 @@
 
 package com.railwayteam.railways.registry;
 
+import org.joml.Matrix4f;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.railwayteam.railways.Railways;
 import com.simibubi.create.foundation.gui.AllIcons;
+
 import net.createmod.catnip.gui.element.DelegatedStencilElement;
 import net.createmod.catnip.theme.Color;
 import net.fabricmc.api.EnvType;
@@ -33,7 +36,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
 
 public class CRIcons extends AllIcons {
     public static final ResourceLocation ICON_ATLAS = Railways.asResource("textures/gui/icons.png");
@@ -121,10 +123,10 @@ public class CRIcons extends AllIcons {
     @Environment(EnvType.CLIENT)
     private void vertex(VertexConsumer builder, Matrix4f matrix, Vec3 vec, Color rgb, float u, float v, int light) {
         builder.vertex(matrix, (float) vec.x, (float) vec.y, (float) vec.z)
-                .color(rgb.getRed(), rgb.getGreen(), rgb.getBlue(), 255)
-                .uv(u, v)
-                .uv2(light)
-                .endVertex();
+            .color(rgb.getRed(), rgb.getGreen(), rgb.getBlue(), 255)
+            .uv(u, v)
+            .uv2(light)
+            .endVertex();
     }
 
     @Environment(EnvType.CLIENT)

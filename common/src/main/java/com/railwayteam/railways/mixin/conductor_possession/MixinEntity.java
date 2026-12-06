@@ -18,14 +18,16 @@
 
 package com.railwayteam.railways.mixin.conductor_possession;
 
-import com.railwayteam.railways.content.conductor.ConductorEntity;
-import com.railwayteam.railways.content.conductor.ConductorPossessionController;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import com.railwayteam.railways.content.conductor.ConductorEntity;
+import com.railwayteam.railways.content.conductor.ConductorPossessionController;
+
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 
 @Mixin(Entity.class)
 public class MixinEntity {
@@ -34,7 +36,7 @@ public class MixinEntity {
     private void railways$turn(double yaw, double pitch, CallbackInfo ci) {
         ConductorEntity conductor;
         if ((Object) this instanceof Player this$player &&
-                (conductor = ConductorPossessionController.getPossessingConductor(this$player)) != null) {
+            (conductor = ConductorPossessionController.getPossessingConductor(this$player)) != null) {
             ci.cancel();
             conductor.turnView(yaw, pitch);
         }

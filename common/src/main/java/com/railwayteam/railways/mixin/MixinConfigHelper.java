@@ -18,15 +18,18 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.config.CRConfigs;
-import net.createmod.catnip.config.ui.ConfigHelper;
-import net.minecraftforge.fml.config.IConfigSpec;
-import net.minecraftforge.fml.config.ModConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.config.CRConfigs;
+
+import net.createmod.catnip.config.ui.ConfigHelper;
+
+import net.minecraftforge.fml.config.IConfigSpec;
+import net.minecraftforge.fml.config.ModConfig;
 
 @Mixin(value = ConfigHelper.class, remap = false)
 public class MixinConfigHelper {

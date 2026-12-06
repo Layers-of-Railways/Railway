@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.content.buffer;
 
+import org.jetbrains.annotations.NotNull;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
@@ -29,7 +31,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.NotNull;
 
 public class WoodVariantTrackBufferBlockEntity extends TrackBufferBlockEntity implements IMaterialAdaptingBuffer {
 
@@ -46,7 +47,7 @@ public class WoodVariantTrackBufferBlockEntity extends TrackBufferBlockEntity im
     }
 
     public InteractionResult applyMaterialIfValid(ItemStack stack) {
-        if (!(stack.getItem()instanceof BlockItem blockItem))
+        if (!(stack.getItem() instanceof BlockItem blockItem))
             return InteractionResult.PASS;
         BlockState material = blockItem.getBlock()
             .defaultBlockState();

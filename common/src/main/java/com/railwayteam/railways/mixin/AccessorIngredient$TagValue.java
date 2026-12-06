@@ -18,12 +18,13 @@
 
 package com.railwayteam.railways.mixin;
 
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.Ingredient;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
+
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Ingredient;
 
 @Mixin(Ingredient.TagValue.class)
 public interface AccessorIngredient$TagValue {
@@ -32,6 +33,6 @@ public interface AccessorIngredient$TagValue {
         throw new AssertionError();
     }
 
-	@Accessor
-	TagKey<Item> getTag();
+    @Accessor
+    TagKey<Item> getTag();
 }

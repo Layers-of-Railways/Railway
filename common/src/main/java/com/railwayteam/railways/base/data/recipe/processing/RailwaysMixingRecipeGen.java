@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.base.data.recipe.processing;
 
+import java.util.function.Supplier;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.data.compat.emi.EmiRecipeDefaultsGen;
 import com.railwayteam.railways.base.data.recipe.EnumRecipeList.DyedOnlyPalettesRecipeList;
@@ -34,13 +36,12 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
+
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.data.PackOutput;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
-
-import java.util.function.Supplier;
 
 @SuppressWarnings("unused")
 public class RailwaysMixingRecipeGen extends RailwaysProcessingRecipeGen {
@@ -91,8 +92,7 @@ public class RailwaysMixingRecipeGen extends RailwaysProcessingRecipeGen {
         PAINT_PINE_GREEN = paintMix(PalettesColor.PINE_GREEN, PalettesColor.GREEN, PalettesColor.BLACK),
         PAINT_SEA_GREEN = paintMix(PalettesColor.SEA_GREEN, PalettesColor.CYAN, PalettesColor.BLACK),
         PAINT_TURQUOISE = paintMix(PalettesColor.TURQUOISE, PalettesColor.CYAN, PalettesColor.WHITE),
-        PAINT_ROYAL_BLUE = paintMix(PalettesColor.ROYAL_BLUE, PalettesColor.BLUE, PalettesColor.BLACK)
-    ;
+        PAINT_ROYAL_BLUE = paintMix(PalettesColor.ROYAL_BLUE, PalettesColor.BLUE, PalettesColor.BLACK);
 
     // Paint secondary from mixing paints
     GeneratedRecipe
@@ -104,8 +104,7 @@ public class RailwaysMixingRecipeGen extends RailwaysProcessingRecipeGen {
         PAINT_MAGENTA = paintMix$(PalettesColor.MAGENTA, PalettesColor.PURPLE, PalettesColor.PINK),
         PAINT_PINK = paintMix$(PalettesColor.PINK, PalettesColor.RED, PalettesColor.WHITE),
         PAINT_LIGHT_GRAY = paintMix$(PalettesColor.LIGHT_GRAY, PalettesColor.GRAY, PalettesColor.WHITE),
-        PAINT_GRAY = paintMix$(PalettesColor.GRAY, PalettesColor.BLACK, PalettesColor.WHITE)
-    ;
+        PAINT_GRAY = paintMix$(PalettesColor.GRAY, PalettesColor.BLACK, PalettesColor.WHITE);
 
     public RailwaysMixingRecipeGen(PackOutput output) {
         super(output);

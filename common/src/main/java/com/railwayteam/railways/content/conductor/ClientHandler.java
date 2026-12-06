@@ -18,8 +18,9 @@
 
 package com.railwayteam.railways.content.conductor;
 
-import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.client.Minecraft;
 
 public class ClientHandler {
     public static boolean isPlayerMountedOnCamera() {

@@ -18,9 +18,10 @@
 
 package com.railwayteam.railways.mixin.client;
 
+import org.spongepowered.asm.mixin.Mixin;
+
 import com.railwayteam.railways.mixin_interfaces.IUpdateCount;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
-import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(CarriageContraptionEntity.class)
 public class MixinCarriageContraptionEntity implements IUpdateCount {

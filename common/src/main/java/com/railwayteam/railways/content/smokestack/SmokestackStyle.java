@@ -18,17 +18,19 @@
 
 package com.railwayteam.railways.content.smokestack;
 
+import java.util.Locale;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.buffer.BlockStateBlockItemGroup;
 import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.TextUtils;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Locale;
 
 public enum SmokestackStyle implements StringRepresentable, BlockStateBlockItemGroup.IStyle<SmokestackStyle.Context> {
     STEEL(Material.STEEL),
@@ -132,5 +134,6 @@ public enum SmokestackStyle implements StringRepresentable, BlockStateBlockItemG
         }
     }
 
-    public record Context(String prefix, String description, String modelSuffix) {}
+    public record Context(String prefix, String description, String modelSuffix) {
+    }
 }

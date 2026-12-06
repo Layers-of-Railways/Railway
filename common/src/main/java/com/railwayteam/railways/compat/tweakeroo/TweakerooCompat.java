@@ -18,13 +18,14 @@
 
 package com.railwayteam.railways.compat.tweakeroo;
 
-import com.railwayteam.railways.Railways;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+
+import com.railwayteam.railways.Railways;
+
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 
 @Environment(EnvType.CLIENT)
 public class TweakerooCompat {

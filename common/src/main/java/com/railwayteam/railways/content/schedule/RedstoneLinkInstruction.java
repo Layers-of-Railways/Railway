@@ -18,6 +18,12 @@
 
 package com.railwayteam.railways.content.schedule;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
@@ -34,6 +40,7 @@ import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 import com.simibubi.create.content.trains.schedule.destination.ScheduleInstruction;
 import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
 import com.simibubi.create.foundation.utility.CreateLang;
+
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.data.WorldAttached;
@@ -48,11 +55,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
 public class RedstoneLinkInstruction extends ScheduleInstruction {
 
@@ -62,7 +64,7 @@ public class RedstoneLinkInstruction extends ScheduleInstruction {
     @MultiLoaderEvent
     public static void tick(Level world) {
         List<CustomRedstoneActor> actors = customActors.get(world);
-        for (Iterator<CustomRedstoneActor> actorIterator = actors.iterator(); actorIterator.hasNext();) {
+        for (Iterator<CustomRedstoneActor> actorIterator = actors.iterator(); actorIterator.hasNext(); ) {
             CustomRedstoneActor actor = actorIterator.next();
             actor.decrement();
             if (!actor.isAlive()) {
@@ -171,7 +173,7 @@ public class RedstoneLinkInstruction extends ScheduleInstruction {
             //l.withSuffix("%");
         }, "Power");
     }
-    
+
     @Override
     public @Nullable DiscoveredPath start(ScheduleRuntime runtime, Level level) {
         Train train = ((AccessorScheduleRuntime) runtime).getTrain();

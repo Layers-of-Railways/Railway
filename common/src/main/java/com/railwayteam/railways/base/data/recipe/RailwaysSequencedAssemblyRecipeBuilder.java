@@ -18,19 +18,20 @@
 
 package com.railwayteam.railways.base.data.recipe;
 
+import java.util.List;
+import java.util.function.Consumer;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.railwayteam.railways.Railways;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipeBuilder;
 import com.simibubi.create.content.trains.track.TrackMaterial;
+
 import net.fabricmc.fabric.api.resource.conditions.v1.ConditionJsonProvider;
 import net.fabricmc.fabric.api.resource.conditions.v1.DefaultResourceConditions;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
-
-import java.util.List;
-import java.util.function.Consumer;
 
 /**
  * Extends Create's Fabric recipe builder with Forge conditional recipe support as well.
@@ -42,6 +43,7 @@ public class RailwaysSequencedAssemblyRecipeBuilder extends SequencedAssemblyRec
 
     /**
      * If the material is from another mod, add a recipe condition for the mod.
+     *
      * @param trackMaterial the material
      * @return this
      */
@@ -60,6 +62,7 @@ public class RailwaysSequencedAssemblyRecipeBuilder extends SequencedAssemblyRec
 
     public static class RailwaysDataGenResult extends DataGenResult {
         private final List<ConditionJsonProvider> recipeConditions;
+
         public RailwaysDataGenResult(SequencedAssemblyRecipe recipe, List<ConditionJsonProvider> recipeConditions) {
             super(recipe, recipeConditions);
             this.recipeConditions = recipeConditions;
@@ -80,6 +83,7 @@ public class RailwaysSequencedAssemblyRecipeBuilder extends SequencedAssemblyRec
          * Generates forge:mod_loaded conditions from the fabric:all_mods_loaded condition.
          * If there are multiple mods, these are wrapped in a forge:and condition.
          * This conversion assumes that Fabric and Forge versions share the same modid.
+         *
          * @param provider the fabric condition
          * @return the generated JSON
          */

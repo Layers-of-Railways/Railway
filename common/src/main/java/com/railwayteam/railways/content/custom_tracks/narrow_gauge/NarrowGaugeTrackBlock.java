@@ -24,6 +24,7 @@ import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackMaterial;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;

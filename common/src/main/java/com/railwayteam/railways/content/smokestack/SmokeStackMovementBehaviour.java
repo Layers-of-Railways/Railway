@@ -19,9 +19,13 @@
 package com.railwayteam.railways.content.smokestack;
 
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.Tesselator;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.smokestack.block.SmokeStackBlock;
 import com.railwayteam.railways.content.smokestack.block.be.SmokeStackBlockEntity;
@@ -34,7 +38,7 @@ import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.content.contraptions.render.ContraptionMatrices;
 import com.simibubi.create.content.trains.entity.CarriageContraption;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
-import net.createmod.catnip.animation.AnimationTickHolder;
+
 import net.createmod.catnip.animation.LerpedFloat;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -46,12 +50,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
 
 public class SmokeStackMovementBehaviour implements MovementBehaviour {
 
@@ -202,16 +200,16 @@ public class SmokeStackMovementBehaviour implements MovementBehaviour {
         if (!createsSmoke)
             return;
 
-        chanceChaser.chase(chanceModifierTarget, chanceModifierTarget>chanceChaser.getChaseTarget() ? 0.1 : 0.01, LerpedFloat.Chaser.LINEAR);
+        chanceChaser.chase(chanceModifierTarget, chanceModifierTarget > chanceChaser.getChaseTarget() ? 0.1 : 0.01, LerpedFloat.Chaser.LINEAR);
         chanceChaser.tickChaser();
         float chanceModifier = chanceChaser.getValue() * (spawnExtraSmoke ? 1.0f : 0.5f);
 
         int maxModifier = 0;
         int minModifier = 0;
         if (chanceModifier > 2) {
-            maxModifier += (int) (chanceModifier+0.5) - 1;
+            maxModifier += (int) (chanceModifier + 0.5) - 1;
             if (chanceModifier > 3) {
-                minModifier = (int) (chanceModifier+0.5) - 2;
+                minModifier = (int) (chanceModifier + 0.5) - 2;
             } else {
                 minModifier = 1;
             }
@@ -230,7 +228,7 @@ public class SmokeStackMovementBehaviour implements MovementBehaviour {
         // Mostly copied from CampfireBlock and CampfireBlockEntity
         RandomSource random = context.world.random;
         SmokeEmissionParams emissionParams = ((SmokeStackBlock) context.state.getBlock()).emissionParams;
-        double speedModifierTarget = 5 * (0.5+maxModifier);
+        double speedModifierTarget = 5 * (0.5 + maxModifier);
         speedMultiplierChaser.chase(speedModifierTarget, 0.4, LerpedFloat.Chaser.LINEAR);
         speedMultiplierChaser.tickChaser();
 
@@ -297,13 +295,14 @@ public class SmokeStackMovementBehaviour implements MovementBehaviour {
 
         if (smokeType != SmokeType.CARTOON) return;
         // only real                                              and fake trains should emit steam & extra smoke puffs
-        if (!(context.contraption instanceof CarriageContraption) && !(context.contraption instanceof TranslatingContraption)) return;
+        if (!(context.contraption instanceof CarriageContraption) && !(context.contraption instanceof TranslatingContraption))
+            return;
 
         // little smoke go vroom
         if (chanceModifier >= 0.25 && CRConfigs.client().spawnFasterPuffs.get()) {
             //                                        0.25 * 85
-            int littleSmokeInterval = (int) Mth.clamp(21.25/chanceModifier, 15, 85);
-            long time = context.world.getGameTime()-data.nextSmallPuffOffset;
+            int littleSmokeInterval = (int) Mth.clamp(21.25 / chanceModifier, 15, 85);
+            long time = context.world.getGameTime() - data.nextSmallPuffOffset;
             if (time % littleSmokeInterval >= 0 && time % littleSmokeInterval <= 2) {
                 int maxCount = emissionParams.maxParticles() + maxModifier;
                 int minCount = emissionParams.minParticles() + minModifier;
@@ -322,11 +321,11 @@ public class SmokeStackMovementBehaviour implements MovementBehaviour {
                 }
             }
             if (time % littleSmokeInterval == 3)
-                data.nextSmallPuffOffset = random.nextIntBetweenInclusive(0, littleSmokeInterval/2);
+                data.nextSmallPuffOffset = random.nextIntBetweenInclusive(0, littleSmokeInterval / 2);
         }
 
         // normal steam
-        int steamInterval = (int) Mth.clamp(6.25/chanceModifier, 13, 50);
+        int steamInterval = (int) Mth.clamp(6.25 / chanceModifier, 13, 50);
         if (CRConfigs.client().spawnSteam.get() || color == DyeColor.WHITE) {
             if (context.world.getGameTime() % steamInterval >= 0 && context.world.getGameTime() % steamInterval <= 3) {
                 color = isSoul ? DyeColor.RED : DyeColor.WHITE;
