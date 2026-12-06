@@ -1,4 +1,4 @@
-minecraft_version: 1.20.1
+minecraft_version: 1.21.1
 workflows: [".github/workflows/build.yml"]
 mod_version:
   path: gradle.properties
@@ -9,8 +9,8 @@ buttons:
   fabric:
     style: link
     url: https://maven.ithundxr.dev/snapshots/com/railwayteam/railways/Steam_Rails-fabric-${minecraft_version}/${mod_version}+fabric-mc${minecraft_version}-build.${build_number}/Steam_Rails-fabric-${minecraft_version}-${mod_version}+fabric-mc${minecraft_version}-build.${build_number}.jar
-    label: Fabric
-  forge:
+    label: ~~Fabric~~ (Disabled)
+  neoforge:
     style: link
-    url: https://maven.ithundxr.dev/snapshots/com/railwayteam/railways/Steam_Rails-forge-${minecraft_version}/${mod_version}+forge-mc${minecraft_version}-build.${build_number}/Steam_Rails-forge-${minecraft_version}-${mod_version}+forge-mc${minecraft_version}-build.${build_number}.jar
-    label: Forge
+    url: https://maven.ithundxr.dev/snapshots/com/railwayteam/railways/Steam_Rails-neoforge-${minecraft_version}/${mod_version}+neoforge-mc${minecraft_version}-build.${build_number}/Steam_Rails-neoforge-${minecraft_version}-${mod_version}+neoforge-mc${minecraft_version}-build.${build_number}.jar
+    label: NeoForge
