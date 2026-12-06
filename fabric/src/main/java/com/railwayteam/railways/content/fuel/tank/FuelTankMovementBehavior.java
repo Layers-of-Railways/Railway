@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.fuel.tank;
 
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
+
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class FuelTankMovementBehavior implements MovementBehaviour {
@@ -30,11 +31,11 @@ public class FuelTankMovementBehavior implements MovementBehaviour {
 
     @Override
     public void tick(MovementContext context) {
-        if(!context.world.isClientSide)
+        if (!context.world.isClientSide)
             return;
 
         BlockEntity be = context.contraption.getOrCreateClientContraptionLazy().getBlockEntity(context.localPos);
-        if(be instanceof FuelTankBlockEntity fuelTank) {
+        if (be instanceof FuelTankBlockEntity fuelTank) {
             fuelTank.getFluidLevel().tickChaser();
         }
     }

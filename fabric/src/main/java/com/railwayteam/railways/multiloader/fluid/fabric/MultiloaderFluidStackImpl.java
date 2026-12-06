@@ -22,6 +22,7 @@ import com.mojang.serialization.Codec;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.multiloader.fluid.MultiloaderFluidStack;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
+
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
@@ -32,6 +33,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -204,7 +206,7 @@ public class MultiloaderFluidStackImpl extends MultiloaderFluidStack {
 
     /**
      * Default equality comparison for a FluidStack. Same functionality as isFluidEqual().
-     *
+     * <p>
      * This is included for use in data structures.
      */
     @Override

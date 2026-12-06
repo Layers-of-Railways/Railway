@@ -23,6 +23,7 @@ import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.content.fluids.tank.FluidTankCTBehaviour;
 import com.simibubi.create.foundation.block.connected.CTModel;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
+
 import net.createmod.catnip.data.Iterate;
 import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.resources.model.BakedModel;
@@ -38,11 +39,11 @@ import java.util.function.Supplier;
 public class FuelTankModel extends CTModel {
     public static FuelTankModel standard(BakedModel originalModel) {
         return new FuelTankModel(originalModel, CRSpriteShifts.FUEL_TANK, CRSpriteShifts.FUEL_TANK_TOP,
-                CRSpriteShifts.FUEL_TANK_INNER);
+            CRSpriteShifts.FUEL_TANK_INNER);
     }
 
     private FuelTankModel(BakedModel originalModel, CTSpriteShiftEntry side, CTSpriteShiftEntry top,
-                           CTSpriteShiftEntry inner) {
+                          CTSpriteShiftEntry inner) {
         super(originalModel, new FluidTankCTBehaviour(side, top, inner));
     }
 
@@ -74,14 +75,14 @@ public class FuelTankModel extends CTModel {
 
         void setCulled(Direction face, boolean cull) {
             if (face.getAxis()
-                    .isVertical())
+                .isVertical())
                 return;
             culledFaces[face.get2DDataValue()] = cull;
         }
 
         boolean isCulled(Direction face) {
             if (face.getAxis()
-                    .isVertical())
+                .isVertical())
                 return false;
             return culledFaces[face.get2DDataValue()];
         }

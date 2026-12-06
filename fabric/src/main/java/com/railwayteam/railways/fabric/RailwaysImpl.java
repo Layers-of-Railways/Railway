@@ -30,6 +30,7 @@ import com.railwayteam.railways.registry.fabric.CRParticleTypesParticleEntryImpl
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult;
+
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.core.BlockPos;
@@ -38,32 +39,32 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class RailwaysImpl implements ModInitializer {
-	@Override
-	public void onInitialize() {
-		Railways.init();
-		CRConfigsImpl.register();
-		CRParticleTypesParticleEntryImpl.register();
-		CommonEventsFabric.init();
-	}
+    @Override
+    public void onInitialize() {
+        Railways.init();
+        CRConfigsImpl.register();
+        CRParticleTypesParticleEntryImpl.register();
+        CommonEventsFabric.init();
+    }
 
-	public static void finalizeRegistrate() {
-		Railways.registrate().register();
-		Railways.postRegistrationInit();
-	}
+    public static void finalizeRegistrate() {
+        Railways.registrate().register();
+        Railways.postRegistrationInit();
+    }
 
-	public static void registerCommands(CommandRegistrar registrar) {
-		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> registrar.register(dispatcher, environment.includeDedicated, registryAccess));
-	}
+    public static void registerCommands(CommandRegistrar registrar) {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> registrar.register(dispatcher, environment.includeDedicated, registryAccess));
+    }
 
-	public static void platformBasedRegistration() {
-		BlockMovementChecks.registerAttachedCheck((BlockState state, Level world, BlockPos pos, Direction direction) -> {
-			if (state.getBlock() instanceof FuelTankBlock && ConnectivityHandler.isConnected(world, pos, pos.relative(direction)))
-				return CheckResult.SUCCESS;
-			return CheckResult.PASS;
-		});
+    public static void platformBasedRegistration() {
+        BlockMovementChecks.registerAttachedCheck((BlockState state, Level world, BlockPos pos, Direction direction) -> {
+            if (state.getBlock() instanceof FuelTankBlock && ConnectivityHandler.isConnected(world, pos, pos.relative(direction)))
+                return CheckResult.SUCCESS;
+            return CheckResult.PASS;
+        });
 
-		CRMountedStorageTypesImpl.init();
-		CRBlocksImpl.init();
-		CRBlockEntitiesImpl.init();
-	}
+        CRMountedStorageTypesImpl.init();
+        CRBlocksImpl.init();
+        CRBlockEntitiesImpl.init();
+    }
 }

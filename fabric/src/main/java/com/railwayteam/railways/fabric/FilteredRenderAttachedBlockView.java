@@ -19,8 +19,10 @@
 package com.railwayteam.railways.fabric;
 
 import com.simibubi.create.content.decoration.copycat.FilteredBlockAndTintGetter;
+
 import net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView;
 import net.minecraft.core.BlockPos;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;

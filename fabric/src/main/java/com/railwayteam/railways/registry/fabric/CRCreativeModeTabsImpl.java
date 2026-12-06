@@ -8,6 +8,7 @@ import com.railwayteam.railways.registry.CRCreativeModeTabs.RegistrateDisplayIte
 import com.railwayteam.railways.registry.CRCreativeModeTabs.TabInfo;
 import com.railwayteam.railways.registry.CRCreativeModeTabs.Tabs;
 import com.railwayteam.railways.registry.CRPalettes;
+
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -41,11 +42,11 @@ public class CRCreativeModeTabsImpl {
             .build());
 
     private static final TabInfo PALETTES_TAB = register("palettes",
-            () -> FabricItemGroup.builder()
-                    .title(Component.translatable("itemGroup.railways_palettes"))
-                    .icon(() -> CRPalettes.Styles.BOILER.get(PalettesColor.RED).asStack())
-                    .displayItems(new RegistrateDisplayItemsGenerator(Tabs.PALETTES))
-                    .build());
+        () -> FabricItemGroup.builder()
+            .title(Component.translatable("itemGroup.railways_palettes"))
+            .icon(() -> CRPalettes.Styles.BOILER.get(PalettesColor.RED).asStack())
+            .displayItems(new RegistrateDisplayItemsGenerator(Tabs.PALETTES))
+            .build());
 
     public static ResourceKey<CreativeModeTab> getBaseTabKey() {
         return MAIN_TAB.key();

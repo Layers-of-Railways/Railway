@@ -20,7 +20,9 @@ package com.railwayteam.railways.fabric.mixin.self;
 
 import com.railwayteam.railways.content.palettes.boiler.BoilerBlock;
 import com.simibubi.create.foundation.block.render.ReducedDestroyEffects;
+
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BoilerBlock.class)
-public class BoilerBlockMixin implements ReducedDestroyEffects {}
+public class BoilerBlockMixin implements ReducedDestroyEffects {
+}

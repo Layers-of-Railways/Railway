@@ -80,6 +80,7 @@ import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+
 import io.github.fabricators_of_create.porting_lib.models.generators.ConfiguredModel;
 import io.github.fabricators_of_create.porting_lib.models.generators.ModelFile;
 import io.github.fabricators_of_create.porting_lib.models.generators.block.BlockModelBuilder;
@@ -104,6 +105,7 @@ import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.material.MapColor;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.BiConsumer;
@@ -219,14 +221,14 @@ public class BuilderTransformersImpl {
             .forAllStatesExcept(state -> ConfiguredModel.builder()
                     .modelFile(!state.hasProperty(StyledSmokeStackBlock.STYLE)
                             ? p.models().getExistingFile(p.modLoc("block/smokestack/block_" + variant))
-                            :p.models().withExistingParent(
+                            : p.models().withExistingParent(
                                 c.getName() + "_" + state.getValue(StyledSmokeStackBlock.STYLE).getBlockId(),
                                 p.modLoc("block/smokestack/block_" + variant)
                             )
                             .texture("0", state.getValue(StyledSmokeStackBlock.STYLE).getTexture(variant))
                             .texture("particle", "#0")
                     )
-                    .rotationY(rotType .getModelYRot(state))
+                    .rotationY(rotType.getModelYRot(state))
                     .build(),
                 AbstractSmokeStackBlock.ENABLED,
                 AbstractSmokeStackBlock.POWERED,
@@ -250,7 +252,7 @@ public class BuilderTransformersImpl {
                     return ConfiguredModel.builder()
                         .modelFile(model)
                         .rotationY(rotType.getModelYRot(state))
-                    .build();
+                        .build();
                 },
                 AbstractSmokeStackBlock.ENABLED,
                 AbstractSmokeStackBlock.POWERED,
@@ -308,7 +310,7 @@ public class BuilderTransformersImpl {
                 .tag(CRTags.AllBlockTags.LOCOMETAL.tag);
             if (type != null)
                 out = out.blockstate((c, p) -> p.simpleBlock(c.get(), p.models().cubeAll(
-                    "block/palettes/"+TextUtils.prefixToFolder(c.getName(), color.getSerializedName()), p.modLoc("block/palettes/" + color.getSerializedName() + "/" + type)
+                    "block/palettes/" + TextUtils.prefixToFolder(c.getName(), color.getSerializedName()), p.modLoc("block/palettes/" + color.getSerializedName() + "/" + type)
                 )));
             return out;
         };
@@ -317,7 +319,7 @@ public class BuilderTransformersImpl {
     public static <B extends RotatedPillarBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> locoMetalPillar(PalettesColor color) {
         return b -> b.transform(locoMetalBase(color, null))
             .blockstate((c, p) -> {
-                String modelName = "block/palettes/"+TextUtils.prefixToFolder(c.getName(), color.getSerializedName());
+                String modelName = "block/palettes/" + TextUtils.prefixToFolder(c.getName(), color.getSerializedName());
                 ResourceLocation side = p.modLoc("block/palettes/" + color.getSerializedName() + "/riveted_pillar_side");
                 ResourceLocation end = p.modLoc("block/palettes/" + color.getSerializedName() + "/riveted_pillar_top");
                 p.axisBlock(c.get(),
@@ -353,7 +355,7 @@ public class BuilderTransformersImpl {
             .addLayer(() -> RenderType::cutout)
             .properties(p -> p.sound(SoundType.COPPER))
             .blockstate((c, p) -> {
-                String main = join("/", "block", "palettes", color.getSerializedName(), ladderType+"_ladder");
+                String main = join("/", "block", "palettes", color.getSerializedName(), ladderType + "_ladder");
                 String hoop = main + "_hoop";
                 p.horizontalBlock(c.get(), p.models()
                     .withExistingParent(main, Create.asResource("block/ladder"))
@@ -366,7 +368,7 @@ public class BuilderTransformersImpl {
             .item()
             .model((c, p) -> p.blockSprite(
                 c::get,
-                p.modLoc(join("/", "block", "palettes", color.getSerializedName(), ladderType+"_ladder"))
+                p.modLoc(join("/", "block", "palettes", color.getSerializedName(), ladderType + "_ladder"))
             ))
             .tag(tags)
             .build();
@@ -442,7 +444,8 @@ public class BuilderTransformersImpl {
     }
 
     public static <B extends DoorBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> locometalSlidingDoorBlockState(PalettesColor color, String type) {
-        return locometalSlidingDoorBlockState(color, type, (c, p) -> {});
+        return locometalSlidingDoorBlockState(color, type, (c, p) -> {
+        });
     }
 
     private static <B extends DoorBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> locometalSlidingDoorBlockState(PalettesColor color, String type, BiConsumer<DataGenContext<Block, B>, RegistrateBlockstateProvider> extraRegistration) {
@@ -521,7 +524,7 @@ public class BuilderTransformersImpl {
     public static <B extends RotatedPillarWindowBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> locometalWindow(PalettesColor color, WindowType type) {
         return b -> b.transform(locoMetalBase(color, null))
             .blockstate((c, p) -> {
-                String modelName = "block/palettes/"+TextUtils.prefixToFolder(c.getName(), color.getSerializedName());
+                String modelName = "block/palettes/" + TextUtils.prefixToFolder(c.getName(), color.getSerializedName());
                 ResourceLocation side = p.modLoc("block/palettes/" + color.getSerializedName() + "/" + type.getTextureName());
                 ResourceLocation end = p.modLoc("block/palettes/" + color.getSerializedName() + "/" + type.getTextureName());
                 axisBlock(p, c.get(),
@@ -641,7 +644,7 @@ public class BuilderTransformersImpl {
             .blockstate((c, p) -> p.getVariantBuilder(c.get())
                 .forAllStates(state -> ConfiguredModel.builder()
                     .modelFile(p.models()
-                        .getExistingFile(p.modLoc("block/buffer/headstock/copycat_headstock_bars"+
+                        .getExistingFile(p.modLoc("block/buffer/headstock/copycat_headstock_bars" +
                             (state.getValue(CopycatHeadstockBarsBlock.UPSIDE_DOWN) ? "_upside_down" : "")
                         ))
                     )

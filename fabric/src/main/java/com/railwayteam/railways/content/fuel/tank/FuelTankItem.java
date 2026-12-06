@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.fuel.tank;
 
 import com.railwayteam.railways.registry.fabric.CRBlockEntitiesImpl;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
+
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,6 +34,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
@@ -93,7 +95,7 @@ public class FuelTankItem extends BlockItem {
             return;
         Direction face = ctx.getClickedFace();
         if (!face.getAxis()
-                .isVertical())
+            .isVertical())
             return;
         ItemStack stack = ctx.getItemInHand();
         Level world = ctx.getLevel();
@@ -116,9 +118,9 @@ public class FuelTankItem extends BlockItem {
 
         int tanksToPlace = 0;
         BlockPos startPos = face == Direction.DOWN ? controllerBE.getBlockPos()
-                .below()
-                : controllerBE.getBlockPos()
-                .above(controllerBE.height);
+            .below()
+            : controllerBE.getBlockPos()
+            .above(controllerBE.height);
 
         if (startPos.getY() != pos.getY())
             return;
@@ -146,12 +148,12 @@ public class FuelTankItem extends BlockItem {
                     continue;
                 BlockPlaceContext context = BlockPlaceContext.at(ctx, offsetPos, face);
                 player.getCustomData()
-                        .putBoolean("SilenceTankSound", true);
+                    .putBoolean("SilenceTankSound", true);
                 IS_PLACING_NBT = checkPlacingNbt(context);
                 super.place(context);
                 IS_PLACING_NBT = false;
                 player.getCustomData()
-                        .getBoolean("SilenceTankSound");
+                    .getBoolean("SilenceTankSound");
             }
         }
     }

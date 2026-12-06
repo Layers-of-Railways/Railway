@@ -27,10 +27,12 @@ import com.railwayteam.railways.content.shadow_realm.ShadowRealm.RestorationTarg
 import com.simibubi.create.content.trains.entity.TrainRelocationPacket;
 import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
 import com.simibubi.create.foundation.networking.SimplePacketBase.Context;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -48,9 +50,11 @@ public class TrainRelocationPacketMixin {
     @Shadow
     BlockPos pos;
 
-    @Shadow private BezierTrackPointLocation hoveredBezier;
+    @Shadow
+    private BezierTrackPointLocation hoveredBezier;
 
-    @Shadow private boolean direction;
+    @Shadow
+    private boolean direction;
 
     @Shadow
     Vec3 lookAngle;

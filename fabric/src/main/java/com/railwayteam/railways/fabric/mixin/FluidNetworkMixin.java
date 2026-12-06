@@ -22,10 +22,12 @@ import com.railwayteam.railways.content.fuel.psi.PortableFuelInterfaceBlockEntit
 import com.simibubi.create.content.contraptions.actors.psi.PortableFluidInterfaceBlockEntity;
 import com.simibubi.create.content.fluids.FluidNetwork;
 import com.simibubi.create.content.fluids.PipeConnection;
+
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.math.BlockFace;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,8 +38,10 @@ import java.util.Set;
 
 @Mixin(value = FluidNetwork.class, remap = false)
 public class FluidNetworkMixin {
-    @Shadow Set<Pair<BlockFace, PipeConnection>> frontier;
-    @Shadow Storage<FluidVariant> source;
+    @Shadow
+    Set<Pair<BlockFace, PipeConnection>> frontier;
+    @Shadow
+    Storage<FluidVariant> source;
 
     @Inject(method = "keepPortableFluidInterfaceEngaged", at = @At("HEAD"))
     private void keepPortableFluidInterfaceEngaged(CallbackInfo ci) {

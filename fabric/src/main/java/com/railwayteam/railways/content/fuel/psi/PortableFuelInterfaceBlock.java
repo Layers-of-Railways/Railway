@@ -24,6 +24,7 @@ import com.simibubi.create.AllShapes;
 import com.simibubi.create.foundation.advancement.AdvancementBehaviour;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.block.WrenchableDirectionalBlock;
+
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -63,7 +64,7 @@ public class PortableFuelInterfaceBlock extends WrenchableDirectionalBlock imple
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction direction = context.getNearestLookingDirection();
         if (context.getPlayer() != null && context.getPlayer()
-                .isSteppingCarefully())
+            .isSteppingCarefully())
             direction = direction.getOpposite();
         return defaultBlockState().setValue(FACING, direction.getOpposite());
     }
@@ -81,7 +82,7 @@ public class PortableFuelInterfaceBlock extends WrenchableDirectionalBlock imple
     @Override
     public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos) {
         return getBlockEntityOptional(worldIn, pos).map(be -> ((AccessorPortableStorageInterfaceBlockEntity) be).railways$isConnected() ? 15 : 0)
-                .orElse(0);
+            .orElse(0);
     }
 
     @Override

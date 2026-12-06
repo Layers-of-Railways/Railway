@@ -22,6 +22,7 @@ import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.SpecialBlockStateGen;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+
 import io.github.fabricators_of_create.porting_lib.models.generators.ModelFile;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,7 +41,7 @@ public class FuelTankGenerator extends SpecialBlockStateGen {
 
     @Override
     protected Property<?>[] getIgnoredProperties() {
-        return new Property<?>[] { FuelTankBlock.LIGHT_LEVEL };
+        return new Property<?>[]{FuelTankBlock.LIGHT_LEVEL};
     }
 
     @Override
@@ -72,13 +73,13 @@ public class FuelTankGenerator extends SpecialBlockStateGen {
 
         if (!prefix.isEmpty())
             return prov.models()
-                    .withExistingParent(prefix + modelName, prov.modLoc("block/fuel_tank/block_" + modelName))
-                    .texture("0", prov.modLoc("block/" + prefix + "casing"))
-                    .texture("1", prov.modLoc("block/" + prefix + "fuel_tank"))
-                    .texture("3", prov.modLoc("block/" + prefix + "fuel_tank_window"))
-                    .texture("4", prov.modLoc("block/" + prefix + "casing"))
-                    .texture("5", prov.modLoc("block/" + prefix + "fuel_tank_window_single"))
-                    .texture("particle", prov.modLoc("block/" + prefix + "fuel_tank"));
+                .withExistingParent(prefix + modelName, prov.modLoc("block/fuel_tank/block_" + modelName))
+                .texture("0", prov.modLoc("block/" + prefix + "casing"))
+                .texture("1", prov.modLoc("block/" + prefix + "fuel_tank"))
+                .texture("3", prov.modLoc("block/" + prefix + "fuel_tank_window"))
+                .texture("4", prov.modLoc("block/" + prefix + "casing"))
+                .texture("5", prov.modLoc("block/" + prefix + "fuel_tank_window_single"))
+                .texture("particle", prov.modLoc("block/" + prefix + "fuel_tank"));
 
         return AssetLookup.partialBaseModel(ctx, prov, modelName);
     }

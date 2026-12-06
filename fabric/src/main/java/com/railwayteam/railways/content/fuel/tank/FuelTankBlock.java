@@ -27,6 +27,7 @@ import com.simibubi.create.foundation.advancement.AdvancementBehaviour;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.blockEntity.ComparatorUtil;
 import com.simibubi.create.foundation.fluid.FluidHelper;
+
 import io.github.fabricators_of_create.porting_lib.block.CustomSoundTypeBlock;
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import io.github.fabricators_of_create.porting_lib.transfer.TransferUtil;
@@ -69,6 +70,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
 import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Consumer;
@@ -90,9 +92,9 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
     public FuelTankBlock(Properties properties) {
         super(setLightFunction(properties));
         registerDefaultState(defaultBlockState().setValue(TOP, true)
-                .setValue(BOTTOM, true)
-                .setValue(SHAPE, Shape.WINDOW)
-                .setValue(LIGHT_LEVEL, 0));
+            .setValue(BOTTOM, true)
+            .setValue(SHAPE, Shape.WINDOW)
+            .setValue(LIGHT_LEVEL, 0));
     }
 
     private static Properties setLightFunction(Properties properties) {
@@ -112,8 +114,8 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
             return;
         // fabric: see comment in FuelTankItem
         Consumer<FuelTankBlockEntity> consumer = FuelTankItem.IS_PLACING_NBT
-                ? FuelTankBlockEntity::queueConnectivityUpdate
-                : FuelTankBlockEntity::updateConnectivity;
+            ? FuelTankBlockEntity::queueConnectivityUpdate
+            : FuelTankBlockEntity::updateConnectivity;
         withBlockEntityDo(world, pos, consumer);
     }
 
@@ -179,7 +181,7 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
 
         if (exchange == null) {
             if (GenericItemEmptying.canItemBeEmptied(world, heldItem)
-                    || GenericItemFilling.canItemBeFilled(world, heldItem))
+                || GenericItemFilling.canItemBeFilled(world, heldItem))
                 return InteractionResult.SUCCESS;
             return InteractionResult.PASS;
         }
@@ -191,20 +193,20 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
         if (exchange == FluidHelper.FluidExchange.ITEM_TO_TANK) {
             Fluid fluid = fluidInTank.getFluid();
             fluidState = fluid.defaultFluidState()
-                    .createLegacyBlock();
+                .createLegacyBlock();
             soundevent = FluidVariantAttributes.getEmptySound(FluidVariant.of(fluid));
         }
 
         if (exchange == FluidHelper.FluidExchange.TANK_TO_ITEM) {
             Fluid fluid = prevFluidInTank.getFluid();
             fluidState = fluid.defaultFluidState()
-                    .createLegacyBlock();
+                .createLegacyBlock();
             soundevent = FluidVariantAttributes.getFillSound(FluidVariant.of(fluid));
         }
 
         if (soundevent != null && !onClient) {
             float pitch = Mth
-                    .clamp(1 - (1f * fluidInTank.getAmount() / (FuelTankBlockEntity.getCapacityMultiplier() * 16)), 0, 1);
+                .clamp(1 - (1f * fluidInTank.getAmount() / (FuelTankBlockEntity.getCapacityMultiplier() * 16)), 0, 1);
             pitch /= 1.5f;
             pitch += .5f;
             pitch += (world.random.nextFloat() - .5f) / 4f;
@@ -216,7 +218,7 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
             if (controllerBE != null) {
                 if (onClient) {
                     BlockParticleOption blockParticleData =
-                            new BlockParticleOption(ParticleTypes.BLOCK, fluidState);
+                        new BlockParticleOption(ParticleTypes.BLOCK, fluidState);
                     float level = (float) fluidInTank.getAmount() / TransferUtil.firstCapacity(fluidTank);
 
                     boolean reversed = FluidVariantAttributes.isLighterThanAir(fluidInTank.getType());
@@ -225,10 +227,10 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
 
                     Vec3 vec = ray.getLocation();
                     vec = new Vec3(vec.x, controllerBE.getBlockPos()
-                            .getY() + level * (controllerBE.height - .5f) + .25f, vec.z);
+                        .getY() + level * (controllerBE.height - .5f) + .25f, vec.z);
                     Vec3 motion = player.position()
-                            .subtract(vec)
-                            .scale(1 / 20f);
+                        .subtract(vec)
+                        .scale(1 / 20f);
                     vec = vec.add(motion);
                     world.addParticle(blockParticleData, vec.x, vec.y, vec.z, motion.x, motion.y, motion.z);
                     return InteractionResult.SUCCESS;
@@ -309,14 +311,14 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
 
     // Tanks are less noisy when placed in batch
     public static final SoundType SILENCED_METAL =
-            new SoundType(0.1F, 1.5F, SoundEvents.METAL_BREAK, SoundEvents.METAL_STEP,
-                    SoundEvents.METAL_PLACE, SoundEvents.METAL_HIT, SoundEvents.METAL_FALL);
+        new SoundType(0.1F, 1.5F, SoundEvents.METAL_BREAK, SoundEvents.METAL_STEP,
+            SoundEvents.METAL_PLACE, SoundEvents.METAL_HIT, SoundEvents.METAL_FALL);
 
     @Override
     public SoundType getSoundType(BlockState state, LevelReader world, BlockPos pos, Entity entity) {
         SoundType soundType = getSoundType(state);
         if (entity != null && entity.getCustomData()
-                .getBoolean("SilenceTankSound"))
+            .getBoolean("SilenceTankSound"))
             return SILENCED_METAL;
         return soundType;
     }
@@ -331,7 +333,7 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
     @SuppressWarnings("deprecation")
     public int getAnalogOutputSignal(@NotNull BlockState blockState, @NotNull Level worldIn, @NotNull BlockPos pos) {
         return getBlockEntityOptional(worldIn, pos).map(FuelTankBlockEntity::getControllerBE)
-                .map(be -> ComparatorUtil.fractionToRedstoneLevel(be.getFillState()))
-                .orElse(0);
+            .map(be -> ComparatorUtil.fractionToRedstoneLevel(be.getFillState()))
+            .orElse(0);
     }
 }

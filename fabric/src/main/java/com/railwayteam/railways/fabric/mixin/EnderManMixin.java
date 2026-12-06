@@ -20,9 +20,11 @@ package com.railwayteam.railways.fabric.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.registry.CRItems;
+
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -30,17 +32,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EnderMan.class)
 public class EnderManMixin {
-	@Inject(
-			method = "isLookingAtMe",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"
-			),
-			cancellable = true
-	)
-	private void railways$conductorCapsPreventAnger(Player player, CallbackInfoReturnable<Boolean> cir,
-													@Local ItemStack helmet) {
-		if (helmet.is(CRItems.CONDUCTOR_CAPS))
-			cir.setReturnValue(false);
-	}
+    @Inject(
+        method = "isLookingAtMe",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"
+        ),
+        cancellable = true
+    )
+    private void railways$conductorCapsPreventAnger(Player player, CallbackInfoReturnable<Boolean> cir,
+                                                    @Local ItemStack helmet) {
+        if (helmet.is(CRItems.CONDUCTOR_CAPS))
+            cir.setReturnValue(false);
+    }
 }

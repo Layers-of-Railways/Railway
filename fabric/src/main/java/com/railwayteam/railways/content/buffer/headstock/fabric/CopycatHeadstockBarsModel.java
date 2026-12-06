@@ -19,6 +19,7 @@
 package com.railwayteam.railways.content.buffer.headstock.fabric;
 
 import com.simibubi.create.content.decoration.copycat.CopycatModel;
+
 import net.createmod.catnip.render.SpriteShiftEntry;
 import net.fabricmc.fabric.api.renderer.v1.model.FabricBakedModel;
 import net.fabricmc.fabric.api.renderer.v1.model.SpriteFinder;

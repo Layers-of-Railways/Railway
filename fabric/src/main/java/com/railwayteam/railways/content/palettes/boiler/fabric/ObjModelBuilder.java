@@ -2,6 +2,7 @@ package com.railwayteam.railways.content.palettes.boiler.fabric;
 
 import com.google.common.base.Preconditions;
 import com.google.gson.JsonObject;
+
 import io.github.fabricators_of_create.porting_lib.data.ExistingFileHelper;
 import io.github.fabricators_of_create.porting_lib.models.generators.CustomLoaderBuilder;
 import io.github.fabricators_of_create.porting_lib.models.generators.ModelBuilder;
@@ -32,7 +33,7 @@ public class ObjModelBuilder<T extends ModelBuilder<T>> extends CustomLoaderBuil
     public ObjModelBuilder<T> modelLocation(ResourceLocation modelLocation) {
         Preconditions.checkNotNull(modelLocation, "modelLocation must not be null");
         Preconditions.checkArgument(existingFileHelper.exists(modelLocation, PackType.CLIENT_RESOURCES),
-                "OBJ Model %s does not exist in any known resource pack", modelLocation);
+            "OBJ Model %s does not exist in any known resource pack", modelLocation);
         this.modelLocation = modelLocation;
         return this;
     }
@@ -60,7 +61,7 @@ public class ObjModelBuilder<T extends ModelBuilder<T>> extends CustomLoaderBuil
     public ObjModelBuilder<T> overrideMaterialLibrary(ResourceLocation mtlOverride) {
         Preconditions.checkNotNull(mtlOverride, "mtlOverride must not be null");
         Preconditions.checkArgument(existingFileHelper.exists(mtlOverride, PackType.CLIENT_RESOURCES),
-                "OBJ Model %s does not exist in any known resource pack", mtlOverride);
+            "OBJ Model %s does not exist in any known resource pack", mtlOverride);
         this.mtlOverride = mtlOverride;
         return this;
     }

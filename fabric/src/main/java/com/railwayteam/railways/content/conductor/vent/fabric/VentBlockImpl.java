@@ -19,6 +19,7 @@
 package com.railwayteam.railways.content.conductor.vent.fabric;
 
 import com.railwayteam.railways.content.conductor.vent.VentBlock;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;

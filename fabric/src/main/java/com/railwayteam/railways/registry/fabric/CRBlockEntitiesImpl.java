@@ -31,17 +31,18 @@ public class CRBlockEntitiesImpl {
     private static final CreateRegistrate REGISTRATE = Railways.registrate();
 
     public static final BlockEntityEntry<FuelTankBlockEntity> FUEL_TANK = REGISTRATE
-            .blockEntity("fuel_tank", FuelTankBlockEntity::new)
-            .validBlocks(CRBlocksImpl.FUEL_TANK)
-            .renderer(() -> FuelTankRenderer::new)
-            .register();
+        .blockEntity("fuel_tank", FuelTankBlockEntity::new)
+        .validBlocks(CRBlocksImpl.FUEL_TANK)
+        .renderer(() -> FuelTankRenderer::new)
+        .register();
 
     public static final BlockEntityEntry<PortableFuelInterfaceBlockEntity> PORTABLE_FUEL_INTERFACE = REGISTRATE
-            .blockEntity("portable_fuel_interface", PortableFuelInterfaceBlockEntity::new)
-            .visual(() -> PSIVisual::new)
-            .validBlocks(CRBlocksImpl.PORTABLE_FUEL_INTERFACE)
-            .renderer(() -> PortableStorageInterfaceRenderer::new)
-            .register();
+        .blockEntity("portable_fuel_interface", PortableFuelInterfaceBlockEntity::new)
+        .visual(() -> PSIVisual::new)
+        .validBlocks(CRBlocksImpl.PORTABLE_FUEL_INTERFACE)
+        .renderer(() -> PortableStorageInterfaceRenderer::new)
+        .register();
 
-    public static void init() {}
+    public static void init() {
+    }
 }

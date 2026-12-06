@@ -20,6 +20,7 @@ package com.railwayteam.railways.multiloader.fabric;
 
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
+
 import io.github.fabricators_of_create.porting_lib.command.EnumArgument;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.minecraft.world.item.Item;

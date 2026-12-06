@@ -19,6 +19,7 @@
 package com.railwayteam.railways.multiloader.fluid.fabric;
 
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
+
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 
 @ImplClass

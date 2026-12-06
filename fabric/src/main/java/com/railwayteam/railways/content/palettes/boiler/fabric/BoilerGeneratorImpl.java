@@ -8,10 +8,12 @@ import com.railwayteam.railways.registry.CRPalettes.Wrapping;
 import com.railwayteam.railways.util.TextUtils;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+
 import io.github.fabricators_of_create.porting_lib.models.generators.ModelFile;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,7 +36,7 @@ public class BoilerGeneratorImpl extends BoilerGenerator {
         return prov.models().withExistingParent("block/palettes/" + TextUtils.prefixToFolder(ctx.getName(), colorName) + "_" + style.getSerializedName() + "_" + axis.getName() + (raised ? "_raised" : ""), prov.modLoc("block/palettes/boiler/boiler"))
             .customLoader(ObjModelBuilder::begin)
             .flipV(true)
-            .modelLocation(prov.modLoc("models/block/palettes/boiler/boiler_"+axis.getName()+(raised ? "_raised" : "")+".obj"))
+            .modelLocation(prov.modLoc("models/block/palettes/boiler/boiler_" + axis.getName() + (raised ? "_raised" : "") + ".obj"))
             .end()
             .texture("front", prov.modLoc("block/palettes/" + colorName + "/" + style.getTexture()))
             .texture("sides", prov.modLoc("block/palettes/" + colorName + "/" + (wrapping != null ? wrapping.prefix("wrapped_boiler_side") : "boiler_side")))

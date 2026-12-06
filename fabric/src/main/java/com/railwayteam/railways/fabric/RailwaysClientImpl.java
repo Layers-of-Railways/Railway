@@ -23,6 +23,7 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.RailwaysClient;
 import com.railwayteam.railways.content.conductor.fabric.ConductorCapItemRenderer;
 import com.railwayteam.railways.fabric.events.ClientEventsFabric;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
@@ -39,27 +40,27 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class RailwaysClientImpl implements ClientModInitializer {
-	@Override
-	public void onInitializeClient() {
-		RailwaysClient.init();
-		ClientEventsFabric.init();
-		ConductorCapItemRenderer.register();
-	}
+    @Override
+    public void onInitializeClient() {
+        RailwaysClient.init();
+        ClientEventsFabric.init();
+        ConductorCapItemRenderer.register();
+    }
 
-	@SuppressWarnings({"unchecked", "rawtypes"}) // jank!
-	public static void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> consumer) {
-		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-			CommandDispatcher<SharedSuggestionProvider> casted = (CommandDispatcher) dispatcher;
-			consumer.accept(casted);
-		});
-	}
+    @SuppressWarnings({"unchecked", "rawtypes"}) // jank!
+    public static void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> consumer) {
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            CommandDispatcher<SharedSuggestionProvider> casted = (CommandDispatcher) dispatcher;
+            consumer.accept(casted);
+        });
+    }
 
-	public static void registerModelLayer(ModelLayerLocation layer, Supplier<LayerDefinition> definition) {
-		EntityModelLayerRegistry.registerModelLayer(layer, definition::get);
-	}
+    public static void registerModelLayer(ModelLayerLocation layer, Supplier<LayerDefinition> definition) {
+        EntityModelLayerRegistry.registerModelLayer(layer, definition::get);
+    }
 
-	public static void registerBuiltinPack(String id, String name) {
-		ModContainer mod = FabricLoader.getInstance().getModContainer(Railways.MOD_ID).orElseThrow();
-		ResourceManagerHelper.registerBuiltinResourcePack(Railways.asResource(id), mod, Component.literal(name), ResourcePackActivationType.NORMAL);
-	}
+    public static void registerBuiltinPack(String id, String name) {
+        ModContainer mod = FabricLoader.getInstance().getModContainer(Railways.MOD_ID).orElseThrow();
+        ResourceManagerHelper.registerBuiltinResourcePack(Railways.asResource(id), mod, Component.literal(name), ResourcePackActivationType.NORMAL);
+    }
 }

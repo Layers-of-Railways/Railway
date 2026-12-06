@@ -20,9 +20,11 @@ package com.railwayteam.railways.fabric.mixin.self;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.reload.ClientResourceReloadListener;
+
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 

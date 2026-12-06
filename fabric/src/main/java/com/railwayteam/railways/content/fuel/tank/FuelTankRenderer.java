@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.fuel.tank;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
+
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import io.github.fabricators_of_create.porting_lib.transfer.fluid.FluidTank;
 import net.createmod.catnip.animation.LerpedFloat;
@@ -30,7 +31,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.Mth;
 
 public class FuelTankRenderer extends SafeBlockEntityRenderer<FuelTankBlockEntity> {
-    public FuelTankRenderer(BlockEntityRendererProvider.Context context) {}
+    public FuelTankRenderer(BlockEntityRendererProvider.Context context) {
+    }
 
     @Override
     protected void renderSafe(FuelTankBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer,

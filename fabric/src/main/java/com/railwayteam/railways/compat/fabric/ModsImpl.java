@@ -19,6 +19,7 @@
 package com.railwayteam.railways.compat.fabric;
 
 import net.fabricmc.loader.api.FabricLoader;
+
 import org.jetbrains.annotations.Nullable;
 
 public class ModsImpl {

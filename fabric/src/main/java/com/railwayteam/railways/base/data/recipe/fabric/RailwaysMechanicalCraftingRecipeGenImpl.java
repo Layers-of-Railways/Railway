@@ -19,6 +19,7 @@
 package com.railwayteam.railways.base.data.recipe.fabric;
 
 import com.railwayteam.railways.base.data.recipe.RailwaysMechanicalCraftingRecipeGen;
+
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.data.PackOutput;

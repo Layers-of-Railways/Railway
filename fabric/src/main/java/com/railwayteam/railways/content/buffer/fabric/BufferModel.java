@@ -23,6 +23,7 @@ import com.railwayteam.railways.content.buffer.IDyedBuffer;
 import com.railwayteam.railways.content.buffer.IMaterialAdaptingBuffer;
 import com.railwayteam.railways.content.buffer.TrackBufferBlock;
 import com.simibubi.create.foundation.model.BakedModelHelper;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.renderer.v1.model.ForwardingBakedModel;
@@ -44,11 +45,13 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
+
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3f;
 import org.joml.Vector3f;
 
 import javax.annotation.ParametersAreNonnullByDefault;
+
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
@@ -62,7 +65,7 @@ import static com.railwayteam.railways.content.buffer.BufferModelUtils.getSwappe
 public class BufferModel extends ForwardingBakedModel {
 
     public BufferModel(BakedModel wrapped) {
-        this.wrapped  = wrapped;
+        this.wrapped = wrapped;
     }
 
     private static final Matrix3f diagonalTransform = getDiagonalRotationMatrix();
@@ -77,19 +80,19 @@ public class BufferModel extends ForwardingBakedModel {
             quad.pos(i, vertexPos);
             quad.normal(i, faceNormal);
         }
-        
+
         return true;
     };
 
     @Override
     public void emitBlockQuads(BlockAndTintGetter blockView, BlockState state, BlockPos pos, Supplier<RandomSource> randomSupplier, RenderContext context) {
         boolean isDiagonal = false;
-        
+
         if (state.getBlock() instanceof TrackBufferBlock)
             isDiagonal = state.getValue(TrackBufferBlock.DIAGONAL);
-        
+
         if (isDiagonal) context.pushTransform(diagonalTransformer);
-        
+
         UnaryOperator<TextureAtlasSprite> materialSwapper = null;
         UnaryOperator<TextureAtlasSprite> colorSwapper = null;
 

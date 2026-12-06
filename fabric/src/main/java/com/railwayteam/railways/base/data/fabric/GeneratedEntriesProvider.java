@@ -20,10 +20,12 @@ package com.railwayteam.railways.base.data.fabric;
 
 import com.railwayteam.railways.registry.CRPotatoProjectileTypes;
 import com.simibubi.create.api.registry.CreateRegistries;
+
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
+
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;

@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.palettes.painting.fabric;
 
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.palettes.painting.EmptyPaintPitcherItem;
+
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.minecraft.world.item.Item;
 

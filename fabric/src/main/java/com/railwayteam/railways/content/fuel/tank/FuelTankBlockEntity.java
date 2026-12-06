@@ -26,6 +26,7 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 import com.simibubi.create.infrastructure.config.AllConfigs;
+
 import io.github.fabricators_of_create.porting_lib.block.CustomRenderBoundingBoxBlockEntity;
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import io.github.fabricators_of_create.porting_lib.transfer.TransferUtil;
@@ -50,6 +51,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 import javax.annotation.Nullable;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -137,7 +139,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
     @Override
     public boolean isController() {
         return controller == null || worldPosition.getX() == controller.getX()
-                && worldPosition.getY() == controller.getY() && worldPosition.getZ() == controller.getZ();
+            && worldPosition.getY() == controller.getY() && worldPosition.getZ() == controller.getZ();
     }
 
     @Override
@@ -174,7 +176,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
                     if (tankAt == null)
                         continue;
                     level.updateNeighbourForOutputSignal(pos, tankAt.getBlockState()
-                            .getBlock());
+                        .getBlock());
                     if (tankAt.luminosity == actualLuminosity)
                         continue;
                     tankAt.setLuminosity(actualLuminosity);
@@ -190,7 +192,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
         if (isVirtual()) {
             if (fluidLevel == null)
                 fluidLevel = LerpedFloat.linear()
-                        .startWithValue(getFillState());
+                    .startWithValue(getFillState());
             fluidLevel.chase(getFillState(), .5f, LerpedFloat.Chaser.EXP);
         }
     }
@@ -309,7 +311,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
                         // SIZE 2: Every tank has a corner window
                         if (width == 2)
                             shape = xOffset == 0 ? zOffset == 0 ? FuelTankBlock.Shape.WINDOW_NW : FuelTankBlock.Shape.WINDOW_SW
-                                    : zOffset == 0 ? FuelTankBlock.Shape.WINDOW_NE : FuelTankBlock.Shape.WINDOW_SE;
+                                : zOffset == 0 ? FuelTankBlock.Shape.WINDOW_NE : FuelTankBlock.Shape.WINDOW_SE;
                         // SIZE 3: Tanks in the center have a window
                         if (width == 3 && abs(abs(xOffset) - abs(zOffset)) == 1)
                             shape = FuelTankBlock.Shape.WINDOW;
@@ -320,8 +322,8 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
                     if (be instanceof FuelTankBlockEntity tankAt)
                         tankAt.updateStateLuminosity();
                     level.getChunkSource()
-                            .getLightEngine()
-                            .checkBlock(pos);
+                        .getLightEngine()
+                        .checkBlock(pos);
                 }
             }
         }
@@ -345,7 +347,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
     private FluidTank handlerForCapability() {
         return isController() ? tankInventory :
-                getControllerBE() != null ? getControllerBE().handlerForCapability() : new FluidTank(0);
+            getControllerBE() != null ? getControllerBE().handlerForCapability() : new FluidTank(0);
     }
 
     @Override
@@ -367,7 +369,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
         if (controllerBE == null)
             return false;
         return containedFluidTooltip(tooltip, isPlayerSneaking,
-                controllerBE.getFluidStorage(null));
+            controllerBE.getFluidStorage(null));
     }
 
     @Override
@@ -405,10 +407,10 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
         if (compound.contains("ForceFluidLevel") || fluidLevel == null)
             fluidLevel = LerpedFloat.linear()
-                    .startWithValue(getFillState());
+                .startWithValue(getFillState());
 
         updateCapability = true;
-        
+
         if (!clientPacket)
             return;
 
@@ -424,13 +426,13 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
             float fillState = getFillState();
             if (compound.contains("ForceFluidLevel") || fluidLevel == null)
                 fluidLevel = LerpedFloat.linear()
-                        .startWithValue(fillState);
+                    .startWithValue(fillState);
             fluidLevel.chase(fillState, 0.5f, LerpedFloat.Chaser.EXP);
         }
         if (luminosity != prevLum && level != null && hasLevel())
             level.getChunkSource()
-                    .getLightEngine()
-                    .checkBlock(worldPosition);
+                .getLightEngine()
+                .checkBlock(worldPosition);
 
         if (compound.contains("LazySync"))
             fluidLevel.chase(fluidLevel.getChaseTarget(), 0.125f, LerpedFloat.Chaser.EXP);
@@ -472,7 +474,8 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
     }
 
     @Override
-    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+    }
 
     public FluidTank getTankInventory() {
         return tankInventory;
@@ -607,7 +610,7 @@ public class FuelTankBlockEntity extends SmartBlockEntity implements IHaveGoggle
     @Override
     public FluidStack getFluid(int tank) {
         return tankInventory.getFluid()
-                .copy();
+            .copy();
     }
 
     @Nullable
