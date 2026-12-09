@@ -1,5 +1,5 @@
 accessWidener   v2  named
-extendable method net/minecraft/world/entity/vehicle/AbstractMinecart getDropItem ()Lnet/minecraft/world/item/Item;
+extendable method net/minecraft/world/entity/vehicle/VehicleEntity getDropItem ()Lnet/minecraft/world/item/Item;
 accessible class net/minecraft/client/multiplayer/ClientChunkCache$Storage
 accessible field net/minecraft/client/multiplayer/ClientChunkCache$Storage viewCenterX I
 accessible field net/minecraft/client/multiplayer/ClientChunkCache$Storage viewCenterZ I
