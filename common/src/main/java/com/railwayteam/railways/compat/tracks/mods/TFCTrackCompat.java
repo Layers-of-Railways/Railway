@@ -38,8 +38,8 @@ public class TFCTrackCompat extends GenericTrackCompat {
     @Override
     protected Ingredient getIngredientForRail() {
         return Ingredient.fromValues(Stream.of(
-            AccessorIngredient$TagValue.railways$create(TagKey.create(Registries.ITEM, new ResourceLocation("forge", "rods/wrought_iron"))),
-            AccessorIngredient$TagValue.railways$create(TagKey.create(Registries.ITEM, new ResourceLocation("forge", "rods/zinc")))
+            AccessorIngredient$TagValue.railways$create(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "rods/wrought_iron"))),
+            AccessorIngredient$TagValue.railways$create(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "rods/zinc")))
         ));
     }
 

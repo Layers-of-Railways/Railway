@@ -113,7 +113,7 @@ public abstract class RailwaysRecipeProvider extends RecipeProvider {
         }
 
         public static TagKey<Item> fence() {
-            return TagKey.create(Registries.ITEM, new ResourceLocation("minecraft:fences"));
+            return TagKey.create(Registries.ITEM, ResourceLocation.withDefaultNamespace("fences"));
         }
 
         public static ItemLike campfire() {
