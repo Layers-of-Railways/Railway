@@ -18,89 +18,30 @@
 
 package com.railwayteam.railways.config;
 
-import java.io.FileReader;
-import java.io.IOException;
-import java.io.Reader;
-import java.nio.file.Path;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 
 import org.apache.commons.lang3.NotImplementedException;
-import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.ApiStatus;
 
-import com.electronwill.nightconfig.core.CommentedConfig;
-import com.electronwill.nightconfig.core.io.ParsingException;
-import com.electronwill.nightconfig.toml.TomlParser;
-import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.util.Utils;
-
-import net.createmod.catnip.config.ConfigBase;
-
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.config.ModConfig;
+import dev.architectury.injectables.annotations.ExpectPlatform;
 
 @SuppressWarnings("unused")
 public class CRConfigs {
-
-    @ApiStatus.Internal
-    public static final Map<ModConfig.Type, ConfigBase> CONFIGS = new EnumMap<>(ModConfig.Type.class);
-
-    private static CClient client;
-    private static CCommon common;
-    private static CServer server;
-
+    @ExpectPlatform
     public static CClient client() {
-        return client;
+        throw new AssertionError();
     }
 
+    @ExpectPlatform
     public static CCommon common() {
-        return common;
+        throw new AssertionError();
     }
 
+    @ExpectPlatform
     public static CServer server() {
-        return server;
-    }
-
-    public static ConfigBase byType(ModConfig.Type type) {
-        return CONFIGS.get(type);
-    }
-
-    private static <T extends ConfigBase> T register(Supplier<T> factory, ModConfig.Type side) {
-        Pair<T, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(builder -> {
-            T config = factory.get();
-            config.registerAll(builder);
-            return config;
-        });
-
-        T config = specPair.getLeft();
-        config.specification = specPair.getRight();
-        CONFIGS.put(side, config);
-        return config;
-    }
-
-    @ApiStatus.Internal
-    public static void registerCommon() {
-        client = register(CClient::new, ModConfig.Type.CLIENT);
-        common = register(CCommon::new, ModConfig.Type.COMMON);
-        server = register(CServer::new, ModConfig.Type.SERVER);
-    }
-
-    public static void onLoad(ModConfig modConfig) {
-        for (ConfigBase config : CONFIGS.values())
-            if (config.specification == modConfig
-                .getSpec())
-                config.onLoad();
-    }
-
-    public static void onReload(ModConfig modConfig) {
-        for (ConfigBase config : CONFIGS.values())
-            if (config.specification == modConfig
-                .getSpec())
-                config.onReload();
+        throw new AssertionError();
     }
 
     public static String migrateClient(String contents) {
@@ -222,48 +163,13 @@ public class CRConfigs {
         return root.write();
     }
 
-    private static void preloadValues() {
-        Path configDir = Utils.configDir();
-        Path commonConfig = configDir.resolve(Railways.MOD_ID + "-common.toml");
-        try (Reader reader = new FileReader(commonConfig.toFile())) {
-            CommentedConfig config = new TomlParser().parse(reader);
-            cachedDisableDatafixer = config.<Boolean>getRaw("disableDatafixer");
-            cachedRegisterMissingTracks = config.<Boolean>getRaw("registerMissingTracks");
-        } catch (IOException | ParsingException e) {
-            cachedDisableDatafixer = null;
-            cachedRegisterMissingTracks = null;
-        }
-
-        if (cachedDisableDatafixer == null)
-            cachedDisableDatafixer = false;
-
-        if (cachedRegisterMissingTracks == null)
-            cachedRegisterMissingTracks = false;
-    }
-
-
-    private static Boolean cachedDisableDatafixer;
-    private static Boolean cachedRegisterMissingTracks;
-
+    @ExpectPlatform
     public static boolean getDisableDatafixer() {
-        if (common != null)
-            return common.disableDatafixer.get();
-
-        if (cachedDisableDatafixer == null) {
-            preloadValues();
-        }
-
-        return cachedDisableDatafixer;
+        throw new AssertionError();
     }
 
+    @ExpectPlatform
     public static boolean getRegisterMissingTracks() {
-        if (common != null)
-            return common.registerMissingTracks.get();
-
-        if (cachedRegisterMissingTracks == null) {
-            preloadValues();
-        }
-
-        return cachedRegisterMissingTracks;
+        throw new AssertionError();
     }
 }

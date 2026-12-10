@@ -21,42 +21,40 @@ package com.railwayteam.railways.base.data.recipe;
 import static com.railwayteam.railways.compat.tracks.TrackCompatUtils.TRACK_COMPAT_MODS;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
-import java.util.stream.Stream;
-
-import org.jetbrains.annotations.NotNull;
 
 import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.mixin.AccessorIngredient$TagValue;
+import com.railwayteam.railways.base.data.recipe.RailwaysRecipeProvider.Ingredients;
 import com.railwayteam.railways.registry.CRItems;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.simibubi.create.AllTags;
+import com.simibubi.create.api.data.recipe.SequencedAssemblyRecipeGen;
 import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;
 import com.simibubi.create.content.kinetics.press.PressingRecipe;
 import com.simibubi.create.content.kinetics.saw.CuttingRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipeBuilder;
 import com.simibubi.create.content.trains.track.TrackMaterial;
-import com.simibubi.create.foundation.data.recipe.CommonMetal;
 
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
-public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
-    public RailwaysSequencedAssemblyRecipeGen(PackOutput output) {
-        super(output);
+public class RailwaysSequencedAssemblyRecipeGen extends SequencedAssemblyRecipeGen {
+    public RailwaysSequencedAssemblyRecipeGen(PackOutput output, CompletableFuture<Provider> registries) {
+        super(output, registries, Railways.MOD_ID);
     }
 
-    protected GeneratedRecipe create(String name, Function<RailwaysSequencedAssemblyRecipeBuilder, SequencedAssemblyRecipeBuilder> transform) {
+    protected GeneratedRecipe create$(String name, Function<RailwaysSequencedAssemblyRecipeBuilder, SequencedAssemblyRecipeBuilder> transform) {
         GeneratedRecipe generatedRecipe =
-            c -> transform.apply(new RailwaysSequencedAssemblyRecipeBuilder(Railways.asResource(name)))
+            c -> transform.apply(new RailwaysSequencedAssemblyRecipeBuilder(asResource(name)))
                 .build(c);
         all.add(generatedRecipe);
         return generatedRecipe;
@@ -85,6 +83,10 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
             trackMaterials.addAll(TrackMaterial.allFromMod(mod));
 
         for (TrackMaterial material : trackMaterials) {
+            String namespaceInfix = material.id.getNamespace().equals(Railways.MOD_ID)
+                ? ""
+                : material.id.getNamespace() + "_";
+
             if (material.railsIngredient.isEmpty() || material.sleeperIngredient.isEmpty()) {
                 if (material.trackType == CRTrackMaterials.CRTrackType.WIDE_GAUGE) {
                     TrackMaterial baseMaterial = CRTrackMaterials.getBaseFromWide(material);
@@ -97,9 +99,8 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
                         sleeperIngredient = baseMaterial.sleeperIngredient;
                     }
                     if (sleeperIngredient.isEmpty()) continue;
-                    TRACKS.put(material, create(
-                        "track_" + (material.id.getNamespace().equals(Railways.MOD_ID)
-                            ? "" : material.id.getNamespace() + "_") + material.resourceName(),
+                    TRACKS.put(material, create$(
+                        "track_" + namespaceInfix + material.resourceName(),
                         b -> b.conditionalMaterial(material).require(baseMaterial.getBlock())
                             .transitionTo(CRItems.ITEM_INCOMPLETE_TRACK.get(material).get())
                             .addOutput(material.getBlock(), 1)
@@ -122,7 +123,8 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
                     if (baseMaterial.railsIngredient.isEmpty()) continue;
 
                     Ingredient railsIngredient = baseMaterial.railsIngredient;
-                    if (railsIngredient.values.length == 2 && Arrays.stream(railsIngredient.values).allMatch((value) -> {
+                    // todo: check if this is still needed with 1.21.1 neoforge
+                    /*if (railsIngredient.values.length == 2 && Arrays.stream(railsIngredient.values).allMatch((value) -> {
                         return value instanceof Ingredient.TagValue tagValue
                             && (((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.IRON.nuggets)
                             || ((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.ZINC.nuggets));
@@ -130,12 +132,11 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
                         railsIngredient = Ingredient.fromValues(Stream.of(
                             AccessorIngredient$TagValue.railways$create(Ingredients.ironNugget()),
                             AccessorIngredient$TagValue.railways$create(Ingredients.zincNugget())));
-                    }
+                    }*/
 
                     Ingredient finalRailsIngredient = railsIngredient;
-                    TRACKS.put(material, create(
-                        "track_" + (material.id.getNamespace().equals(Railways.MOD_ID)
-                            ? "" : material.id.getNamespace() + "_") + material.resourceName(),
+                    TRACKS.put(material, create$(
+                        "track_" + namespaceInfix + material.resourceName(),
                         b -> b.conditionalMaterial(material).require(sleeperIngredient)
                             .transitionTo(CRItems.ITEM_INCOMPLETE_TRACK.get(material).get())
                             .addOutput(material.getBlock(), 1)
@@ -149,7 +150,8 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
             }
 
             Ingredient railsIngredient = material.railsIngredient;
-            if (railsIngredient.values.length == 2 && Arrays.stream(railsIngredient.values).allMatch((value) -> {
+            // todo: check if this is still needed with 1.21.1 neoforge
+            /*if (railsIngredient.values.length == 2 && Arrays.stream(railsIngredient.values).allMatch((value) -> {
                 return value instanceof Ingredient.TagValue tagValue
                     && (((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.ZINC.nuggets)
                     || ((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.IRON.nuggets));
@@ -157,13 +159,12 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
                 railsIngredient = Ingredient.fromValues(Stream.of(
                     AccessorIngredient$TagValue.railways$create(Ingredients.ironNugget()),
                     AccessorIngredient$TagValue.railways$create(Ingredients.zincNugget())));
-            }
+            }*/
 
             Ingredient finalRailsIngredient = railsIngredient;
 
-            TRACKS.put(material, create(
-                "track_" + (material.id.getNamespace().equals(Railways.MOD_ID)
-                    ? "" : material.id.getNamespace() + "_") + material.resourceName(),
+            TRACKS.put(material, create$(
+                "track_" + namespaceInfix + material.resourceName(),
                 b -> b.conditionalMaterial(material).require(material.sleeperIngredient)
                     .transitionTo(CRItems.ITEM_INCOMPLETE_TRACK.get(material).get())
                     .addOutput(material.getBlock(), 1)
@@ -191,10 +192,5 @@ public class RailwaysSequencedAssemblyRecipeGen extends RailwaysRecipeProvider {
             .addStep(DeployerApplicationRecipe::new, rb -> rb.require(Ingredients.ironSheet()))
             .addStep(PressingRecipe::new, rb -> rb)
         ));
-    }
-
-    @Override
-    public @NotNull String getName() {
-        return "Railways' Sequenced Assembly Recipes";
     }
 }

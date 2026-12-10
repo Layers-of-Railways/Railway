@@ -31,6 +31,7 @@ import com.railwayteam.railways.registry.CRTags.AllItemTags;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.data.TagGen;
+import com.simibubi.create.foundation.data.TagGen.CreateTagsProvider;
 import com.tterrag.registrate.providers.RegistrateTagsProvider;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
@@ -56,61 +57,65 @@ public class CRTagGen {
         }
     }
 
-    public static void generateBlockTags(RegistrateTagsProvider<Block> prov) {
-        prov.addTag(CRTags.AllBlockTags.SEMAPHORE_POLES.tag)
-            .add(AllBlocks.METAL_GIRDER.get(), AllBlocks.METAL_GIRDER_ENCASED_SHAFT.get())
-            .forceAddTag(BlockTags.FENCES);
+    public static void generateBlockTags(RegistrateTagsProvider<Block> provIn) {
+        CreateTagsProvider<Block> prov = new CreateTagsProvider<>(provIn, Block::builtInRegistryHolder);
 
-        prov.addTag(CRTags.AllBlockTags.TRACK_CASING_BLACKLIST.tag);
-        prov.addTag(AllBlockTags.TRACK_CASING_WHITELIST.tag)
+        prov.tag(CRTags.AllBlockTags.SEMAPHORE_POLES.tag)
+            .add(AllBlocks.METAL_GIRDER.get(), AllBlocks.METAL_GIRDER_ENCASED_SHAFT.get())
+            .addTag(BlockTags.FENCES); // TODO: check that this adds the literal tag rather than merging the contents
+
+        prov.tag(CRTags.AllBlockTags.TRACK_CASING_BLACKLIST.tag);
+        prov.tag(AllBlockTags.TRACK_CASING_WHITELIST.tag)
             .add(Blocks.SNOW)
             .add(Blocks.MOSS_CARPET);
 
-        CommonTags.COLORLESS_GLASS_B.generateCommon(prov);
+        CommonTags.COLORLESS_GLASS_B.generateCommon(provIn);
 
         for (CRTags.AllBlockTags tag : CRTags.AllBlockTags.values()) {
             if (tag.alwaysDatagen) {
-                tagAppender(prov, tag);
+                tagAppender(provIn, tag);
             }
         }
         for (TagKey<Block> tag : OPTIONAL_TAGS.keySet()) {
-            var appender = tagAppender(prov, tag);
+            var appender = tagAppender(provIn, tag);
             for (ResourceLocation loc : OPTIONAL_TAGS.get(tag))
                 appender.addOptional(loc);
         }
     }
 
-    public static void generateItemTags(RegistrateTagsProvider<Item> prov) {
-        CommonTags.DYES.values().forEach(tag -> tag.generateCommon(prov));
-        CommonTags.IRON_NUGGETS.generateCommon(prov);
-        CommonTags.ZINC_NUGGETS.generateCommon(prov);
-        CommonTags.BRASS_NUGGETS.generateCommon(prov);
-        CommonTags.COPPER_INGOTS.generateCommon(prov);
-        CommonTags.BRASS_INGOTS.generateCommon(prov);
-        CommonTags.IRON_INGOTS.generateCommon(prov);
-        CommonTags.COLORLESS_GLASS_I.generateCommon(prov);
-        CommonTags.STRING.generateCommon(prov)
-            .generateBoth(prov, tag -> tag.add(Items.STRING.builtInRegistryHolder().key()));
-        CommonTags.IRON_PLATES.generateCommon(prov);
-        CommonTags.BRASS_PLATES.generateCommon(prov);
-        CommonTags.WORKBENCH.generateCommon(prov)
-            .generateBoth(prov, tag -> tag.add(Items.CRAFTING_TABLE.builtInRegistryHolder().key()));
+    public static void generateItemTags(RegistrateTagsProvider<Item> provIn) {
+        CreateTagsProvider<Item> prov = new CreateTagsProvider<>(provIn, Item::builtInRegistryHolder);
 
-        prov.addTag(AllItemTags.NOT_TRAIN_FUEL.tag);
+        CommonTags.DYES.values().forEach(tag -> tag.generateCommon(provIn));
+        CommonTags.IRON_NUGGETS.generateCommon(provIn);
+        CommonTags.ZINC_NUGGETS.generateCommon(provIn);
+        CommonTags.BRASS_NUGGETS.generateCommon(provIn);
+        CommonTags.COPPER_INGOTS.generateCommon(provIn);
+        CommonTags.BRASS_INGOTS.generateCommon(provIn);
+        CommonTags.IRON_INGOTS.generateCommon(provIn);
+        CommonTags.COLORLESS_GLASS_I.generateCommon(provIn);
+        CommonTags.STRING.generateCommon(provIn)
+            .generateBoth(provIn, tag -> tag.add(Items.STRING.builtInRegistryHolder().key()));
+        CommonTags.IRON_PLATES.generateCommon(provIn);
+        CommonTags.BRASS_PLATES.generateCommon(provIn);
+        CommonTags.WORKBENCH.generateCommon(provIn)
+            .generateBoth(provIn, tag -> tag.add(Items.CRAFTING_TABLE.builtInRegistryHolder().key()));
 
-        prov.addTag(AllItemTags.BINDING_AGENTS.tag)
+        prov.tag(AllItemTags.NOT_TRAIN_FUEL.tag);
+
+        prov.tag(AllItemTags.BINDING_AGENTS.tag)
             .add(Items.CLAY_BALL);
 
-        prov.addTag(AllItemTags.PAINT_DRINK_BLOCKERS.tag)
+        prov.tag(AllItemTags.PAINT_DRINK_BLOCKERS.tag)
             .add(CRItems.PAINT_BRUSH.get())
             .add(AllItems.POTATO_CANNON.get());
 
-        prov.addTag(AllItemTags.PAINT_BRUSH_REPAIR_ITEMS.tag)
+        prov.tag(AllItemTags.PAINT_BRUSH_REPAIR_ITEMS.tag)
             .add(Items.FEATHER);
 
         for (AllItemTags tag : AllItemTags.values()) {
             if (tag.alwaysDatagen)
-                tagAppender(prov, tag);
+                tagAppender(provIn, tag);
         }
     }
 

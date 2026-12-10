@@ -31,7 +31,6 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.config.neoforge.CRConfigsImpl;
 import com.railwayteam.railways.content.fuel.tank.FuelTankBlock;
 import com.railwayteam.railways.multiloader.CommandRegistrar;
-import com.railwayteam.railways.multiloader.Env;
 import com.railwayteam.railways.registry.neoforge.CRBlockEntitiesImpl;
 import com.railwayteam.railways.registry.neoforge.CRBlocksImpl;
 import com.railwayteam.railways.registry.neoforge.CRCreativeModeTabsImpl;
@@ -48,30 +47,34 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 @Mod(Railways.MOD_ID)
-@Mod.EventBusSubscriber
+@EventBusSubscriber
 public class RailwaysImpl {
-    static IEventBus bus;
+    static IEventBus modEventBus;
 
-    public RailwaysImpl() {
+    public RailwaysImpl(IEventBus modEventBus, ModContainer modContainer) {
         restoreLoggers();
-        bus = FMLJavaModLoadingContext.get().getModEventBus();
-        CRCreativeModeTabsImpl.register(RailwaysImpl.bus);
+        RailwaysImpl.modEventBus = modEventBus;
+        CRCreativeModeTabsImpl.register(modEventBus);
         Railways.init();
-        CRConfigsImpl.register(ModLoadingContext.get());
-        CRParticleTypesParticleEntryImpl.register(bus);
-        //noinspection Convert2MethodRef
-        Env.CLIENT.runIfCurrent(() -> () -> RailwaysClientImpl.init());
 
-        bus.addListener(RailwaysImpl::onCommonSetup);
+        CRConfigsImpl.register(ModLoadingContext.get(), modContainer);
+
+        CRParticleTypesParticleEntryImpl.register(modEventBus);
+
+        modEventBus.addListener(RailwaysImpl::onCommonSetup);
+        modEventBus.addListener(EventPriority.HIGHEST, RailwaysDataNeoForge::gatherDataHighPriority);
+        modEventBus.addListener(EventPriority.LOWEST, RailwaysDataNeoForge::gatherData);
     }
 
     public static void onCommonSetup(final FMLCommonSetupEvent event) {
@@ -79,7 +82,7 @@ public class RailwaysImpl {
     }
 
     public static void finalizeRegistrate() {
-        Railways.registrate().registerEventListeners(bus);
+        Railways.registrate().registerEventListeners(modEventBus);
     }
 
     private static final Set<CommandRegistrar> commandRegistrars = new HashSet<>();
@@ -97,6 +100,11 @@ public class RailwaysImpl {
 
     private static void restoreLoggers() {
         if (Utils.isDevEnv()) {
+
+            if (Boolean.getBoolean("railways.dev.skipLoggerRestoration")) {
+                return;
+            }
+
             // restore our logging config, since forge likes to nuke it for fun
             for (String prop : new String[]{"log4j.configurationFile", "log4j2.configurationFile"}) {
                 String file = System.getProperty(prop);

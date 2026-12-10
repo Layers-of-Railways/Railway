@@ -33,8 +33,7 @@ import com.railwayteam.railways.Railways;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.advancements.CriterionTrigger;
-import net.minecraft.advancements.critereon.AbstractCriterionTriggerInstance;
-import net.minecraft.advancements.critereon.ContextAwarePredicate;
+import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
@@ -73,7 +72,6 @@ public abstract class CriterionTriggerBase<T extends CriterionTriggerBase.Instan
         this.listeners.remove(playerAdvancementsIn);
     }
 
-    @Override
     public ResourceLocation getId() {
         return id;
     }
@@ -85,8 +83,7 @@ public abstract class CriterionTriggerBase<T extends CriterionTriggerBase.Instan
             List<Listener<T>> list = new LinkedList<>();
 
             for (Listener<T> listener : playerListeners) {
-                if (listener.getTriggerInstance()
-                    .test(suppliers)) {
+                if (listener.trigger().test(suppliers)) {
                     list.add(listener);
                 }
             }
@@ -96,12 +93,7 @@ public abstract class CriterionTriggerBase<T extends CriterionTriggerBase.Instan
         }
     }
 
-    public abstract static class Instance extends AbstractCriterionTriggerInstance {
-
-        public Instance(ResourceLocation idIn, ContextAwarePredicate predicate) {
-            super(idIn, predicate);
-        }
-
+    public abstract static class Instance implements SimpleCriterionTrigger.SimpleInstance {
         protected abstract boolean test(@Nullable List<Supplier<Object>> suppliers);
     }
 

@@ -18,30 +18,88 @@
 
 package com.railwayteam.railways.config.neoforge;
 
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.file.Path;
+import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
-import com.railwayteam.railways.config.CRConfigs;
+import org.apache.commons.lang3.tuple.Pair;
+
+import com.electronwill.nightconfig.core.CommentedConfig;
+import com.electronwill.nightconfig.core.io.ParsingException;
+import com.electronwill.nightconfig.toml.TomlParser;
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.config.CClient;
+import com.railwayteam.railways.config.CCommon;
+import com.railwayteam.railways.config.CServer;
+import com.railwayteam.railways.util.Utils;
 
 import net.createmod.catnip.config.ConfigBase;
 
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber
 public class CRConfigsImpl {
-    public static void register(ModLoadingContext context) {
-        CRConfigs.registerCommon();
+    private static final Map<ModConfig.Type, ConfigBase> CONFIGS = new EnumMap<>(ModConfig.Type.class);
 
-        for (Map.Entry<ModConfig.Type, ConfigBase> pair : CRConfigs.CONFIGS.entrySet())
-            context.registerConfig(pair.getKey(), pair.getValue().specification);
+    private static CClient client;
+    private static CCommon common;
+    private static CServer server;
+
+    public static CClient client() {
+        return client;
+    }
+
+    public static CCommon common() {
+        return common;
+    }
+
+    public static CServer server() {
+        return server;
+    }
+
+    public static ConfigBase byType(ModConfig.Type type) {
+        return CONFIGS.get(type);
+    }
+
+    private static <T extends ConfigBase> T register(Supplier<T> factory, ModConfig.Type side) {
+        Pair<T, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(builder -> {
+            T config = factory.get();
+            config.registerAll(builder);
+            return config;
+        });
+
+        T config = specPair.getLeft();
+        config.specification = specPair.getRight();
+        CONFIGS.put(side, config);
+        return config;
+    }
+
+    private static void registerCommon() {
+        client = register(CClient::new, ModConfig.Type.CLIENT);
+        common = register(CCommon::new, ModConfig.Type.COMMON);
+        server = register(CServer::new, ModConfig.Type.SERVER);
+    }
+
+    public static void register(ModLoadingContext context, ModContainer container) {
+        registerCommon();
+
+        for (Map.Entry<ModConfig.Type, ConfigBase> pair : CONFIGS.entrySet())
+            container.registerConfig(pair.getKey(), pair.getValue().specification);
     }
 
     @SubscribeEvent
     public static void onLoad(ModConfigEvent.Loading event) {
-        for (ConfigBase config : CRConfigs.CONFIGS.values())
+        for (ConfigBase config : CONFIGS.values())
             if (config.specification == event.getConfig()
                 .getSpec())
                 config.onLoad();
@@ -49,9 +107,54 @@ public class CRConfigsImpl {
 
     @SubscribeEvent
     public static void onReload(ModConfigEvent.Reloading event) {
-        for (ConfigBase config : CRConfigs.CONFIGS.values())
+        for (ConfigBase config : CONFIGS.values())
             if (config.specification == event.getConfig()
                 .getSpec())
                 config.onReload();
+    }
+
+    private static void preloadValues() {
+        Path configDir = Utils.configDir();
+        Path commonConfig = configDir.resolve(Railways.MOD_ID + "-common.toml");
+        try (Reader reader = new FileReader(commonConfig.toFile())) {
+            CommentedConfig config = new TomlParser().parse(reader);
+            cachedDisableDatafixer = config.<Boolean>getRaw("disableDatafixer");
+            cachedRegisterMissingTracks = config.<Boolean>getRaw("registerMissingTracks");
+        } catch (IOException | ParsingException e) {
+            cachedDisableDatafixer = null;
+            cachedRegisterMissingTracks = null;
+        }
+
+        if (cachedDisableDatafixer == null)
+            cachedDisableDatafixer = false;
+
+        if (cachedRegisterMissingTracks == null)
+            cachedRegisterMissingTracks = false;
+    }
+
+
+    private static Boolean cachedDisableDatafixer;
+    private static Boolean cachedRegisterMissingTracks;
+
+    public static boolean getDisableDatafixer() {
+        if (common != null)
+            return common.disableDatafixer.get();
+
+        if (cachedDisableDatafixer == null) {
+            preloadValues();
+        }
+
+        return cachedDisableDatafixer;
+    }
+
+    public static boolean getRegisterMissingTracks() {
+        if (common != null)
+            return common.registerMissingTracks.get();
+
+        if (cachedRegisterMissingTracks == null) {
+            preloadValues();
+        }
+
+        return cachedRegisterMissingTracks;
     }
 }

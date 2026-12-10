@@ -17,7 +17,7 @@
  */
 
 package com.railwayteam.railways.mixin;
-
+/*
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -33,6 +33,8 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeSerializer;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
 
 import net.minecraft.resources.ResourceLocation;
+
+// this must be reinstated in some form when we REINTRODUCE FABRIC
 
 @Mixin(ProcessingRecipeSerializer.class)
 public class MixinProcessingRecipeSerializer<T extends ProcessingRecipe<?>> {
@@ -74,4 +76,4 @@ public class MixinProcessingRecipeSerializer<T extends ProcessingRecipe<?>> {
             FluidUtils.demangleFluidAmount(resultObject);
         }
     }
-}
+}*/

@@ -18,17 +18,11 @@
 
 package com.railwayteam.railways.base.data.recipe;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-
 import org.jetbrains.annotations.NotNull;
 
-import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.buffer.headstock.HeadstockStyle;
 import com.railwayteam.railways.content.buffer.single_deco.LinkPinBlock;
 import com.railwayteam.railways.content.palettes.PalettesColor;
-import com.railwayteam.railways.content.palettes.painting.PaintFluid;
 import com.railwayteam.railways.multiloader.CommonTags;
 import com.railwayteam.railways.multiloader.fluid.MultiloaderFluidStack;
 import com.railwayteam.railways.registry.CRBlocks;
@@ -37,13 +31,8 @@ import com.railwayteam.railways.registry.CRItems;
 import com.railwayteam.railways.registry.CRTags;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
-import com.simibubi.create.foundation.fluid.FluidIngredient;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
-import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -53,30 +42,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
-public abstract class RailwaysRecipeProvider extends RecipeProvider {
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-    protected final List<GeneratedRecipe> all = new ArrayList<>();
-
-    public RailwaysRecipeProvider(PackOutput pOutput) {
-        super(pOutput);
-    }
-
-
-    @Override
-    public void buildRecipes(@NotNull Consumer<FinishedRecipe> finishedRecipeConsumer) {
-        all.forEach(c -> c.register(finishedRecipeConsumer));
-        Railways.LOGGER.info(getName() + " registered " + all.size() + " recipe" + (all.size() == 1 ? "" : "s"));
-    }
-
-    protected GeneratedRecipe register(GeneratedRecipe recipe) {
-        all.add(recipe);
-        return recipe;
-    }
-
-    @FunctionalInterface
-    public interface GeneratedRecipe {
-        void register(Consumer<FinishedRecipe> consumer);
-    }
+public abstract class RailwaysRecipeProvider {
+    private RailwaysRecipeProvider() {}
 
     @SuppressWarnings("SameReturnValue")
     public static class Ingredients {
@@ -208,11 +177,12 @@ public abstract class RailwaysRecipeProvider extends RecipeProvider {
             return CRTags.AllItemTags.BINDING_AGENTS.tag;
         }
 
-        public static FluidIngredient palettesPaint(@NotNull PalettesColor color, long amount) {
+        public static SizedFluidIngredient palettesPaint(@NotNull PalettesColor color, long amount) {
             return MultiloaderFluidStack.create(
                 CRFluids.PAINT.get(),
-                amount,
-                PaintFluid.setColor(new CompoundTag(), color)
+                amount
+                // fixme: register paint fluids per-color
+                //PaintFluid.setColor(new CompoundTag(), color)
             ).asFluidIngredient();
         }
 

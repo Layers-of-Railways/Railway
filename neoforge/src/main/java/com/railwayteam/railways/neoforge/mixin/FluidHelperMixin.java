@@ -16,6 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+/*
 package com.railwayteam.railways.neoforge.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,6 +30,8 @@ import com.simibubi.create.foundation.fluid.FluidHelper;
 
 import net.minecraftforge.fluids.FluidStack;
 
+// this must be reinstated in some form when we REINTRODUCE FABRIC
+
 // mods like KubeJS bypass the ProcessingRecipeSerializer implementation, so this is a backup demangler
 @Mixin(FluidHelper.class)
 public class FluidHelperMixin {
@@ -37,3 +40,4 @@ public class FluidHelperMixin {
         FluidUtils.demangleFluidAmount(json);
     }
 }
+*/

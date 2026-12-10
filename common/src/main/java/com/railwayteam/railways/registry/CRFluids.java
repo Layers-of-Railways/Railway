@@ -26,6 +26,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 
 public class CRFluids {
+    // todo: per-color separate fluids
     public static final FluidEntry<VirtualFluid> PAINT = registerPaint();
 
     public static void register() {

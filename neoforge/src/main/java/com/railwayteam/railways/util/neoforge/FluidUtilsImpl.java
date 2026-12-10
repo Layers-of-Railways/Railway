@@ -24,12 +24,13 @@ import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.fuel.tank.FuelTankBlockEntity;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 @ImplClass
 public class FluidUtilsImpl {
@@ -46,7 +47,14 @@ public class FluidUtilsImpl {
         return fluidStack.getFluid();
     }
 
-    public static void addFluidOutput(ProcessingRecipeBuilder<ProcessingRecipe<?>> b, Fluid fluid, long amount, @Nullable CompoundTag nbt) {
-        b.output(new FluidStack(fluid, (int) amount, nbt));
+    public static <
+        P extends ProcessingRecipeParams,
+        R extends ProcessingRecipe<?, P>,
+        B extends ProcessingRecipeBuilder<P, R, B>
+        > void addFluidOutput(B b, Fluid fluid, long amount, @Nullable DataComponentPatch patch) {
+        FluidStack fluidStack = new FluidStack(fluid, (int) amount);
+        if (patch != null)
+            fluidStack.applyComponents(patch);
+        b.output(fluidStack);
     }
 }

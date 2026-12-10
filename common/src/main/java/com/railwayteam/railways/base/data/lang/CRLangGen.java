@@ -24,6 +24,7 @@ import java.util.function.BiConsumer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.ponder.CRPonderPlugin;
 import com.railwayteam.railways.registry.CRAdvancements;
 import com.railwayteam.railways.registry.CRPalettes;
 import com.railwayteam.railways.registry.CRTags;
@@ -39,10 +40,10 @@ public class CRLangGen {
         provideDefaultLang("interface", langConsumer);
         provideDefaultLang("tooltips", langConsumer);
         provideDefaultLang("commands", langConsumer);
+        providePonderLang(langConsumer);
         CRAdvancements.provideLang(langConsumer);
         CRTags.provideLangEntries(langConsumer);
         CRPalettes.provideLangEntries(langConsumer);
-        PonderIndex.getLangAccess().provideLang(Railways.MOD_ID, langConsumer);
     }
 
     private static void provideDefaultLang(String fileName, BiConsumer<String, String> consumer) {
@@ -57,5 +58,11 @@ public class CRLangGen {
             String value = entry.getValue().getAsString();
             consumer.accept(key, value);
         }
+    }
+
+    private static void providePonderLang(BiConsumer<String, String> consumer) {
+        PonderIndex.addPlugin(new CRPonderPlugin());
+
+        PonderIndex.getLangAccess().provideLang(Railways.MOD_ID, consumer);
     }
 }

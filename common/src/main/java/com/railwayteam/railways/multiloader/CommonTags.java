@@ -29,6 +29,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
+// fixme rework this for neoforge
 public class CommonTags {
     public static final List<CommonTag<Item>> ALL_ITEMS = new ArrayList<>();
     public static final List<CommonTag<Block>> ALL_BLOCKS = new ArrayList<>();

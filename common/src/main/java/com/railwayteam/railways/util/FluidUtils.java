@@ -24,9 +24,10 @@ import com.google.gson.JsonObject;
 import com.railwayteam.railways.multiloader.fluid.FluidUnits;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 
@@ -47,7 +48,11 @@ public class FluidUtils {
     }
 
     @ExpectPlatform
-    public static void addFluidOutput(ProcessingRecipeBuilder<ProcessingRecipe<?>> b, Fluid fluid, long amount, @Nullable CompoundTag nbt) {
+    public static <
+        P extends ProcessingRecipeParams,
+        R extends ProcessingRecipe<?, P>,
+        B extends ProcessingRecipeBuilder<P, R, B>
+        > void addFluidOutput(B b, Fluid fluid, long amount, @Nullable DataComponentPatch patch) {
         throw new AssertionError();
     }
 

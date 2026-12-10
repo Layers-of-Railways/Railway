@@ -24,8 +24,8 @@ import java.util.function.Function;
 import org.jetbrains.annotations.NotNull;
 
 import com.railwayteam.railways.base.EnumFilledList;
-import com.railwayteam.railways.base.data.recipe.RailwaysRecipeProvider.GeneratedRecipe;
 import com.railwayteam.railways.content.palettes.PalettesColor;
+import com.simibubi.create.api.data.recipe.BaseRecipeProvider.GeneratedRecipe;
 
 import net.minecraft.world.item.DyeColor;
 

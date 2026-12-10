@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -31,36 +32,38 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.RailwaysClient;
 import com.railwayteam.railways.registry.CRParticleTypes;
-import com.simibubi.create.foundation.pack.ModFilePackResources;
 
-import net.minecraft.SharedConstants;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
+import net.minecraft.server.packs.PathPackResources.PathResourcesSupplier;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.minecraft.world.flag.FeatureFlagSet;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterClientCommandsEvent;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-import net.minecraftforge.event.AddPackFindersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.forgespi.locating.IModFile;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforgespi.language.IModFileInfo;
+import net.neoforged.neoforgespi.locating.IModFile;
 
-@EventBusSubscriber(Dist.CLIENT)
+@Mod(value = Railways.MOD_ID, dist = Dist.CLIENT)
 public class RailwaysClientImpl {
-    public static void init() {
+    public RailwaysClientImpl() {
         RailwaysClient.init();
-        RailwaysImpl.bus.addListener(RailwaysClientImpl::onModelLayerRegistration);
-        RailwaysImpl.bus.addListener(RailwaysClientImpl::onBuiltinPackRegistration);
-        RailwaysImpl.bus.addListener((RegisterParticleProvidersEvent event) -> CRParticleTypes.registerFactories());
+        RailwaysImpl.modEventBus.addListener(RailwaysClientImpl::onModelLayerRegistration);
+        RailwaysImpl.modEventBus.addListener(RailwaysClientImpl::onBuiltinPackRegistration);
+        RailwaysImpl.modEventBus.addListener((RegisterParticleProvidersEvent event) -> CRParticleTypes.registerFactories());
     }
 
     // region -- Client Commands ---
@@ -111,20 +114,27 @@ public class RailwaysClientImpl {
     public static void onBuiltinPackRegistration(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.CLIENT_RESOURCES)
             return;
-        IModFile modFile = ModList.get().getModFileById(Railways.MOD_ID).getFile();
-
-        packs.forEach(pack -> event.addRepositorySource((consumer) -> consumer.accept(
-            Pack.create(Railways.asResource(pack.id).toString(),
+        IModFileInfo modFileInfo = ModList.get().getModFileById(Railways.MOD_ID);
+        if (modFileInfo == null) {
+            Railways.LOGGER.error("Could not find Steam 'n' Rails mod file info; built-in resource packs will be missing!");
+            return;
+        }
+        IModFile modFile = modFileInfo.getFile();
+        packs.forEach(pack -> event.addRepositorySource((consumer) -> {
+            PackLocationInfo locationInfo = new PackLocationInfo(
+                Railways.asResource(pack.id).toString(),
                 Component.literal(pack.name),
-                false,
-                (a) -> new ModFilePackResources(pack.name, modFile, "resourcepacks/" + pack.id),
-                new Pack.Info(Component.empty(), SharedConstants.getCurrentVersion().getPackVersion(PackType.CLIENT_RESOURCES), FeatureFlagSet.of()),
-                PackType.CLIENT_RESOURCES,
-                Pack.Position.TOP,
-                false,
-                PackSource.DEFAULT
-            )
-        )));
+                PackSource.BUILT_IN,
+                Optional.empty()
+            );
+            PathPackResources.PathResourcesSupplier resourcesSupplier = new PathResourcesSupplier(
+                modFile.findResource("resourcepacks/" + pack.id)
+            );
+            PackSelectionConfig packSelectionConfig = new PackSelectionConfig(false, Pack.Position.TOP, false);
+            Pack mcPack = Pack.readMetaAndCreate(locationInfo, resourcesSupplier, PackType.CLIENT_RESOURCES, packSelectionConfig);
+            if (mcPack != null)
+                consumer.accept(mcPack);
+        }));
         packs.clear();
     }
 

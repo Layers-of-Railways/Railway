@@ -19,17 +19,18 @@
 package com.railwayteam.railways.registry.advancement;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 
-import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.advancements.critereon.ContextAwarePredicate;
-import net.minecraft.advancements.critereon.DeserializationContext;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.server.level.ServerPlayer;
 
 @MethodsReturnNonnullByDefault
@@ -40,28 +41,43 @@ public class SimpleRailwaysTrigger extends CriterionTriggerBase<SimpleRailwaysTr
         super(id);
     }
 
-    @Override
-    public Instance createInstance(JsonObject json, DeserializationContext context) {
-        return new Instance(getId());
-    }
-
     public void trigger(ServerPlayer player) {
         super.trigger(player, null);
     }
 
     public Instance instance() {
-        return new Instance(getId());
+        return new Instance();
     }
 
-    public static class Instance extends CriterionTriggerBase.Instance {
+    @Override
+    public Codec<Instance> codec() {
+        return Instance.CODEC;
+    }
 
-        public Instance(ResourceLocation idIn) {
-            super(idIn, ContextAwarePredicate.ANY);
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    public static class Instance extends CriterionTriggerBase.Instance {
+        private static final Codec<Instance> CODEC = RecordCodecBuilder.create(i -> i.group(
+            EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Instance::player)
+        ).apply(i, Instance::new));
+
+        private final Optional<ContextAwarePredicate> player;
+
+        public Instance() {
+            this(Optional.empty());
+        }
+
+        public Instance(Optional<ContextAwarePredicate> player) {
+            this.player = player;
         }
 
         @Override
         protected boolean test(@Nullable List<Supplier<Object>> suppliers) {
             return true;
+        }
+
+        @Override
+        public Optional<ContextAwarePredicate> player() {
+            return player;
         }
     }
 }

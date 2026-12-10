@@ -18,37 +18,39 @@
 
 package com.railwayteam.railways.base.data.recipe.processing;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.data.compat.emi.EmiRecipeDefaultsGen;
 import com.railwayteam.railways.base.data.recipe.EnumRecipeList.DyedOnlyPalettesRecipeList;
 import com.railwayteam.railways.base.data.recipe.EnumRecipeList.VanillaDyedOnlyPalettesRecipeList;
+import com.railwayteam.railways.base.data.recipe.RailwaysRecipeProvider.Ingredients;
 import com.railwayteam.railways.content.palettes.PalettesColor;
-import com.railwayteam.railways.content.palettes.painting.PaintFluid;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.multiloader.fluid.FluidUnits;
 import com.railwayteam.railways.registry.CRFluids;
 import com.railwayteam.railways.registry.CRPalettes;
 import com.railwayteam.railways.registry.CRPalettes.StyledList;
 import com.railwayteam.railways.util.FluidUtils;
-import com.simibubi.create.AllRecipeTypes;
+import com.simibubi.create.api.data.recipe.MixingRecipeGen;
 import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
-import com.simibubi.create.foundation.fluid.FluidIngredient;
 
-import net.createmod.catnip.platform.CatnipServices;
+import net.createmod.catnip.registry.RegisteredObjectsHelper;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+
 @SuppressWarnings("unused")
-public class RailwaysMixingRecipeGen extends RailwaysProcessingRecipeGen {
+public class RailwaysMixingRecipeGen extends MixingRecipeGen {
     StyledList<DyedOnlyPalettesRecipeList> LOCOMETAL_DYEING = new StyledList<>(style -> new DyedOnlyPalettesRecipeList(
         color -> createWithDeferredId(
             () -> {
-                ResourceLocation loc = Railways.asResource("palettes/dyeing/" + CatnipServices.REGISTRIES.getKeyOrThrow(style.get(color).asItem()).getPath());
+                ResourceLocation loc = Railways.asResource("palettes/dyeing/" + RegisteredObjectsHelper.getKeyOrThrow(style.get(color).asItem()).getPath());
                 if (style != CRPalettes.Styles.FLYWHEEL) {
                     EmiRecipeDefaultsGen.DEFAULT_RECIPES.add(Railways.asResource(getRecipeType().getId().getPath() + "/" + loc.getPath()));
                 }
@@ -67,8 +69,8 @@ public class RailwaysMixingRecipeGen extends RailwaysProcessingRecipeGen {
         b -> {
             b.require(Ingredients.dye(dyeColor));
             b.require(Ingredients.bindingAgent());
-            b.require(FluidIngredient.fromTag(FluidTags.WATER, FluidUnits.bucket()));
-            FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), FluidUnits.bucket(), PaintFluid.setColor(new CompoundTag(), color));
+            b.require(SizedFluidIngredient.of(FluidTags.WATER, (int) FluidUnits.bucket()));
+            FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), FluidUnits.bucket(), null);//todo: separate fluids PaintFluid.setColor(new CompoundTag(), color));
             return b;
         }
     ));
@@ -106,13 +108,8 @@ public class RailwaysMixingRecipeGen extends RailwaysProcessingRecipeGen {
         PAINT_LIGHT_GRAY = paintMix$(PalettesColor.LIGHT_GRAY, PalettesColor.GRAY, PalettesColor.WHITE),
         PAINT_GRAY = paintMix$(PalettesColor.GRAY, PalettesColor.BLACK, PalettesColor.WHITE);
 
-    public RailwaysMixingRecipeGen(PackOutput output) {
-        super(output);
-    }
-
-    @Override
-    protected AllRecipeTypes getRecipeType() {
-        return AllRecipeTypes.MIXING;
+    public RailwaysMixingRecipeGen(PackOutput output, CompletableFuture<Provider> registries) {
+        super(output, registries, Railways.MOD_ID);
     }
 
     private Supplier<ResourceLocation> paintLoc(PalettesColor color) {
@@ -129,9 +126,9 @@ public class RailwaysMixingRecipeGen extends RailwaysProcessingRecipeGen {
             b -> {
                 b.require(stoneType.getBaseBlock().get());
                 b.require(Ingredients.bindingAgent());
-                b.require(FluidIngredient.fromTag(FluidTags.WATER, FluidUnits.bucket()));
+                b.require(SizedFluidIngredient.of(FluidTags.WATER, (int) FluidUnits.bucket()));
                 b.requiresHeat(HeatCondition.HEATED);
-                FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), FluidUnits.bucket(), PaintFluid.setColor(new CompoundTag(), color));
+                FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), FluidUnits.bucket(), null);// todo: separate fluids types PaintFluid.setColor(new CompoundTag(), color));
                 return b;
             }
         );
@@ -154,7 +151,7 @@ public class RailwaysMixingRecipeGen extends RailwaysProcessingRecipeGen {
             b -> {
                 b.require(Ingredients.palettesPaint(colorA, PaintPitcherItem.FLUID_PER_LEVEL));
                 b.require(Ingredients.palettesPaint(colorB, PaintPitcherItem.FLUID_PER_LEVEL));
-                FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), PaintPitcherItem.FLUID_PER_LEVEL * 2, PaintFluid.setColor(new CompoundTag(), result));
+                FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), PaintPitcherItem.FLUID_PER_LEVEL * 2, null);// todo: separate fluid types PaintFluid.setColor(new CompoundTag(), result));
                 return b;
             }
         );

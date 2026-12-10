@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.mixin;
+/*package com.railwayteam.railways.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,6 +28,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.util.FluidUtils;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
 
+// this must be reinstated in some form when we REINTRODUCE FABRIC
+
 // mods like KubeJS bypass the ProcessingRecipeSerializer implementation, so this is a backup demangler
 @Mixin(FluidIngredient.class)
 public class MixinFluidIngredient {
@@ -37,4 +39,4 @@ public class MixinFluidIngredient {
         FluidUtils.demangleFluidAmount(jo);
         return jo;
     }
-}
+}*/

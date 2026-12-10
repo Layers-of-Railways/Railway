@@ -18,16 +18,20 @@
 
 package com.railwayteam.railways.base.data.recipe.processing;
 
+import java.util.concurrent.CompletableFuture;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.data.compat.emi.EmiRecipeDefaultsGen;
 import com.railwayteam.railways.base.data.recipe.EnumRecipeList.PalettesRecipeList;
+import com.railwayteam.railways.base.data.recipe.RailwaysRecipeProvider.Ingredients;
 import com.railwayteam.railways.registry.CRPalettes.Styles;
-import com.simibubi.create.AllRecipeTypes;
+import com.simibubi.create.api.data.recipe.ItemApplicationRecipeGen;
 
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 
-public class RailwaysItemApplicationRecipeGen extends RailwaysProcessingRecipeGen {
+public class RailwaysItemApplicationRecipeGen extends ItemApplicationRecipeGen {
     @SuppressWarnings("unused")
     PalettesRecipeList FLYWHEELS = new PalettesRecipeList(color -> createWithDeferredId(
         () -> {
@@ -41,12 +45,7 @@ public class RailwaysItemApplicationRecipeGen extends RailwaysProcessingRecipeGe
             .output(Styles.FLYWHEEL.get(color))
     ));
 
-    public RailwaysItemApplicationRecipeGen(PackOutput generator) {
-        super(generator);
-    }
-
-    @Override
-    protected AllRecipeTypes getRecipeType() {
-        return AllRecipeTypes.ITEM_APPLICATION;
+    public RailwaysItemApplicationRecipeGen(PackOutput generator, CompletableFuture<Provider> registries) {
+        super(generator, registries, Railways.MOD_ID);
     }
 }
