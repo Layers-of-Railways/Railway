@@ -20,28 +20,20 @@ package com.railwayteam.railways.util.packet;
 
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.content.conductor.ConductorPossessionController;
-import com.railwayteam.railways.multiloader.C2SPacket;
 
+import com.railwayteam.railways.registry.CRPackets;
+
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 
-public class SpyConductorInteractPacket implements C2SPacket {
-    final BlockPos pos;
-
-    public SpyConductorInteractPacket(BlockPos pos) {
-        this.pos = pos;
-    }
-
-    public SpyConductorInteractPacket(FriendlyByteBuf buf) {
-        pos = buf.readBlockPos();
-    }
-
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeBlockPos(pos);
-    }
+public record SpyConductorInteractPacket(BlockPos pos) implements ServerboundPacketPayload {
+    public static final StreamCodec<ByteBuf, SpyConductorInteractPacket> STREAM_CODEC = BlockPos.STREAM_CODEC.map(
+        SpyConductorInteractPacket::new,
+        SpyConductorInteractPacket::pos
+    );
 
     @Override
     public void handle(ServerPlayer sender) {
@@ -49,5 +41,10 @@ public class SpyConductorInteractPacket implements C2SPacket {
         if ((conductor = ConductorPossessionController.getPossessingConductor(sender)) != null) {
             conductor.onSpyInteract(pos);
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.SPY_CONDUCTOR_INTERACT;
     }
 }

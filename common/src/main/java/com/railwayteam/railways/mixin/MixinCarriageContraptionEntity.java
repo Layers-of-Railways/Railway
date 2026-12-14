@@ -215,7 +215,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         if (!railways$switchMessage)
             return;
         if (player instanceof ServerPlayer sp)
-            CRPackets.PACKETS.sendTo(sp, SwitchDataUpdatePacket.clear());
+            CRPackets.PACKETS.sendTo(sp, SwitchDataUpdatePacket.cleared());
         railways$switchMessage = false;
         railways$switchMessagePlayer.clear();
         railways$lastSwitchState = null;

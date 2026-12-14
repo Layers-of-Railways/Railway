@@ -18,14 +18,16 @@
 
 package com.railwayteam.railways.registry;
 
+import java.util.Locale;
+
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxDisposeAllPacket;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxEquipPacket;
 import com.railwayteam.railways.content.custom_tracks.casing.SlabUseOnCurvePacket;
-import com.railwayteam.railways.multiloader.PacketSet;
 import com.railwayteam.railways.util.packet.AddTrainEndPacket;
 import com.railwayteam.railways.util.packet.BogeyStyleSelectionPacket;
-import com.railwayteam.railways.util.packet.CameraMovePacket;
+import com.railwayteam.railways.util.packet.CameraMoveC2SPacket;
+import com.railwayteam.railways.util.packet.CameraMoveS2CPacket;
 import com.railwayteam.railways.util.packet.CarriageContraptionEntityUpdatePacket;
 import com.railwayteam.railways.util.packet.ChopTrainEndPacket;
 import com.railwayteam.railways.util.packet.ConfigureDevCapeC2SPacket;
@@ -43,33 +45,63 @@ import com.railwayteam.railways.util.packet.SwitchDataUpdatePacket;
 import com.railwayteam.railways.util.packet.TagCycleSelectionPacket;
 import com.railwayteam.railways.util.packet.TrackCouplerClientInfoPacket;
 
-public class CRPackets {
-    public static final PacketSet PACKETS = PacketSet.builder(Railways.MOD_ID, 13) // increment version on changes
+import net.createmod.catnip.net.base.BasePacketPayload;
+import net.createmod.catnip.net.base.BasePacketPayload.PacketTypeProvider;
+import net.createmod.catnip.net.base.CatnipPacketRegistry;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-        .c2s(MountedToolboxDisposeAllPacket.class, MountedToolboxDisposeAllPacket::new)
-        .c2s(MountedToolboxEquipPacket.class, MountedToolboxEquipPacket::new)
-        .c2s(SlabUseOnCurvePacket.class, SlabUseOnCurvePacket::new)
-        .c2s(BogeyStyleSelectionPacket.class, BogeyStyleSelectionPacket::new)
-        .c2s(DismountCameraPacket.class, DismountCameraPacket::new)
-        .c2s(CameraMovePacket.class, CameraMovePacket::new)
-        .c2s(SpyConductorInteractPacket.class, SpyConductorInteractPacket::new)
-        .c2s(ConfigureDevCapeC2SPacket.class, ConfigureDevCapeC2SPacket::new)
-        .c2s(TagCycleSelectionPacket.class, TagCycleSelectionPacket::new)
-        .c2s(CurvedTrackHandcarPlacementPacket.class, CurvedTrackHandcarPlacementPacket::new)
+public enum CRPackets implements PacketTypeProvider {
+    // C2S
+    MOUNTED_TOOLBOX_DISPOSE_ALL(MountedToolboxDisposeAllPacket.class, MountedToolboxDisposeAllPacket.STREAM_CODEC),
+    MOUNTED_TOOLBOX_EQUIP(MountedToolboxEquipPacket.class, MountedToolboxEquipPacket.STREAM_CODEC),
+    SLAB_USE_ON_CURVE(SlabUseOnCurvePacket.class, SlabUseOnCurvePacket.STREAM_CODEC),
+    BOGEY_STYLE_SELECTION(BogeyStyleSelectionPacket.class, BogeyStyleSelectionPacket.STREAM_CODEC),
+    DISMOUNT_CAMERA(DismountCameraPacket.class, DismountCameraPacket.STREAM_CODEC),
+    CAMERA_MOVE_C2S(CameraMoveC2SPacket.class, CameraMoveC2SPacket.STREAM_CODEC),
+    SPY_CONDUCTOR_INTERACT(SpyConductorInteractPacket.class, SpyConductorInteractPacket.STREAM_CODEC),
+    CONFIGURE_DEV_CAPE_C2S(ConfigureDevCapeC2SPacket.class, ConfigureDevCapeC2SPacket.STREAM_CODEC),
+    TAG_CYCLE_SELECTION(TagCycleSelectionPacket.class, TagCycleSelectionPacket.STREAM_CODEC),
+    CURVED_TRACK_HANDCAR_PLACEMENT(CurvedTrackHandcarPlacementPacket.class, CurvedTrackHandcarPlacementPacket.STREAM_CODEC),
 
-        .s2c(JukeboxCartPacket.class, JukeboxCartPacket::new)
-        .s2c(MountedToolboxSyncPacket.class, MountedToolboxSyncPacket::new)
-        .s2c(ModVersionPacket.class, ModVersionPacket::new)
-        .s2c(CarriageContraptionEntityUpdatePacket.class, CarriageContraptionEntityUpdatePacket::new)
-        .s2c(ChopTrainEndPacket.class, ChopTrainEndPacket::new)
-        .s2c(AddTrainEndPacket.class, AddTrainEndPacket::new)
-        .s2c(TrackCouplerClientInfoPacket.class, TrackCouplerClientInfoPacket::new)
-        .s2c(OverridableSignalPacket.class, OverridableSignalPacket::new)
-        .s2c(SwitchDataUpdatePacket.class, SwitchDataUpdatePacket::new)
-        .s2c(SetCameraViewPacket.class, SetCameraViewPacket::new)
-        .s2c(CameraMovePacket.class, CameraMovePacket::new)
-        .s2c(ConfigureDevCapeS2CPacket.class, ConfigureDevCapeS2CPacket::new)
-        .s2c(ShadowTrainRestorePacket.class, ShadowTrainRestorePacket::new)
+    // S2C
+    JUKEBOX_CART(JukeboxCartPacket.class, JukeboxCartPacket.STREAM_CODEC),
+    MOUNTED_TOOLBOX_SYNC(MountedToolboxSyncPacket.class, MountedToolboxSyncPacket.STREAM_CODEC),
+    MOD_VERSION(ModVersionPacket.class, ModVersionPacket.STREAM_CODEC),
+    CARRIAGE_CONTRAPTION_ENTITY_UPDATE(CarriageContraptionEntityUpdatePacket.class, CarriageContraptionEntityUpdatePacket.STREAM_CODEC),
+    CHOP_TRAIN_END(ChopTrainEndPacket.class, ChopTrainEndPacket.STREAM_CODEC),
+    ADD_TRAIN_END(AddTrainEndPacket.class, AddTrainEndPacket.STREAM_CODEC),
+    TRACK_COUPLER_CLIENT_INFO(TrackCouplerClientInfoPacket.class, TrackCouplerClientInfoPacket.STREAM_CODEC),
+    OVERRIDABLE_SIGNAL(OverridableSignalPacket.class, OverridableSignalPacket.STREAM_CODEC),
+    SWITCH_DATA_UPDATE(SwitchDataUpdatePacket.class, SwitchDataUpdatePacket.STREAM_CODEC),
+    SET_CAMERA_VIEW(SetCameraViewPacket.class, SetCameraViewPacket.STREAM_CODEC),
+    CAMERA_MOVE_S2C(CameraMoveS2CPacket.class, CameraMoveS2CPacket.STREAM_CODEC),
+    CONFIGURE_DEV_CAPE_S2C(ConfigureDevCapeS2CPacket.class, ConfigureDevCapeS2CPacket.STREAM_CODEC),
+    SHADOW_TRAIN_RESTORE(ShadowTrainRestorePacket.class, ShadowTrainRestorePacket.STREAM_CODEC)
+    ;
 
-        .build();
+    private final CatnipPacketRegistry.PacketType<?> type;
+
+    <T extends BasePacketPayload> CRPackets(Class<T> clazz, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
+        String name = this.name().toLowerCase(Locale.ROOT);
+        this.type = new CatnipPacketRegistry.PacketType<>(
+            new CustomPacketPayload.Type<>(Railways.asResource(name)),
+            clazz, codec
+        );
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends CustomPacketPayload> CustomPacketPayload.Type<T> getType() {
+        return (CustomPacketPayload.Type<T>) this.type.type();
+    }
+
+    public static void register() {
+        CatnipPacketRegistry packetRegistry = new CatnipPacketRegistry(Railways.MOD_ID, 14); // increment version on changes
+        for (CRPackets packet : CRPackets.values()) {
+            packetRegistry.registerPacket(packet.type);
+        }
+        packetRegistry.registerAllPackets();
+    }
 }

@@ -22,31 +22,27 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.RailwaysBuildInfo;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.events.ClientEvents;
-import com.railwayteam.railways.multiloader.S2CPacket;
 import com.railwayteam.railways.registry.CRPackets;
 
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
-public record ModVersionPacket(String version) implements S2CPacket {
-    public ModVersionPacket(FriendlyByteBuf buf) {
-        this(buf.readUtf());
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeUtf(this.version);
-    }
+public record ModVersionPacket(String version) implements ClientboundPacketPayload {
+    public static final StreamCodec<ByteBuf, ModVersionPacket> STREAM_CODEC = ByteBufCodecs.STRING_UTF8.map(
+        ModVersionPacket::new,
+        ModVersionPacket::version
+    );
 
     @Override
     @Environment(EnvType.CLIENT)
-    public void handle(Minecraft mc) {
-        LocalPlayer player = mc.player;
+    public void handle(LocalPlayer player) {
         if (!RailwaysBuildInfo.VERSION.equals(version) && player != null) {
             String msg = "Steam 'n' Rails version mismatch: Server is using version " + version + ", you are using version " + RailwaysBuildInfo.VERSION + ". This may cause problems.";
             Railways.LOGGER.warn(msg);
@@ -58,5 +54,10 @@ public record ModVersionPacket(String version) implements S2CPacket {
         boolean useDevCape = CRConfigs.client().useDevCape.get();
         CRPackets.PACKETS.send(new ConfigureDevCapeC2SPacket(useDevCape));
         ClientEvents.previousDevCapeSetting = useDevCape;
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.MOD_VERSION;
     }
 }

@@ -18,50 +18,41 @@
 
 package com.railwayteam.railways.content.conductor.toolbox;
 
+import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.mixin.AccessorToolboxBlockEntity;
 import com.railwayteam.railways.mixin.AccessorToolboxInventory;
-import com.railwayteam.railways.multiloader.C2SPacket;
+import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.EntityUtils;
 import com.simibubi.create.content.equipment.toolbox.ToolboxHandler;
 import com.simibubi.create.content.equipment.toolbox.ToolboxInventory;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class MountedToolboxEquipPacket implements C2SPacket {
-
-    private Integer toolboxCarrierId = null;
-    private final int slot;
-    private final int hotbarSlot;
+public record MountedToolboxEquipPacket(@Nullable Integer toolboxCarrierId, int slot, int hotbarSlot) implements ServerboundPacketPayload {
+    public static final StreamCodec<ByteBuf, MountedToolboxEquipPacket> STREAM_CODEC = StreamCodec.composite(
+        CatnipStreamCodecBuilders.nullable(ByteBufCodecs.INT), MountedToolboxEquipPacket::toolboxCarrierId,
+        ByteBufCodecs.VAR_INT, MountedToolboxEquipPacket::slot,
+        ByteBufCodecs.VAR_INT, MountedToolboxEquipPacket::hotbarSlot,
+        MountedToolboxEquipPacket::new
+    );
 
     public MountedToolboxEquipPacket(ConductorEntity toolboxCarrier, int slot, int hotbarSlot) {
-        this.toolboxCarrierId = toolboxCarrier.getId();
-        this.slot = slot;
-        this.hotbarSlot = hotbarSlot;
-    }
-
-    public MountedToolboxEquipPacket(FriendlyByteBuf buffer) {
-        if (buffer.readBoolean())
-            toolboxCarrierId = buffer.readInt();
-        slot = buffer.readVarInt();
-        hotbarSlot = buffer.readVarInt();
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeBoolean(toolboxCarrierId != null);
-        if (toolboxCarrierId != null)
-            buffer.writeInt(toolboxCarrierId);
-        buffer.writeVarInt(slot);
-        buffer.writeVarInt(hotbarSlot);
+        this(toolboxCarrier.getId(), slot, hotbarSlot);
     }
 
     @Override
@@ -117,6 +108,11 @@ public class MountedToolboxEquipPacket implements C2SPacket {
 
         toolbox.connectPlayer(slot, player, hotbarSlot);
         ToolboxHandler.syncData(player);
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.MOUNTED_TOOLBOX_EQUIP;
     }
 
     @ExpectPlatform

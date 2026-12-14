@@ -21,50 +21,42 @@ package com.railwayteam.railways.util.packet;
 import java.util.UUID;
 
 import com.railwayteam.railways.mixin.AccessorTrain;
-import com.railwayteam.railways.multiloader.S2CPacket;
+import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.trains.entity.Train;
 
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 
-public class ChopTrainEndPacket implements S2CPacket {
-    final UUID trainId;
-    final int numberOfCarriages;
-    final boolean doubleEnded;
+public record ChopTrainEndPacket(UUID trainId, int numberOfCarriages, boolean doubleEnded) implements ClientboundPacketPayload {
+    public static final StreamCodec<ByteBuf, ChopTrainEndPacket> STREAM_CODEC = StreamCodec.composite(
+        UUIDUtil.STREAM_CODEC, ChopTrainEndPacket::trainId,
+        ByteBufCodecs.VAR_INT, ChopTrainEndPacket::numberOfCarriages,
+        ByteBufCodecs.BOOL, ChopTrainEndPacket::doubleEnded,
+        ChopTrainEndPacket::new
+    );
 
     public ChopTrainEndPacket(Train train, int numberOfCarriages, boolean doubleEnded) {
-        trainId = train.id;
-        this.numberOfCarriages = numberOfCarriages;
-        this.doubleEnded = doubleEnded;
-    }
-
-    public ChopTrainEndPacket(FriendlyByteBuf buf) {
-        trainId = buf.readUUID();
-        numberOfCarriages = buf.readInt();
-        doubleEnded = buf.readBoolean();
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeUUID(this.trainId);
-        buffer.writeInt(this.numberOfCarriages);
-        buffer.writeBoolean(this.doubleEnded);
+        this(train.id, numberOfCarriages, doubleEnded);
     }
 
     @Override
     @Environment(EnvType.CLIENT)
-    public void handle(Minecraft mc) {
-        Level level = mc.level;
+    public void handle(LocalPlayer player) {
+        Level level = player.level;
         if (level != null) {
             Train train = CreateClient.RAILWAYS.trains.get(trainId);
             if (train != null) {
                 for (int i = 0; i < numberOfCarriages; i++) {
-                    train.carriages.remove(train.carriages.size() - 1);
-                    train.carriageSpacing.remove(train.carriageSpacing.size() - 1);
+                    train.carriages.removeLast();
+                    train.carriageSpacing.removeLast();
                 }
                 double[] originalStress = ((AccessorTrain) train).railways$getStress();
                 double[] newStress = new double[originalStress.length - numberOfCarriages];
@@ -73,5 +65,10 @@ public class ChopTrainEndPacket implements S2CPacket {
                 train.doubleEnded = doubleEnded;
             }
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.CHOP_TRAIN_END;
     }
 }

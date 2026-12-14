@@ -19,44 +19,43 @@
 package com.railwayteam.railways.util.packet;
 
 import com.railwayteam.railways.content.coupling.coupler.TrackCouplerBlockEntity;
-import com.railwayteam.railways.multiloader.S2CPacket;
+import com.railwayteam.railways.content.coupling.coupler.TrackCouplerBlockEntity.ClientInfo;
+import com.railwayteam.railways.registry.CRPackets;
 
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-public class TrackCouplerClientInfoPacket implements S2CPacket {
-    final BlockPos blockPos;
-    final TrackCouplerBlockEntity.ClientInfo info;
+public record TrackCouplerClientInfoPacket(BlockPos blockPos, TrackCouplerBlockEntity.ClientInfo info) implements ClientboundPacketPayload {
+    public static final StreamCodec<RegistryFriendlyByteBuf, TrackCouplerClientInfoPacket> STREAM_CODEC = StreamCodec.composite(
+        BlockPos.STREAM_CODEC, TrackCouplerClientInfoPacket::blockPos,
+        ClientInfo.STREAM_CODEC, TrackCouplerClientInfoPacket::info,
+        TrackCouplerClientInfoPacket::new
+    );
 
     public TrackCouplerClientInfoPacket(TrackCouplerBlockEntity te) {
-        blockPos = te.getBlockPos();
-        info = te.getClientInfo();
-    }
-
-    public TrackCouplerClientInfoPacket(FriendlyByteBuf buf) {
-        blockPos = buf.readBlockPos();
-        info = new TrackCouplerBlockEntity.ClientInfo(buf.readNbt());
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeBlockPos(blockPos);
-        buffer.writeNbt(info.write());
+        this(te.getBlockPos(), te.getClientInfo());
     }
 
     @Override
     @Environment(EnvType.CLIENT)
-    public void handle(Minecraft mc) {
-        Level level = mc.level;
+    public void handle(LocalPlayer player) {
+        Level level = player.level;
         if (level != null) {
             BlockEntity te = level.getBlockEntity(blockPos);
             if (te instanceof TrackCouplerBlockEntity couplerTile)
                 couplerTile.setClientInfo(info);
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.TRACK_COUPLER_CLIENT_INFO;
     }
 }

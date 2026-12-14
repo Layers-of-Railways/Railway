@@ -22,45 +22,37 @@ import java.util.UUID;
 
 import com.railwayteam.railways.mixin.AccessorCarriageContraptionEntity;
 import com.railwayteam.railways.mixin_interfaces.IUpdateCount;
-import com.railwayteam.railways.multiloader.S2CPacket;
+import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import com.simibubi.create.content.trains.entity.Train;
 
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 
-public class CarriageContraptionEntityUpdatePacket implements S2CPacket {
-    final int id;
-    final int carriageIndex;
-    final UUID trainId;
+public record CarriageContraptionEntityUpdatePacket(int id, int carriageIndex, UUID trainId) implements ClientboundPacketPayload {
+    public static final StreamCodec<ByteBuf, CarriageContraptionEntityUpdatePacket> STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.INT, CarriageContraptionEntityUpdatePacket::id,
+        ByteBufCodecs.VAR_INT, CarriageContraptionEntityUpdatePacket::carriageIndex,
+        UUIDUtil.STREAM_CODEC, CarriageContraptionEntityUpdatePacket::trainId,
+        CarriageContraptionEntityUpdatePacket::new
+    );
 
     public CarriageContraptionEntityUpdatePacket(CarriageContraptionEntity target, Train train) {
-        id = target.getId();
-        carriageIndex = target.carriageIndex;
-        trainId = train.id;
-    }
-
-    public CarriageContraptionEntityUpdatePacket(FriendlyByteBuf buf) {
-        id = buf.readInt();
-        carriageIndex = buf.readInt();
-        trainId = buf.readUUID();
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeInt(this.id);
-        buffer.writeInt(this.carriageIndex);
-        buffer.writeUUID(this.trainId);
+        this(target.getId(), target.carriageIndex, train.id);
     }
 
     @Override
     @Environment(EnvType.CLIENT)
-    public void handle(Minecraft mc) {
-        Level level = mc.level;
+    public void handle(LocalPlayer player) {
+        Level level = player.level;
         if (level != null) {
             Entity target = level.getEntity(this.id);
             if (target instanceof CarriageContraptionEntity cce) {
@@ -71,5 +63,10 @@ public class CarriageContraptionEntityUpdatePacket implements S2CPacket {
                 ((IUpdateCount) cce).railways$markUpdate();
             }
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.CARRIAGE_CONTRAPTION_ENTITY_UPDATE;
     }
 }

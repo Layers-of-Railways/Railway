@@ -53,7 +53,7 @@ import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.EntityUtils;
 import com.railwayteam.railways.util.ItemUtils;
 import com.railwayteam.railways.util.Utils;
-import com.railwayteam.railways.util.packet.CameraMovePacket;
+import com.railwayteam.railways.util.packet.CameraMoveC2SPacket;
 import com.railwayteam.railways.util.packet.SetCameraViewPacket;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -478,7 +478,7 @@ public class ConductorEntity extends AbstractGolem {
         lastGoodZ = z;
         ServerPlayer player;
         if (isPossessed() && (player = currentlyViewing.get()) != null) {
-            CRPackets.PACKETS.sendTo(player, new CameraMovePacket(this, new ServerboundMovePlayerPacket.PosRot(x, y, z, this.getYRot(), this.getXRot(), this.onGround())));
+            CRPackets.PACKETS.sendTo(player, new CameraMoveC2SPacket(this, new ServerboundMovePlayerPacket.PosRot(x, y, z, this.getYRot(), this.getXRot(), this.onGround())));
         }
     }
 

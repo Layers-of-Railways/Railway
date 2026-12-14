@@ -20,26 +20,33 @@ package com.railwayteam.railways.util.packet;
 
 import java.util.UUID;
 
-import com.railwayteam.railways.multiloader.S2CPacket;
+import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.DevCapeUtils;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
-public record ConfigureDevCapeS2CPacket(UUID uuid, boolean useDevCape) implements S2CPacket {
-
-    public ConfigureDevCapeS2CPacket(FriendlyByteBuf buf) {
-        this(buf.readUUID(), buf.readBoolean());
-    }
+public record ConfigureDevCapeS2CPacket(UUID uuid, boolean useDevCape) implements ClientboundPacketPayload {
+    public static final StreamCodec<ByteBuf, ConfigureDevCapeS2CPacket> STREAM_CODEC = StreamCodec.composite(
+        UUIDUtil.STREAM_CODEC, ConfigureDevCapeS2CPacket::uuid,
+        ByteBufCodecs.BOOL, ConfigureDevCapeS2CPacket::useDevCape,
+        ConfigureDevCapeS2CPacket::new
+    );
 
     @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeUUID(uuid);
-        buffer.writeBoolean(useDevCape);
-    }
-
-    @Override
-    public void handle(Minecraft mc) {
+    @Environment(EnvType.CLIENT)
+    public void handle(LocalPlayer player) {
         DevCapeUtils.usageStatusClientside.put(uuid, useDevCape);
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.CONFIGURE_DEV_CAPE_S2C;
     }
 }

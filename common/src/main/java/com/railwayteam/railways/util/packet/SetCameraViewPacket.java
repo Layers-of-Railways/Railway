@@ -20,32 +20,35 @@ package com.railwayteam.railways.util.packet;
 
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.content.conductor.ConductorPossessionController;
-import com.railwayteam.railways.multiloader.S2CPacket;
 
+import com.railwayteam.railways.registry.CRPackets;
+
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
-public class SetCameraViewPacket implements S2CPacket {
-    private final int id;
+public record SetCameraViewPacket(int id) implements ClientboundPacketPayload {
+    public static final StreamCodec<ByteBuf, SetCameraViewPacket> STREAM_CODEC = ByteBufCodecs.INT.map(
+        SetCameraViewPacket::new,
+        SetCameraViewPacket::id
+    );
 
     public SetCameraViewPacket(Entity camera) {
-        id = camera.getId();
-    }
-
-    public SetCameraViewPacket(FriendlyByteBuf buf) {
-        id = buf.readVarInt();
+        this(camera.getId());
     }
 
     @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeVarInt(id);
-    }
-
-    @Override
-    public void handle(Minecraft mc) {
-        Entity entity = mc.level.getEntity(id);
+    @Environment(EnvType.CLIENT)
+    public void handle(LocalPlayer player) {
+        Minecraft mc = Minecraft.getInstance();
+        Entity entity = player.level.getEntity(id);
         boolean isCamera = entity instanceof ConductorEntity;
 
         if (isCamera || entity instanceof Player) {
@@ -56,10 +59,10 @@ public class SetCameraViewPacket implements S2CPacket {
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 mc.gui.setOverlayMessage(Utils.localize("mount.onboard", mc.options.keyShift.getTranslatedKeyMessage()), false);*/
                 ConductorPossessionController.setRenderPosition(entity);
-                if (mc.player != null) {
-                    mc.player.xxa = 0.0f;
-                    mc.player.zza = 0.0f;
-                    mc.player.setJumping(false);
+                if (player != null) {
+                    player.xxa = 0.0f;
+                    player.zza = 0.0f;
+                    player.setJumping(false);
                 }
             }
 /*            else if (ConductorPossessionController.previousCameraType != null)
@@ -77,5 +80,10 @@ public class SetCameraViewPacket implements S2CPacket {
                 OverlayRegistry.enableOverlay(ClientHandler.hotbarBindOverlay, false);
             }*/
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.SET_CAMERA_VIEW;
     }
 }

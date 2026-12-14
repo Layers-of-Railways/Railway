@@ -19,30 +19,22 @@
 package com.railwayteam.railways.content.conductor.toolbox;
 
 import com.railwayteam.railways.content.conductor.ConductorEntity;
-import com.railwayteam.railways.multiloader.C2SPacket;
+import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.content.equipment.toolbox.ToolboxHandler;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
-import net.minecraft.network.FriendlyByteBuf;
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ServerboundPacketPayload;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
-public class MountedToolboxDisposeAllPacket implements C2SPacket {
-
-    private final int toolboxCarrierId;
-
-    public MountedToolboxDisposeAllPacket(ConductorEntity toolboxCarrier) {
-        this.toolboxCarrierId = toolboxCarrier.getId();
-    }
-
-    public MountedToolboxDisposeAllPacket(FriendlyByteBuf buffer) {
-        toolboxCarrierId = buffer.readInt();
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeInt(toolboxCarrierId);
-    }
+public record MountedToolboxDisposeAllPacket(int toolboxCarrierId) implements ServerboundPacketPayload {
+    public static final StreamCodec<ByteBuf, MountedToolboxDisposeAllPacket> STREAM_CODEC = ByteBufCodecs.INT.map(
+        MountedToolboxDisposeAllPacket::new,
+        MountedToolboxDisposeAllPacket::toolboxCarrierId
+    );
 
     @Override
     public void handle(ServerPlayer player) {
@@ -62,6 +54,11 @@ public class MountedToolboxDisposeAllPacket implements C2SPacket {
             if (sendData)
                 ToolboxHandler.syncData(player);
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.MOUNTED_TOOLBOX_DISPOSE_ALL;
     }
 
     @ExpectPlatform

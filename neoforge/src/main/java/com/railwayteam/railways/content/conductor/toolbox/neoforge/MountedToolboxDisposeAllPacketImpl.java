@@ -33,9 +33,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 public class MountedToolboxDisposeAllPacketImpl {
+    // todo: test this still works
     public static boolean doDisposal(MountedToolbox toolbox, ServerPlayer player, ConductorEntity conductor) {
         CompoundTag compound = EntityUtils.getPersistentData(player).getCompound("CreateToolboxData");
         MutableBoolean sendData = new MutableBoolean(false);

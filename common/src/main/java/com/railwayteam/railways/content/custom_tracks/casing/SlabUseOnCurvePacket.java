@@ -20,15 +20,17 @@ package com.railwayteam.railways.content.custom_tracks.casing;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
-import com.railwayteam.railways.multiloader.C2SPacket;
+import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.railwayteam.railways.util.AdventureUtils;
 import com.railwayteam.railways.util.EntityUtils;
 import com.simibubi.create.content.trains.track.BezierConnection;
 import com.simibubi.create.content.trains.track.TrackBlockEntity;
 
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -38,30 +40,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-public class SlabUseOnCurvePacket implements C2SPacket {
-
-    private final BlockPos pos;
-    private final BlockPos targetPos;
-    private final BlockPos soundSource;
-
-    public SlabUseOnCurvePacket(BlockPos pos, BlockPos targetPos, BlockPos soundSource) {
-        this.pos = pos;
-        this.targetPos = targetPos;
-        this.soundSource = soundSource;
-    }
-
-    public SlabUseOnCurvePacket(FriendlyByteBuf buffer) {
-        pos = buffer.readBlockPos();
-        targetPos = buffer.readBlockPos();
-        soundSource = buffer.readBlockPos();
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeBlockPos(pos);
-        buffer.writeBlockPos(targetPos);
-        buffer.writeBlockPos(soundSource);
-    }
+public record SlabUseOnCurvePacket(BlockPos pos, BlockPos targetPos, BlockPos soundSource) implements ServerboundPacketPayload {
+    public static final StreamCodec<ByteBuf, SlabUseOnCurvePacket> STREAM_CODEC = StreamCodec.composite(
+        BlockPos.STREAM_CODEC, SlabUseOnCurvePacket::pos,
+        BlockPos.STREAM_CODEC, SlabUseOnCurvePacket::targetPos,
+        BlockPos.STREAM_CODEC, SlabUseOnCurvePacket::soundSource,
+        SlabUseOnCurvePacket::new
+    );
 
     @Override
     public void handle(ServerPlayer player) {
@@ -112,7 +97,7 @@ public class SlabUseOnCurvePacket implements C2SPacket {
         return InteractionResult.PASS;
     }
 
-    protected void applySettings(ServerPlayer player, TrackBlockEntity te) {
+    private void applySettings(ServerPlayer player, TrackBlockEntity te) {
         if (!te.getBlockPos()
             .closerThan(player.blockPosition(), 128)) {
             Railways.LOGGER.warn(player.getScoreboardName() + " too far away from slabbed Curve track");
@@ -142,5 +127,10 @@ public class SlabUseOnCurvePacket implements C2SPacket {
             if (result.consumesAction())
                 te.notifyUpdate();
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.SLAB_USE_ON_CURVE;
     }
 }

@@ -24,13 +24,13 @@ import java.util.Set;
 import com.google.common.primitives.Floats;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
-import com.railwayteam.railways.multiloader.C2SPacket;
-import com.railwayteam.railways.multiloader.S2CPacket;
 import com.railwayteam.railways.registry.CRPackets;
 
-import net.minecraft.client.Minecraft;
+import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,43 +44,15 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class CameraMovePacket implements C2SPacket, S2CPacket {
-    final int id;
-    final ServerboundMovePlayerPacket.PosRot packet;
+public record CameraMoveC2SPacket(int id, ServerboundMovePlayerPacket.PosRot packet) implements ServerboundPacketPayload {
+    public static final StreamCodec<FriendlyByteBuf, CameraMoveC2SPacket> STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.INT, CameraMoveC2SPacket::id,
+        ServerboundMovePlayerPacket.PosRot.STREAM_CODEC, CameraMoveC2SPacket::packet,
+        CameraMoveC2SPacket::new
+    );
 
-
-    public CameraMovePacket(ConductorEntity entity, ServerboundMovePlayerPacket.PosRot packet) {
-        this.id = entity.getId();
-        this.packet = packet;
-    }
-
-    public CameraMovePacket(FriendlyByteBuf buf) {
-        this.id = buf.readVarInt();
-        this.packet = ServerboundMovePlayerPacket.PosRot.read(buf);
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeVarInt(id);
-        packet.write(buffer);
-    }
-
-    @Override
-    public void handle(Minecraft mc) {
-        if (mc.level != null && mc.level.getEntity(id) instanceof ConductorEntity conductor && mc.cameraEntity == conductor) {
-//            conductor.absMoveTo(packet.getX(mc.cameraEntity.getX()), packet.getY(mc.cameraEntity.getY()), packet.getZ(mc.cameraEntity.getZ()), packet.getYRot(mc.cameraEntity.getYRot()), packet.getXRot(mc.cameraEntity.getXRot()));
-            double d0 = packet.getX(conductor.getX());
-            double d1 = packet.getY(conductor.getY());
-            double d2 = packet.getZ(conductor.getZ());
-            conductor.syncPacketPositionCodec(d0, d1, d2);
-            if (true) {
-                conductor.setPos(d0, d1, d2);
-                float f = Mth.wrapDegrees(packet.getYRot(conductor.getYRot()));
-                float f1 = Mth.wrapDegrees(packet.getXRot(conductor.getXRot()));
-                conductor.lerpTo(d0, d1, d2, f, f1, 3, true);
-                conductor.setOnGround(packet.isOnGround());
-            }
-        }
+    public CameraMoveC2SPacket(ConductorEntity entity, ServerboundMovePlayerPacket.PosRot packet) {
+        this(entity.getId(), packet);
     }
 
     private static boolean containsInvalidValues(double x, double y, double z, float yaw, float pitch) {
@@ -116,7 +88,7 @@ public class CameraMovePacket implements C2SPacket, S2CPacket {
         float g = relativeSet.contains(RelativeMovement.Y_ROT) ? conductor.getYRot() : 0.0f;
         float h = relativeSet.contains(RelativeMovement.X_ROT) ? conductor.getXRot() : 0.0f;
         conductor.absMoveTo(x, y, z, yaw, pitch);
-        CRPackets.PACKETS.sendTo(player, new CameraMovePacket(conductor, new ServerboundMovePlayerPacket.PosRot(x, y, z, yaw, pitch, conductor.onGround())));
+        CRPackets.PACKETS.sendTo(player, new CameraMoveC2SPacket(conductor, new ServerboundMovePlayerPacket.PosRot(x, y, z, yaw, pitch, conductor.onGround())));
 //        conductor.connection.send(new ClientboundPlayerPositionPacket(x - d, y - e, z - f, yaw - g, pitch - h, relativeSet, this.awaitingTeleport, dismountVehicle));
     }
 
@@ -202,5 +174,10 @@ public class CameraMovePacket implements C2SPacket, S2CPacket {
             conductor.lastGoodY = conductor.getY();
             conductor.lastGoodZ = conductor.getZ();
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.CAMERA_MOVE_C2S;
     }
 }

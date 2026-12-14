@@ -61,6 +61,7 @@ import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrap
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.Navigation;
 import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.entity.TrainIconType;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.DimensionPalette;
 import com.simibubi.create.content.trains.graph.TrackGraph;
@@ -75,8 +76,10 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.nbt.NBTHelper;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
@@ -168,8 +171,8 @@ public abstract class MixinTrain implements IOccupiedCouplers, IIndexedSchedule,
         return railways$occupiedCouplers;
     }
 
-    @Inject(method = "<init>", at = @At("RETURN"))
-    private void initCouplers(UUID id, UUID owner, TrackGraph graph, List<Carriage> carriages, List<Integer> carriageSpacing, boolean doubleEnded, CallbackInfo ci) {
+    @Inject(method = "<init>(Ljava/util/UUID;Ljava/util/UUID;Lcom/simibubi/create/content/trains/graph/TrackGraph;Ljava/util/List;Ljava/util/List;ZLnet/minecraft/network/chat/Component;Lcom/simibubi/create/content/trains/entity/TrainIconType;I)V", at = @At("RETURN"))
+    private void initCouplers(UUID id, UUID owner, TrackGraph graph, List<Carriage> carriages, List<Integer> carriageSpacing, boolean doubleEnded, Component name, TrainIconType icon, int mapColorIndex, CallbackInfo ci) {
         railways$occupiedCouplers = new HashSet<>();
     }
 
@@ -235,8 +238,8 @@ public abstract class MixinTrain implements IOccupiedCouplers, IIndexedSchedule,
 
     @Inject(
         method = {
-            "lambda$backSignalListener$12", // fabric
-            "lambda$backSignalListener$10" // forge
+            //"lambda$backSignalListener$12", // FABRIC
+            "lambda$backSignalListener$18" // neoforge
         },
         at = @At("HEAD"),
         cancellable = true
@@ -255,8 +258,8 @@ public abstract class MixinTrain implements IOccupiedCouplers, IIndexedSchedule,
 
     @Inject(
         method = {
-            "lambda$collectInitiallyOccupiedSignalBlocks$20", // fabric
-            "lambda$collectInitiallyOccupiedSignalBlocks$18" // forge
+            //"lambda$collectInitiallyOccupiedSignalBlocks$20", // FABRIC
+            "lambda$collectInitiallyOccupiedSignalBlocks$26" // forge
         },
         at = @At("HEAD"),
         cancellable = true
@@ -269,7 +272,7 @@ public abstract class MixinTrain implements IOccupiedCouplers, IIndexedSchedule,
     }
 
     @Inject(method = "write", at = @At("RETURN"))
-    private void writeOccupiedCouplers(DimensionPalette dimensions, CallbackInfoReturnable<CompoundTag> cir) {
+    private void writeOccupiedCouplers(DimensionPalette dimensions, HolderLookup.Provider registries, CallbackInfoReturnable<CompoundTag> cir) {
         CompoundTag tag = cir.getReturnValue();
         tag.put("OccupiedCouplers", NBTHelper.writeCompoundList(railways$occupiedCouplers, uid -> {
             CompoundTag compoundTag = new CompoundTag();
@@ -284,9 +287,9 @@ public abstract class MixinTrain implements IOccupiedCouplers, IIndexedSchedule,
     }
 
     @Inject(method = "read", at = @At("RETURN"))
-    private static void readOccupiedCouplers(CompoundTag tag, Map<UUID, TrackGraph> trackNetworks,
-                                             DimensionPalette dimensions, CallbackInfoReturnable<Train> cir,
-                                             @Local Train train) {
+    private static void readOccupiedCouplers(CompoundTag tag, HolderLookup.Provider registries,
+                                             Map<UUID, TrackGraph> trackNetworks, DimensionPalette dimensions,
+                                             CallbackInfoReturnable<Train> cir, @Local Train train) {
         NBTHelper.iterateCompoundList(tag.getList("OccupiedCouplers", Tag.TAG_COMPOUND),
             c -> ((IOccupiedCouplers) train).railways$getOccupiedCouplers().add(c.getUUID("Id")));
         ((IIndexedSchedule) train).railways$setIndex(tag.getInt("ScheduleHolderIndex"));

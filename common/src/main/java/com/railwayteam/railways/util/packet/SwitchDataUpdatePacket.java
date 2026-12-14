@@ -18,72 +18,75 @@
 
 package com.railwayteam.railways.util.packet;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.railwayteam.railways.content.switches.TrackSwitchBlock;
 import com.railwayteam.railways.content.switches.TrainHUDSwitchExtension;
-import com.railwayteam.railways.multiloader.S2CPacket;
+import com.railwayteam.railways.registry.CRPackets;
 
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.codec.StreamCodec;
 
-public class SwitchDataUpdatePacket implements S2CPacket {
+public class SwitchDataUpdatePacket implements ClientboundPacketPayload {
+    public static final StreamCodec<ByteBuf, SwitchDataUpdatePacket> STREAM_CODEC = new StreamCodec<>() {
+        @Override
+        public @NotNull SwitchDataUpdatePacket decode(@NotNull ByteBuf buf) {
+            if (buf.readBoolean()) {
+                return SwitchDataUpdatePacket.cleared();
+            } else {
+                return new SwitchDataUpdatePacket(
+                    TrackSwitchBlock.SwitchState.values()[buf.readInt()],
+                    buf.readBoolean(),
+                    buf.readBoolean(),
+                    buf.readBoolean()
+                );
+            }
+        }
 
-    final boolean clear;
-    final TrackSwitchBlock.SwitchState state;
-    final boolean automatic;
-    final boolean isWrong;
-    final boolean isLocked;
+        @Override
+        public void encode(@NotNull ByteBuf buf, @NotNull SwitchDataUpdatePacket value) {
+            buf.writeBoolean(value.clear);
+            if (value.clear) return;
+            buf.writeInt(value.state.ordinal());
+            buf.writeBoolean(value.automatic);
+            buf.writeBoolean(value.isWrong);
+            buf.writeBoolean(value.isLocked);
+        }
+    };
 
-    public SwitchDataUpdatePacket(TrackSwitchBlock.SwitchState state, boolean automatic, boolean isWrong, boolean isLocked) {
+    private final TrackSwitchBlock.SwitchState state;
+    private final boolean automatic;
+    private final boolean isWrong;
+    private final boolean isLocked;
+    private final boolean clear;
+
+    private SwitchDataUpdatePacket(TrackSwitchBlock.SwitchState state, boolean automatic, boolean isWrong, boolean isLocked, boolean clear) {
         this.state = state;
         this.automatic = automatic;
         this.isWrong = isWrong;
         this.isLocked = isLocked;
-        this.clear = false;
+        this.clear = clear;
     }
 
-    protected SwitchDataUpdatePacket() {
-        this.state = null;
-        this.automatic = false;
-        this.isWrong = false;
-        this.isLocked = false;
-        this.clear = true;
+    public SwitchDataUpdatePacket(@NotNull TrackSwitchBlock.SwitchState state, boolean automatic, boolean isWrong, boolean isLocked) {
+        this(state, automatic, isWrong, isLocked, false);
     }
 
-    public static SwitchDataUpdatePacket clear() {
+    private SwitchDataUpdatePacket() {
+        this(null, false, false, false, true);
+    }
+
+    public static SwitchDataUpdatePacket cleared() {
         return new SwitchDataUpdatePacket();
-    }
-
-    public SwitchDataUpdatePacket(FriendlyByteBuf buf) {
-        clear = buf.readBoolean();
-        if (clear) {
-            state = null;
-            automatic = false;
-            isWrong = false;
-            isLocked = false;
-        } else {
-            state = TrackSwitchBlock.SwitchState.values()[buf.readInt()];
-            automatic = buf.readBoolean();
-            isWrong = buf.readBoolean();
-            isLocked = buf.readBoolean();
-        }
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeBoolean(clear);
-        if (!clear) {
-            buffer.writeInt(state.ordinal());
-            buffer.writeBoolean(automatic);
-            buffer.writeBoolean(isWrong);
-            buffer.writeBoolean(isLocked);
-        }
     }
 
     @Override
     @Environment(EnvType.CLIENT)
-    public void handle(Minecraft mc) {
+    public void handle(LocalPlayer player) {
         if (clear) {
             TrainHUDSwitchExtension.switchState = null;
         } else {
@@ -92,5 +95,10 @@ public class SwitchDataUpdatePacket implements S2CPacket {
             TrainHUDSwitchExtension.isWrong = isWrong;
             TrainHUDSwitchExtension.isLocked = isLocked;
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.SWITCH_DATA_UPDATE;
     }
 }

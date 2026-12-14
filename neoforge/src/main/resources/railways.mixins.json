@@ -5,7 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "Steam_Rails-neoforge-refmap.json",
   "client": [
-    "client.ClientPacketListenerMixin",
     "client.TrackBlockOutlineMixin",
     "client.TrainHUDMixin"
   ],
@@ -18,7 +17,6 @@
     "ItemStackMixin",
     "MixinLootDataManager",
     "RollingModeMixin",
-    "ServerGamePacketListenerImplMixin",
     "TrainMixin",
     "TrainRelocationPacketMixin",
     "self.BoilerBlockMixin"

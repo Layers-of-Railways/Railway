@@ -19,22 +19,15 @@
 package com.railwayteam.railways.util.packet;
 
 import com.railwayteam.railways.content.conductor.ConductorEntity;
-import com.railwayteam.railways.multiloader.C2SPacket;
 import com.railwayteam.railways.registry.CRPackets;
 
-import net.minecraft.network.FriendlyByteBuf;
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ServerboundPacketPayload;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 
-public class DismountCameraPacket implements C2SPacket {
-    public DismountCameraPacket() {
-    }
-
-    public DismountCameraPacket(FriendlyByteBuf buf) {
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-    }
+public record DismountCameraPacket implements ServerboundPacketPayload {
+    public static final StreamCodec<ByteBuf, DismountCameraPacket> STREAM_CODEC = StreamCodec.unit(new DismountCameraPacket());
 
     @Override
     public void handle(ServerPlayer sender) {
@@ -43,5 +36,10 @@ public class DismountCameraPacket implements C2SPacket {
         } else {
             CRPackets.PACKETS.sendTo(sender, new SetCameraViewPacket(sender));
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.DISMOUNT_CAMERA;
     }
 }

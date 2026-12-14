@@ -26,6 +26,12 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
+import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
+
 import org.jetbrains.annotations.NotNull;
 
 import com.railwayteam.railways.Railways;
@@ -57,6 +63,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 
+import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.lang.Lang;
 import net.createmod.catnip.lang.LangBuilder;
@@ -67,6 +74,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
@@ -482,6 +490,9 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
     public enum OperationMode {
         NONE, COUPLING, DECOUPLING;
 
+        public static final StreamCodec<ByteBuf, OperationMode> STREAM_CODEC =
+            CatnipStreamCodecBuilders.ofEnum(OperationMode.class);
+
         public boolean permitted(AllowedOperationMode allowedMode) {
             return this == OperationMode.NONE || allowedMode == AllowedOperationMode.BOTH || (allowedMode == AllowedOperationMode.COUPLING && this == OperationMode.COUPLING) ||
                 (allowedMode == AllowedOperationMode.DECOUPLING && this == OperationMode.DECOUPLING);
@@ -553,7 +564,17 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
     }
 
     public static class ClientInfo {
-
+        private static final StreamCodec<RegistryFriendlyByteBuf, MutableComponent> MUTABLE_COMPONENT_STREAM_CODEC =
+            ComponentSerialization.STREAM_CODEC.map(Component::copy, Component::copy);
+        public static final StreamCodec<RegistryFriendlyByteBuf, ClientInfo> STREAM_CODEC = StreamCodec.composite(
+            OperationMode.STREAM_CODEC, ci -> ci.mode,
+            ByteBufCodecs.STRING_UTF8, ci -> ci.trainName1,
+            ByteBufCodecs.STRING_UTF8, ci -> ci.trainName2,
+            ByteBufCodecs.BOOL, ci -> ci.edgePointsOk,
+            MUTABLE_COMPONENT_STREAM_CODEC, ci -> ci.error,
+            MUTABLE_COMPONENT_STREAM_CODEC, ci -> ci.error2,
+            ClientInfo::new
+        );
         public static final ClientInfo FALLBACK = new ClientInfo(OperationMode.NONE, "??", "??", false, Component.literal("??"), Component.literal("??"));
 
         public OperationMode mode;

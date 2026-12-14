@@ -21,48 +21,37 @@ package com.railwayteam.railways.util.packet;
 import java.util.UUID;
 
 import com.railwayteam.railways.mixin.AccessorTrain;
-import com.railwayteam.railways.multiloader.S2CPacket;
+import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.trains.entity.Train;
 
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 
-public class AddTrainEndPacket implements S2CPacket {
-    final UUID trainId;
-    final UUID backTrainId;
-    final int middleSpacing;
-    final boolean doubleEnded;
+public record AddTrainEndPacket(UUID trainId, UUID backTrainId, int middleSpacing, boolean doubleEnded) implements ClientboundPacketPayload {
+    public static final StreamCodec<ByteBuf, AddTrainEndPacket> STREAM_CODEC = StreamCodec.composite(
+        UUIDUtil.STREAM_CODEC, AddTrainEndPacket::trainId,
+        UUIDUtil.STREAM_CODEC, AddTrainEndPacket::backTrainId,
+        ByteBufCodecs.VAR_INT, AddTrainEndPacket::middleSpacing,
+        ByteBufCodecs.BOOL, AddTrainEndPacket::doubleEnded,
+        AddTrainEndPacket::new
+    );
 
     public AddTrainEndPacket(Train train, Train backTrain, int middleSpacing, boolean doubleEnded) {
-        trainId = train.id;
-        this.backTrainId = backTrain.id;
-        this.middleSpacing = middleSpacing;
-        this.doubleEnded = doubleEnded;
-    }
-
-    public AddTrainEndPacket(FriendlyByteBuf buf) {
-        trainId = buf.readUUID();
-        backTrainId = buf.readUUID();
-        middleSpacing = buf.readInt();
-        doubleEnded = buf.readBoolean();
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeUUID(this.trainId);
-        buffer.writeUUID(this.backTrainId);
-        buffer.writeInt(this.middleSpacing);
-        buffer.writeBoolean(this.doubleEnded);
+        this(train.id, backTrain.id, middleSpacing, doubleEnded);
     }
 
     @Override
     @Environment(EnvType.CLIENT)
-    public void handle(Minecraft mc) {
-        Level level = mc.level;
+    public void handle(LocalPlayer player) {
+        Level level = player.level;
         if (level != null) {
             Train train = CreateClient.RAILWAYS.trains.get(trainId);
             Train backTrain = CreateClient.RAILWAYS.trains.get(backTrainId);
@@ -86,5 +75,10 @@ public class AddTrainEndPacket implements S2CPacket {
                 CreateClient.RAILWAYS.trains.remove(backTrainId);
             }
         }
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.ADD_TRAIN_END;
     }
 }

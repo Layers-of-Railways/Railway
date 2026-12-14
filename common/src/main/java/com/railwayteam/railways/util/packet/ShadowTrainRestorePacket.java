@@ -19,27 +19,23 @@
 package com.railwayteam.railways.util.packet;
 
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
-import com.railwayteam.railways.mixin.AccessorTrainPacket;
 import com.railwayteam.railways.mixin.AccessorTrainRelocator;
-import com.railwayteam.railways.multiloader.S2CPacket;
+import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.content.trains.entity.Train;
-import com.simibubi.create.content.trains.entity.TrainPacket;
 
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 
-public record ShadowTrainRestorePacket(Train train) implements S2CPacket {
-    public ShadowTrainRestorePacket(FriendlyByteBuf buf) {
-        this(((AccessorTrainPacket) new TrainPacket(buf)).railways$getTrain());
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        new TrainPacket(train, true).write(buffer);
-    }
+public record ShadowTrainRestorePacket(Train train) implements ClientboundPacketPayload {
+    public static final StreamCodec<RegistryFriendlyByteBuf, ShadowTrainRestorePacket> STREAM_CODEC =
+        Train.STREAM_CODEC.map(ShadowTrainRestorePacket::new, ShadowTrainRestorePacket::train);
 
     @Override
-    public void handle(Minecraft mc) {
+    public void handle(LocalPlayer player) {
+        Minecraft mc = Minecraft.getInstance();
         mc.execute(() -> {
             if (mc.player == null) return;
 
@@ -48,5 +44,10 @@ public record ShadowTrainRestorePacket(Train train) implements S2CPacket {
             AccessorTrainRelocator.railways$setRelocatingEntityId(-1);
             ShadowRealm.clientShadowRestoringTrain = train;
         });
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.SHADOW_TRAIN_RESTORE;
     }
 }

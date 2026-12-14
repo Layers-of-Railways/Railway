@@ -27,7 +27,7 @@ import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
 import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.compat.tweakeroo.TweakerooCompat;
 import com.railwayteam.railways.registry.CRPackets;
-import com.railwayteam.railways.util.packet.CameraMovePacket;
+import com.railwayteam.railways.util.packet.CameraMoveC2SPacket;
 import com.railwayteam.railways.util.packet.DismountCameraPacket;
 import com.railwayteam.railways.util.packet.SpyConductorInteractPacket;
 
@@ -171,7 +171,7 @@ public class ConductorPossessionController {
 
                 // update the server with the camera's position
 
-                //CRPackets.PACKETS.send(new CameraMovePacket(camera, camera.getYRot(), camera.getXRot()));
+                //CRPackets.PACKETS.send(new CameraMoveC2SPacket(camera, camera.getYRot(), camera.getXRot()));
 
                 double d = cam.getX() - cam.xLast;
                 double e = cam.getY() - cam.yLast;
@@ -182,7 +182,7 @@ public class ConductorPossessionController {
                 boolean bl3 = Mth.lengthSquared(d, e, f) > Mth.square(2.0E-4) || positionReminder >= 20;
                 boolean bl5 = g != 0.0 || h != 0.0;
                 if (bl3 || bl5)
-                    CRPackets.PACKETS.send(new CameraMovePacket(cam,
+                    CRPackets.PACKETS.send(new CameraMoveC2SPacket(cam,
                         new ServerboundMovePlayerPacket.PosRot(cam.getX(), cam.getY(), cam.getZ(),
                             cam.getYRot(), cam.getXRot(), cam.onGround())));
             }

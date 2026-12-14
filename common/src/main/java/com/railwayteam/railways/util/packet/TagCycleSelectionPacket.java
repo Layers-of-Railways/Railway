@@ -19,31 +19,27 @@
 package com.railwayteam.railways.util.packet;
 
 import com.railwayteam.railways.content.cycle_menu.TagCycleHandlerServer;
-import com.railwayteam.railways.multiloader.C2SPacket;
+import com.railwayteam.railways.registry.CRPackets;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.FriendlyByteBuf;
+import net.createmod.catnip.net.base.ServerboundPacketPayload;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 
-public class TagCycleSelectionPacket implements C2SPacket {
-    final Item target;
-
-    public TagCycleSelectionPacket(Item target) {
-        this.target = target;
-    }
-
-    public TagCycleSelectionPacket(FriendlyByteBuf buf) {
-        target = BuiltInRegistries.ITEM.get(buf.readResourceLocation());
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeResourceLocation(BuiltInRegistries.ITEM.getKey(target));
-    }
+public record TagCycleSelectionPacket(Item target) implements ServerboundPacketPayload {
+    public static final StreamCodec<RegistryFriendlyByteBuf, TagCycleSelectionPacket> STREAM_CODEC =
+        ByteBufCodecs.registry(Registries.ITEM).map(TagCycleSelectionPacket::new, TagCycleSelectionPacket::target);
 
     @Override
     public void handle(ServerPlayer sender) {
         TagCycleHandlerServer.select(sender, target);
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.TAG_CYCLE_SELECTION;
     }
 }

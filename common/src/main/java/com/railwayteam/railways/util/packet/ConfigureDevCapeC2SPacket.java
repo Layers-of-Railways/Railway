@@ -18,29 +18,31 @@
 
 package com.railwayteam.railways.util.packet;
 
-import com.railwayteam.railways.multiloader.C2SPacket;
 import com.railwayteam.railways.multiloader.PlayerSelection;
 import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.DevCapeUtils;
 
-import net.minecraft.network.FriendlyByteBuf;
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.net.base.ServerboundPacketPayload;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 
-public record ConfigureDevCapeC2SPacket(boolean useDevCape) implements C2SPacket {
-
-    public ConfigureDevCapeC2SPacket(FriendlyByteBuf buf) {
-        this(buf.readBoolean());
-    }
-
-    @Override
-    public void write(FriendlyByteBuf buffer) {
-        buffer.writeBoolean(useDevCape);
-    }
+public record ConfigureDevCapeC2SPacket(boolean useDevCape) implements ServerboundPacketPayload {
+    public static final StreamCodec<ByteBuf, ConfigureDevCapeC2SPacket> STREAM_CODEC = ByteBufCodecs.BOOL.map(
+        ConfigureDevCapeC2SPacket::new,
+        ConfigureDevCapeC2SPacket::useDevCape
+    );
 
     @Override
     public void handle(ServerPlayer sender) {
         DevCapeUtils.usageStatusServerside.put(sender.getUUID(), useDevCape);
 
         CRPackets.PACKETS.sendTo(PlayerSelection.all(), new ConfigureDevCapeS2CPacket(sender.getUUID(), useDevCape));
+    }
+
+    @Override
+    public PacketTypeProvider getTypeProvider() {
+        return CRPackets.CONFIGURE_DEV_CAPE_C2S;
     }
 }

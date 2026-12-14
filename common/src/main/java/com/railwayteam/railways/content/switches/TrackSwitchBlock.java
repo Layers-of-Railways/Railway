@@ -18,6 +18,10 @@
 
 package com.railwayteam.railways.content.switches;
 
+import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
+import net.minecraft.network.codec.StreamCodec;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -78,6 +82,8 @@ public abstract class TrackSwitchBlock extends HorizontalDirectionalBlock implem
     public enum SwitchState implements StringRepresentable {
         NORMAL(0), REVERSE_LEFT(-1),
         REVERSE_RIGHT(1);
+
+        public static final StreamCodec<ByteBuf, SwitchState> STREAM_CODEC = CatnipStreamCodecBuilders.ofEnum(SwitchState.class);
 
         private final int direction;
 
