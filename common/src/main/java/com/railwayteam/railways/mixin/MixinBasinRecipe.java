@@ -24,16 +24,18 @@ import org.spongepowered.asm.mixin.injection.At;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.mixin_interfaces.RecipeManagerDuck;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 
 @Mixin(BasinRecipe.class)
-public class MixinBasingRecipe {
+public class MixinBasinRecipe {
     @WrapOperation(
         method = "apply(Lcom/simibubi/create/content/processing/basin/BasinBlockEntity;Lnet/minecraft/world/item/crafting/Recipe;Z)Z",
         at = @At(
@@ -43,8 +45,9 @@ public class MixinBasingRecipe {
     )
     private static boolean fixDyeWastingRecipe(Ingredient instance, ItemStack stack, Operation<Boolean> original, BasinBlockEntity basin, Recipe<?> recipe, boolean test) {
         Level level;
-        if (Railways.MOD_ID.equals(recipe.getId().getNamespace()) && (level = basin.getLevel()) != null) {
-            if (ItemStack.isSameItem(stack, recipe.getResultItem(level.registryAccess()))) {
+        if ((level = basin.getLevel()) != null) {
+            ResourceLocation recipeId = ((RecipeManagerDuck) level.getRecipeManager()).railways$getRecipeId(recipe);
+            if (Railways.MOD_ID.equals(recipeId.getNamespace()) && ItemStack.isSameItem(stack, recipe.getResultItem(level.registryAccess()))) {
                 return false;
             }
         }

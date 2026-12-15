@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.config.CRConfigs;
+import com.railwayteam.railways.registry.CRDataComponents;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.contraptions.ContraptionHandlerClient;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
@@ -31,7 +32,6 @@ import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -54,8 +54,7 @@ public class MixinContraptionHandlerClient {
             return original.call(vec3, entity);
 
         ItemStack stack = player.getItemInHand(interactionHand);
-        CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.getBoolean("ShadowHammer")) {
+        if (!stack.has(CRDataComponents.SHADOW_HAMMER)) {
             if (!(player.isCreative() && CRConfigs.client().universalShadowWrench.get()))
                 return original.call(vec3, entity);
         }

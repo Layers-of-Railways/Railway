@@ -20,15 +20,14 @@ package com.railwayteam.railways.mixin.client;
 
 import java.util.List;
 
-import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.mixin_interfaces.ILimited;
+import com.railwayteam.railways.util.packet.StationEditLimitPacket;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TrainIconType;
 import com.simibubi.create.content.trains.station.AbstractStationScreen;
@@ -40,9 +39,9 @@ import com.simibubi.create.foundation.gui.widget.ScrollInput;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.platform.CatnipServices;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -62,21 +61,14 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
     private void initCheckbox(CallbackInfo ci) {
         int x = guiLeft;
         int y = guiTop;
-        limitEnableCheckbox = new Checkbox(x + background.getWidth() - 98, y + background.getHeight() - 26, 50, 20, Component.translatable("railways.station.train_limit"), station != null && ((ILimited) station).isLimitEnabled(), true) {
-            @Override
-            public void onPress() {
-                super.onPress();
-                CatnipServices.NETWORK.sendToServer(ILimited.makeLimitEnabledPacket(blockEntity.getBlockPos(), this.selected()));
-            }
-
-            @Override
-            public void renderWidget(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-                super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
-                if (this.isHoveredOrFocused()) {
-                    guiGraphics.renderComponentTooltip(font, ImmutableList.of(Component.translatable("railways.station.train_limit.tooltip.1"), Component.translatable("railways.station.train_limit.tooltip.2")), mouseX, mouseY);
-                }
-            }
-        };
+        limitEnableCheckbox = Checkbox.builder(Component.translatable("railways.station.train_limit"), font)
+            .pos(x + background.getWidth() - 98, y + background.getHeight() - 26)
+            .maxWidth(50)
+            .selected(station != null && ((ILimited) station).isLimitEnabled())
+            // todo check rendering of tooltip
+            .tooltip(Tooltip.create(Component.translatable("railways.station.train_limit.tooltip.1").append(Component.translatable("railways.station.train_limit.tooltip.2"))))
+            .onValueChange(($, value) -> CatnipServices.NETWORK.sendToServer(new StationEditLimitPacket(blockEntity.getBlockPos(), value)))
+            .build();
         addRenderableWidget(limitEnableCheckbox);
 
         iconTypes = TrainIconType.REGISTRY.keySet()
@@ -90,7 +82,7 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
             Train train = displayedTrain.get();
             if (train != null) {
                 train.icon = TrainIconType.byId(iconTypes.get(s));
-                CatnipServices.NETWORK.sendToServer(new TrainEditPacket(train.id, trainNameBox.getValue(), train.icon.getId(), train.mapColorIndex));
+                CatnipServices.NETWORK.sendToServer(new TrainEditPacket.Serverbound(train.id, trainNameBox.getValue(), train.icon.getId(), train.mapColorIndex));
             }
         });
         iconTypeScroll.active = false;

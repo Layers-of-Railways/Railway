@@ -20,17 +20,16 @@ package com.railwayteam.railways.util.neoforge;
 
 import java.nio.file.Path;
 
-import com.simibubi.create.AllPackets;
-import com.simibubi.create.content.trains.HonkPacket;
-import com.simibubi.create.content.trains.entity.Train;
+import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.chunk.LevelChunk;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.level.ChunkEvent;
-import net.minecraftforge.fml.loading.FMLLoader;
-import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 public class UtilsImpl {
     public static Path configDir() {
@@ -41,19 +40,19 @@ public class UtilsImpl {
         return !FMLLoader.isProduction();
     }
 
-    public static void sendHonkPacket(Train train, boolean isHonk) {
-        AllPackets.getChannel().send(PacketDistributor.ALL.noArg(), new HonkPacket(train, isHonk));
-    }
-
     public static void postChunkEventClient(LevelChunk chunk, boolean load) {
         if (load) {
-            MinecraftForge.EVENT_BUS.post(new ChunkEvent.Load(chunk, false));
+            NeoForge.EVENT_BUS.post(new ChunkEvent.Load(chunk, false));
         } else {
-            MinecraftForge.EVENT_BUS.post(new ChunkEvent.Unload(chunk));
+            NeoForge.EVENT_BUS.post(new ChunkEvent.Unload(chunk));
         }
     }
 
     public static Path modsDir() {
         return FMLPaths.MODSDIR.get();
+    }
+
+    public static @Nullable MinecraftServer getCurrentServer() {
+        return ServerLifecycleHooks.getCurrentServer();
     }
 }

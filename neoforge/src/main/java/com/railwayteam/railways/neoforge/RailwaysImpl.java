@@ -22,8 +22,6 @@ import java.net.URI;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.railwayteam.railways.registry.neoforge.CRDataComponentsImpl;
-
 import org.apache.logging.log4j.core.LoggerContext;
 import org.apache.logging.log4j.core.config.ConfigurationFactory;
 import org.apache.logging.log4j.core.config.ConfigurationSource;
@@ -33,9 +31,11 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.config.neoforge.CRConfigsImpl;
 import com.railwayteam.railways.content.fuel.tank.FuelTankBlock;
 import com.railwayteam.railways.multiloader.CommandRegistrar;
+import com.railwayteam.railways.registry.neoforge.CRArmorMaterialsImpl;
 import com.railwayteam.railways.registry.neoforge.CRBlockEntitiesImpl;
 import com.railwayteam.railways.registry.neoforge.CRBlocksImpl;
 import com.railwayteam.railways.registry.neoforge.CRCreativeModeTabsImpl;
+import com.railwayteam.railways.registry.neoforge.CRDataComponentsImpl;
 import com.railwayteam.railways.registry.neoforge.CRMountedStorageTypesImpl;
 import com.railwayteam.railways.registry.neoforge.CRParticleTypesParticleEntryImpl;
 import com.railwayteam.railways.util.Utils;
@@ -69,6 +69,7 @@ public class RailwaysImpl {
         RailwaysImpl.modEventBus = modEventBus;
         CRCreativeModeTabsImpl.register(modEventBus);
         CRDataComponentsImpl.register(modEventBus);
+        CRArmorMaterialsImpl.register(modEventBus);
         Railways.init();
 
         CRConfigsImpl.register(ModLoadingContext.get(), modContainer);

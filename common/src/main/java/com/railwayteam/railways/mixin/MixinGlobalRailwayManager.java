@@ -27,11 +27,14 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.mixin_interfaces.IShadowTrain;
 import com.railwayteam.railways.mixin_interfaces.RailwaySavedDataDuck;
+import com.railwayteam.railways.util.Utils;
 import com.simibubi.create.content.trains.GlobalRailwayManager;
 import com.simibubi.create.content.trains.RailwaySavedData;
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.graph.DimensionPalette;
+
+import net.minecraft.core.HolderLookup;
 
 @Mixin(GlobalRailwayManager.class)
 public class MixinGlobalRailwayManager {
@@ -41,10 +44,11 @@ public class MixinGlobalRailwayManager {
     @WrapOperation(method = "tickTrains", at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/trains/entity/Train;invalid:Z", opcode = Opcodes.GETFIELD))
     private boolean removeShadowTrains(Train instance, Operation<Boolean> original) {
         if (instance instanceof IShadowTrain shadowTrain && shadowTrain.railways$isShadow()) {
+            HolderLookup.Provider registries = Utils.getCurrentServer().registryAccess();
             // write all carriages to store their entities
             DimensionPalette dimensions = new DimensionPalette();
             for (Carriage carriage : instance.carriages) {
-                carriage.write(dimensions);
+                carriage.write(dimensions, registries);
             }
             ((RailwaySavedDataDuck) savedData).railway$getShadowTrains().put(instance.id, instance);
             ((RailwaySavedDataDuck) savedData).railways$getShadowKeys().put(shadowTrain.railways$getShadowKey(), instance.id);

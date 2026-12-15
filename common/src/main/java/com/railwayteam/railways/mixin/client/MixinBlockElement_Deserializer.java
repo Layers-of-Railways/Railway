@@ -27,9 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.google.gson.JsonObject;
 import com.llamalad7.mixinextras.sugar.Local;
 
-import net.minecraft.client.renderer.block.model.BlockElement;
-
-@Mixin(BlockElement.Deserializer.class)
+@Mixin(targets = "net.minecraft.client.renderer.block.model.BlockElement$Deserializer")
 public class MixinBlockElement_Deserializer {
     @Inject(method = "getFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/model/BlockElement$Deserializer;getVector3f(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lorg/joml/Vector3f;", shift = At.Shift.BY, by = 2), cancellable = true)
     private void shutUpSizeLimitFrom(JsonObject json, CallbackInfoReturnable<Vector3f> cir, @Local Vector3f vector3f) {

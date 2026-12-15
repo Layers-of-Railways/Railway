@@ -24,9 +24,12 @@ import java.util.Locale;
 import org.jetbrains.annotations.Nullable;
 
 import com.railwayteam.railways.Railways;
+import com.simibubi.create.content.trains.HonkPacket.Clientbound;
 import com.simibubi.create.content.trains.entity.Train;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
+import net.createmod.catnip.platform.CatnipServices;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.chunk.LevelChunk;
 
 public class Utils {
@@ -65,13 +68,17 @@ public class Utils {
         }
     }
 
-    @ExpectPlatform
     public static void sendHonkPacket(Train train, boolean isHonk) {
-        throw new AssertionError();
+        CatnipServices.NETWORK.sendToAllClients(new Clientbound(train, isHonk));
     }
 
     @ExpectPlatform
     public static void postChunkEventClient(LevelChunk chunk, boolean load) {
+        throw new AssertionError();
+    }
+
+    @ExpectPlatform
+    public static @Nullable MinecraftServer getCurrentServer() {
         throw new AssertionError();
     }
 }

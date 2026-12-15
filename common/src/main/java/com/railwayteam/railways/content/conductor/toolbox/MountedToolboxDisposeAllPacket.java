@@ -36,6 +36,10 @@ public record MountedToolboxDisposeAllPacket(int toolboxCarrierId) implements Se
         MountedToolboxDisposeAllPacket::toolboxCarrierId
     );
 
+    public MountedToolboxDisposeAllPacket(ConductorEntity entity) {
+        this(entity.getId());
+    }
+
     @Override
     public void handle(ServerPlayer player) {
         Level world = player.level;

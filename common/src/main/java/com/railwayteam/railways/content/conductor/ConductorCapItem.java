@@ -22,6 +22,8 @@ import java.util.Locale;
 
 import javax.annotation.Nonnull;
 
+import com.railwayteam.railways.registry.CRArmorMaterials;
+
 import org.jetbrains.annotations.NotNull;
 
 import com.railwayteam.railways.Railways;
@@ -48,7 +50,7 @@ public abstract class ConductorCapItem extends ArmorItem {
     public final String textureStr;
 
     protected ConductorCapItem(Properties props, DyeColor color) {
-        super(new ConductorArmorMaterial(), Type.HELMET, props);
+        super(CRArmorMaterials.CONDUCTOR_CAP, Type.HELMET, props);
         this.color = color;
         String colorName = color.getName().toLowerCase(Locale.ROOT);
         this.textureId = Railways.asResource("textures/entity/caps/%s_conductor_cap.png".formatted(colorName));
@@ -89,47 +91,5 @@ public abstract class ConductorCapItem extends ArmorItem {
             return InteractionResult.SUCCESS;
         }
         return super.useOn(ctx);
-    }
-
-    static class ConductorArmorMaterial implements ArmorMaterial {
-        @Override
-        public int getDurabilityForType(@NotNull Type type) {
-            return 0;
-        }
-
-        @Override
-        public int getDefenseForType(@NotNull Type type) {
-            return 0;
-        }
-
-        @Override
-        public int getEnchantmentValue() {
-            return 0;
-        }
-
-        @Override
-        public @NotNull SoundEvent getEquipSound() {
-            return SoundEvents.ARMOR_EQUIP_LEATHER;
-        }
-
-        @Override
-        public @NotNull Ingredient getRepairIngredient() {
-            return Ingredient.EMPTY;
-        }
-
-        @Override
-        public @NotNull String getName() {
-            return "conductor_cap";
-        }
-
-        @Override
-        public float getToughness() {
-            return 0;
-        }
-
-        @Override
-        public float getKnockbackResistance() {
-            return 0;
-        }
     }
 }

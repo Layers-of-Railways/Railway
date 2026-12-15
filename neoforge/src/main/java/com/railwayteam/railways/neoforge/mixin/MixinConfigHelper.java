@@ -1,6 +1,6 @@
 /*
  * Steam 'n' Rails
- * Copyright (c) 2022-2025 The Railways Team
+ * Copyright (c) 2022-2026 The Railways Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -16,7 +16,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.mixin;
+package com.railwayteam.railways.neoforge.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,12 +24,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.railwayteam.railways.Railways;
-import com.railwayteam.railways.config.CRConfigs;
+import com.railwayteam.railways.config.neoforge.CRConfigsImpl;
 
 import net.createmod.catnip.config.ui.ConfigHelper;
 
-import net.minecraftforge.fml.config.IConfigSpec;
-import net.minecraftforge.fml.config.ModConfig;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 @Mixin(value = ConfigHelper.class, remap = false)
 public class MixinConfigHelper {
@@ -39,10 +39,10 @@ public class MixinConfigHelper {
             cir.setReturnValue(true);
     }
 
-    @Inject(method = "findForgeConfigSpecFor", at = @At("HEAD"), cancellable = true)
-    private static void returnSNRConfig(ModConfig.Type type, String modID, CallbackInfoReturnable<IConfigSpec<?>> cir) {
+    @Inject(method = "findModConfigSpecFor", at = @At("HEAD"), cancellable = true)
+    private static void returnSNRConfig(ModConfig.Type type, String modID, CallbackInfoReturnable<ModConfigSpec> cir) {
         if (modID.equals(Railways.MOD_ID)) {
-            cir.setReturnValue(CRConfigs.byType(type).specification);
+            cir.setReturnValue(CRConfigsImpl.byType(type).specification);
         }
     }
 }

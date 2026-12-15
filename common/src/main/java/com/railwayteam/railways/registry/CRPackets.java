@@ -41,6 +41,7 @@ import com.railwayteam.railways.util.packet.OverridableSignalPacket;
 import com.railwayteam.railways.util.packet.SetCameraViewPacket;
 import com.railwayteam.railways.util.packet.ShadowTrainRestorePacket;
 import com.railwayteam.railways.util.packet.SpyConductorInteractPacket;
+import com.railwayteam.railways.util.packet.StationEditLimitPacket;
 import com.railwayteam.railways.util.packet.SwitchDataUpdatePacket;
 import com.railwayteam.railways.util.packet.TagCycleSelectionPacket;
 import com.railwayteam.railways.util.packet.TrackCouplerClientInfoPacket;
@@ -64,6 +65,7 @@ public enum CRPackets implements PacketTypeProvider {
     CONFIGURE_DEV_CAPE_C2S(ConfigureDevCapeC2SPacket.class, ConfigureDevCapeC2SPacket.STREAM_CODEC),
     TAG_CYCLE_SELECTION(TagCycleSelectionPacket.class, TagCycleSelectionPacket.STREAM_CODEC),
     CURVED_TRACK_HANDCAR_PLACEMENT(CurvedTrackHandcarPlacementPacket.class, CurvedTrackHandcarPlacementPacket.STREAM_CODEC),
+    STATION_EDIT_LIMIT(StationEditLimitPacket.class, StationEditLimitPacket.STREAM_CODEC),
 
     // S2C
     JUKEBOX_CART(JukeboxCartPacket.class, JukeboxCartPacket.STREAM_CODEC),

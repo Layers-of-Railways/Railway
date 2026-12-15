@@ -15,6 +15,7 @@
     "ContainerLevelAccessMixin",
     "FluidNetworkMixin",
     "ItemStackMixin",
+    "MixinConfigHelper",
     "MixinLootDataManager",
     "RollingModeMixin",
     "TrainMixin",

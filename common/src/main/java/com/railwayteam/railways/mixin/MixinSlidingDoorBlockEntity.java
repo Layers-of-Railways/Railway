@@ -31,6 +31,7 @@ import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlockEntity
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 
@@ -44,8 +45,8 @@ public class MixinSlidingDoorBlockEntity implements SlidingDoorMode.IHasDoorMode
         SlidingDoorBlockEntity this_ = (SlidingDoorBlockEntity) (Object) this;
         railways$doorModeScroll = new ScrollOptionBehaviour<>(SlidingDoorMode.class, Component.translatable("create.sliding_door.mode"), this_, new SlidingDoorMode.SlidingDoorValueBoxTransform()) {
             @Override
-            public void read(CompoundTag nbt, boolean clientPacket) {
-                super.read(nbt, clientPacket);
+            public void read(CompoundTag nbt, Provider registries, boolean clientPacket) {
+                super.read(nbt, registries, clientPacket);
                 setValue(value); // ensure that it is properly bounded
             }
         };

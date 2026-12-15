@@ -50,7 +50,7 @@ public record MountedToolboxSyncPacket(int id, CompoundTag nbt) implements Clien
         if (level != null) {
             Entity target = level.getEntity(this.id);
             if (target instanceof ConductorEntity conductor) {
-                conductor.getOrCreateToolboxHolder().read(this.nbt, true);
+                conductor.getOrCreateToolboxHolder().read(this.nbt, level.registryAccess(), true);
             }
         }
     }

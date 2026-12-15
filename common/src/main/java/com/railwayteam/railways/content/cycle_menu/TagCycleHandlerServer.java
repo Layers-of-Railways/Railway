@@ -22,6 +22,8 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
 import com.railwayteam.railways.registry.CRPalettes;
 
+import com.railwayteam.railways.util.ItemUtils;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -45,7 +47,7 @@ public class TagCycleHandlerServer {
         TagKey<Item> targetTag = CYCLE_TRACKER.getCycleTag(target);
         if (handTag == null || !handTag.equals(targetTag)) return false;
         ItemStack newStack = new ItemStack(target, handStack.getCount());
-        newStack.applyComponentsAndValidate(handStack.getComponentsPatch());
+        ItemUtils.copyStackData(handStack, newStack);
         player.setItemInHand(hand, newStack);
         return true;
     }

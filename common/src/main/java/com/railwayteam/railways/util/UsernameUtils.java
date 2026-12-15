@@ -43,17 +43,16 @@ public enum UsernameUtils {
     public String getName(UUID uuid) {
         if (uuid == null) return "Unknown";
         if (!uuidNameMap.containsKey(uuid)) {
-            if (Minecraft.getInstance().getUser().getUuid().equals(uuid.toString())) {
+            if (Minecraft.getInstance().getUser().getProfileId().equals(uuid)) {
                 uuidNameMap.put(uuid, Minecraft.getInstance().getUser().getName());
                 return uuidNameMap.get(uuid);
             }
             if (!tried.contains(uuid)) {
                 CompletableFuture.runAsync(() -> {
-                    HttpClient client = HttpClient.newHttpClient();
-                    HttpRequest request = HttpRequest.newBuilder(URI.create(url + uuid.toString().replace("-", "")))
-                        .GET()
-                        .build();
-                    try {
+                    try (HttpClient client = HttpClient.newHttpClient()) {
+                        HttpRequest request = HttpRequest.newBuilder(URI.create(url + uuid.toString().replace("-", "")))
+                            .GET()
+                            .build();
                         String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
                         uuidNameMap.put(uuid, JsonParser.parseString(body).getAsJsonObject().get("name").getAsString());
                     } catch (Exception ignored) {

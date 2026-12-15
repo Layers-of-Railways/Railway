@@ -41,6 +41,7 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -146,7 +147,7 @@ public abstract class MixinTrackBlockEntity extends SmartBlockEntity implements 
     }
 
     @Inject(method = "write", at = @At("RETURN"))
-    private void writeCasing(CompoundTag tag, boolean clientPacket, CallbackInfo ci) {
+    private void writeCasing(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket, CallbackInfo ci) {
         Block casing = railways$getTrackCasing();
         if (casing != null) {
             tag.putString("TrackCasing", BuiltInRegistries.BLOCK.getKey(casing).toString());
@@ -155,7 +156,7 @@ public abstract class MixinTrackBlockEntity extends SmartBlockEntity implements 
     }
 
     @Inject(method = "read", at = @At("RETURN"))
-    private void readCasing(CompoundTag tag, boolean clientPacket, CallbackInfo ci) {
+    private void readCasing(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket, CallbackInfo ci) {
         if (tag.contains("AlternateModel")) {
             this.railways$setAlternate(tag.getBoolean("AlternateModel"));
         } else {
@@ -163,7 +164,7 @@ public abstract class MixinTrackBlockEntity extends SmartBlockEntity implements 
         }
 
         if (tag.contains("TrackCasing")) {
-            ResourceLocation casingName = ResourceLocation.of(tag.getString("TrackCasing"), ':');
+            ResourceLocation casingName = ResourceLocation.tryParse(tag.getString("TrackCasing"));
             if (BuiltInRegistries.BLOCK.containsKey(casingName)) {
                 this.railways$setTrackCasing(BuiltInRegistries.BLOCK.get(casingName));
                 return;

@@ -31,7 +31,9 @@ import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.mixin_interfaces.ICarriageConductors;
 import com.railwayteam.railways.registry.CRBlocks;
+import com.railwayteam.railways.registry.CRDataComponents;
 import com.railwayteam.railways.registry.CREntities;
+import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.deployer.DeployerFakePlayer;
 import com.simibubi.create.content.trains.entity.Carriage;
@@ -48,15 +50,15 @@ import com.simibubi.create.content.trains.station.TrainEditPacket;
 import net.createmod.catnip.math.VecHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -69,25 +71,22 @@ import net.minecraft.world.phys.Vec3;
 
 @Mixin(value = StationBlock.class, remap = false)
 public abstract class MixinStationBlock {
-    @SuppressWarnings("UnresolvedMixinReference")
-    @Inject(method = "use", at = @At("HEAD"), cancellable = true, remap = true)
-    private void autoWhistle(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit, CallbackInfoReturnable<InteractionResult> cir) {
-        ItemStack itemInHand = pPlayer.getItemInHand(pHand);
+    @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true, remap = true)
+    private void autoWhistle(ItemStack itemInHand, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit, CallbackInfoReturnable<ItemInteractionResult> cir) {
         if (CRBlocks.CONDUCTOR_WHISTLE_FLAG.asStack().getItem().equals(itemInHand.getItem())) {
             if (!pLevel.isClientSide && pPlayer instanceof DeployerFakePlayer && pLevel.getBlockEntity(pPos) instanceof StationBlockEntity stationBe) {
-                cir.setReturnValue(InteractionResult.CONSUME);
+                cir.setReturnValue(ItemInteractionResult.CONSUME);
                 GlobalStation station = stationBe.getStation();
                 if (station != null && station.getPresentTrain() == null) {
-                    CompoundTag stackTag = itemInHand.getTag();
-                    if (stackTag == null || !stackTag.hasUUID("SelectedTrain") || !stackTag.hasUUID("SelectedConductor")) {
-                        cir.setReturnValue(InteractionResult.FAIL);
+                    UUID trainId = itemInHand.get(CRDataComponents.SELECTED_TRAIN);
+                    UUID conductorId = itemInHand.get(CRDataComponents.SELECTED_CONDUCTOR);
+                    if (trainId == null || conductorId == null) {
+                        cir.setReturnValue(ItemInteractionResult.FAIL);
                         return;
                     }
                     BlockPos pos = stationBe.edgePoint.getPos();
                     Level level = pPlayer.level();
 
-                    UUID trainId = stackTag.getUUID("SelectedTrain");
-                    UUID conductorId = stackTag.getUUID("SelectedConductor");
                     Train train = Create.RAILWAYS.trains.get(trainId);
                     if (!Create.RAILWAYS.trains.containsKey(trainId))
                         return;
@@ -106,18 +105,16 @@ public abstract class MixinStationBlock {
                     if (!foundConductor)
                         return;
 
-                    stackTag.put("SelectedPos", NbtUtils.writeBlockPos(pos));
-                    stackTag.remove("Bezier");
-                    itemInHand.setTag(stackTag);
+                    itemInHand.set(AllDataComponents.TRACK_TARGETING_ITEM_SELECTED_POS, pos);
+                    itemInHand.remove(AllDataComponents.TRACK_TARGETING_ITEM_BEZIER);
 
                     if (CRConfigs.server().conductors.whistleRequiresOwning.get() && train.runtime.getSchedule() != null && !train.runtime.completed && !train.runtime.isAutoSchedule && train.getOwner(level) != pPlayer) {
-                        stackTag.remove("SelectedPos");
-                        itemInHand.setTag(stackTag);
+                        itemInHand.remove(AllDataComponents.TRACK_TARGETING_ITEM_SELECTED_POS);
                         return;
                     }
 
                     if (train.runtime.getSchedule() != null && !train.runtime.isAutoSchedule) {
-                        ItemStack scheduleStack = train.runtime.returnSchedule();
+                        ItemStack scheduleStack = train.runtime.returnSchedule(pLevel.registryAccess());
                         if (!scheduleStack.isEmpty()) {
                             for (CompoundTag passengerTag : ((AccessorCarriage) conductorCarriage).getSerialisedPassengers().values()) {
                                 if (passengerTag.contains("PlayerPassenger")) continue;
@@ -133,7 +130,7 @@ public abstract class MixinStationBlock {
                                         } else {
                                             schedulesList = passengerTag.getList("heldSchedules", Tag.TAG_COMPOUND);
                                         }
-                                        schedulesList.add(scheduleStack.save(new CompoundTag()));
+                                        schedulesList.add(scheduleStack.save(pLevel.registryAccess()));
                                         scheduleStack.setCount(0);
                                         break;
                                     }
@@ -167,12 +164,12 @@ public abstract class MixinStationBlock {
                     entry.instruction = instruction;
                     if (entry.conditions.isEmpty())
                         entry.conditions.add(new ArrayList<>());
-                    entry.conditions.get(0).add(condition);
+                    entry.conditions.getFirst().add(condition);
                     schedule.entries.add(entry);
                     schedule.cyclic = false;
                     train.runtime.setSchedule(schedule, true);
                     ((AccessorScheduleRuntime) train.runtime).setCooldown(10);
-                    cir.setReturnValue(InteractionResult.SUCCESS);
+                    cir.setReturnValue(ItemInteractionResult.SUCCESS);
                 } else if (station != null && station.getPresentTrain() != null) {
                     UUID trainId = station.getPresentTrain().id;
                     Train train = Create.RAILWAYS.trains.get(trainId);
@@ -183,27 +180,25 @@ public abstract class MixinStationBlock {
                         carriage.forEachPresentEntity(e -> e.getIndirectPassengers()
                             .forEach(p -> {
                                 if (p instanceof ConductorEntity conductor && !found.get()) {
-                                    CompoundTag stackTag = itemInHand.getOrCreateTag();
-                                    stackTag.putUUID("SelectedTrain", train.id);
-                                    stackTag.putUUID("SelectedConductor", conductor.getUUID());
-                                    stackTag.putByte("SelectedColor", conductor.getEntityData().get(ConductorEntity.COLOR));
-                                    itemInHand.setTag(stackTag);
+                                    itemInHand.set(CRDataComponents.SELECTED_TRAIN, train.id);
+                                    itemInHand.set(CRDataComponents.SELECTED_CONDUCTOR, conductor.getUUID());
+                                    itemInHand.set(CRDataComponents.SELECTED_COLOR, conductor.getEntityData().get(ConductorEntity.COLOR));
                                     pPlayer.setItemInHand(pHand, itemInHand);
-                                    cir.setReturnValue(InteractionResult.SUCCESS);
+                                    cir.setReturnValue(ItemInteractionResult.SUCCESS);
                                     found.set(true);
                                 }
                             }));
                 }
             }
             if (CRBlocks.CONDUCTOR_WHISTLE_FLAG.isIn(itemInHand))
-                cir.setReturnValue(InteractionResult.PASS);
+                cir.setReturnValue(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
         }
     }
 
-    @Inject(method = "use", at = @At(value = "RETURN", ordinal = 1), cancellable = true, remap = true)
-    private void deployersAssemble(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit, CallbackInfoReturnable<InteractionResult> cir) {
+    @Inject(method = "useItemOn", at = @At(value = "RETURN", ordinal = 1), cancellable = true, remap = true)
+    private void deployersAssemble(ItemStack itemInHand, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit, CallbackInfoReturnable<ItemInteractionResult> cir) {
         if (!pLevel.isClientSide && pPlayer instanceof DeployerFakePlayer deployerFakePlayer && pLevel.getBlockEntity(pPos) instanceof StationBlockEntity stationBe) {
-            cir.setReturnValue(InteractionResult.CONSUME);
+            cir.setReturnValue(ItemInteractionResult.CONSUME);
             GlobalStation station = stationBe.getStation();
             boolean isAssemblyMode = pState.getValue(StationBlock.ASSEMBLING);
             if (station != null && station.getPresentTrain() == null) {
@@ -211,7 +206,7 @@ public abstract class MixinStationBlock {
                 if (stationBe.isAssembling() || stationBe.tryEnterAssemblyMode()) {
                     //Need to fix blockstate
                     stationBe.assemble(deployerFakePlayer.getUUID());
-                    cir.setReturnValue(InteractionResult.SUCCESS);
+                    cir.setReturnValue(ItemInteractionResult.SUCCESS);
 
                     if (isAssemblyMode) {
                         pLevel.setBlock(pPos, pState.setValue(StationBlock.ASSEMBLING, false), 3);
@@ -231,7 +226,7 @@ public abstract class MixinStationBlock {
 
                     stationBe.refreshAssemblyInfo();
                 }
-                cir.setReturnValue(InteractionResult.SUCCESS);
+                cir.setReturnValue(ItemInteractionResult.SUCCESS);
             }
         }
     }
@@ -241,7 +236,7 @@ public abstract class MixinStationBlock {
         if (station != null) {
             Train train = station.getPresentTrain();
             BlockPos trackPosition = te.edgePoint.getGlobalPosition();
-            ItemStack schedule = train == null ? ItemStack.EMPTY : train.runtime.returnSchedule();
+            ItemStack schedule = train == null ? ItemStack.EMPTY : train.runtime.returnSchedule(sender.registryAccess());
             if (train != null && !train.disassemble(te.getAssemblyDirection(), trackPosition.above()))
                 return false;
             dropSchedule(sender, te, schedule);
@@ -265,19 +260,18 @@ public abstract class MixinStationBlock {
             .addFreshEntity(itemEntity);
     }
 
-    @Inject(method = "use", at = @At("HEAD"), cancellable = true, remap = true)
-    private void deployersNameTag(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit, CallbackInfoReturnable<InteractionResult> cir) {
-        ItemStack itemInHand = pPlayer.getItemInHand(pHand);
+    @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true, remap = true)
+    private void deployersNameTag(ItemStack itemInHand, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit, CallbackInfoReturnable<ItemInteractionResult> cir) {
         if (!pLevel.isClientSide && pPlayer instanceof DeployerFakePlayer
             && pLevel.getBlockEntity(pPos) instanceof StationBlockEntity stationBe
             && itemInHand.getItem() instanceof NameTagItem
         ) {
-            cir.setReturnValue(InteractionResult.CONSUME);
+            cir.setReturnValue(ItemInteractionResult.CONSUME);
             GlobalStation station = stationBe.getStation();
             if (station == null || station.getPresentTrain() == null) return;
 
             Train train = station.getPresentTrain();
-            if (itemInHand.hasCustomHoverName()) { // Set the train name
+            if (itemInHand.has(DataComponents.CUSTOM_NAME)) { // Set the train name
                 String newName = itemInHand.getHoverName().getString();
                 if (train.name.getString().equals(newName)) return;
 
@@ -285,7 +279,7 @@ public abstract class MixinStationBlock {
                 CatnipServices.NETWORK.sendToAllClients(
                     new TrainEditPacket.TrainEditReturnPacket(train.id, newName, train.icon.getId(), train.mapColorIndex));
             } else { // Get the train's name and put it on the nametag
-                itemInHand.setHoverName(Component.literal(train.name.getString()));
+                itemInHand.set(DataComponents.CUSTOM_NAME, Component.literal(train.name.getString()));
             }
         }
     }

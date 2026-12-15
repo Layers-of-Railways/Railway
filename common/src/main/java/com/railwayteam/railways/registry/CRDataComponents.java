@@ -30,6 +30,8 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponentType.Builder;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Unit;
 
 public class CRDataComponents {
     // for remote lens and conductor whistle, replaces "SelectedConductor"
@@ -59,6 +61,12 @@ public class CRDataComponents {
     public static final DataComponentType<Integer> FILL_LEVEL = register(
         "fill_level",
         b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT)
+    );
+
+    // for shadow-realm wrenches, replaces "ShadowHammer"
+    public static final DataComponentType<Unit> SHADOW_HAMMER = register(
+        "shadow_hammer",
+        b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE))
     );
 
     private static <T> DataComponentType<T> register(String name, UnaryOperator<Builder<T>> builder) {

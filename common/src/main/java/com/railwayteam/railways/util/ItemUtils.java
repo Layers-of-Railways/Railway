@@ -21,7 +21,7 @@ package com.railwayteam.railways.util;
 import org.jetbrains.annotations.Contract;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
@@ -39,17 +39,11 @@ public class ItemUtils {
     }
 
     public static void copyStackData(ItemStack source, ItemStack target) {
-        CompoundTag tag = source.getTag();
-        if (tag != null) {
-            target.setTag(tag.copy());
-        } else {
-            target.setTag(null);
-        }
+        target.applyComponentsAndValidate(source.getComponentsPatch());
     }
 
     public static boolean isUnbreakable(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        CompoundTag tag = stack.getTag();
-        return tag != null && tag.getBoolean("Unbreakable");
+        return stack.has(DataComponents.UNBREAKABLE);
     }
 }

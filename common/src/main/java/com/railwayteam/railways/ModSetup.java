@@ -28,6 +28,7 @@ import com.railwayteam.railways.compat.tracks.mods.QuarkTrackCompat;
 import com.railwayteam.railways.compat.tracks.mods.TFCTrackCompat;
 import com.railwayteam.railways.compat.tracks.mods.TwilightForestTrackCompat;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingCollisionUtils;
+import com.railwayteam.railways.registry.CRArmorMaterials;
 import com.railwayteam.railways.registry.CRBlockEntities;
 import com.railwayteam.railways.registry.CRBlockSetTypes;
 import com.railwayteam.railways.registry.CRBlocks;
@@ -91,6 +92,7 @@ public class ModSetup {
         CRSounds.register();
         CRTags.register();
         CRDataComponents.register();
+        CRArmorMaterials.register();
         CREdgePointTypes.register();
         CRSchedule.register();
         CRDataFixers.register();
