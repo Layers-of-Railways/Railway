@@ -31,8 +31,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingChecker;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingCollisionUtils;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
-import com.railwayteam.railways.multiloader.PlayerSelection;
-import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.content.trains.track.BezierConnection;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlockEntity;
@@ -41,10 +39,13 @@ import com.simibubi.create.foundation.blockEntity.RemoveBlockEntityPacket;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -85,8 +86,8 @@ public abstract class MixinTrackBlockEntity extends SmartBlockEntity implements 
                     BlockState blockState = this.level.getBlockState(worldPosition);
                     if (blockState.hasProperty(TrackBlock.HAS_BE))
                         level.setBlockAndUpdate(worldPosition, blockState.setValue(TrackBlock.HAS_BE, false));
-                    if (!(this.level instanceof SchematicLevel))
-                        CRPackets.PACKETS.sendTo(PlayerSelection.tracking(this), new RemoveBlockEntityPacket(worldPosition));
+                    if (!(this.level instanceof SchematicLevel) && this.level instanceof ServerLevel serverLevel)
+                        CatnipServices.NETWORK.sendToClientsTrackingChunk(serverLevel, new ChunkPos(worldPosition), new RemoveBlockEntityPacket(worldPosition));
                 }
             } else if (trackCasing != null && !railways$isAlternateModel) {
                 CasingCollisionUtils.manageTracks((TrackBlockEntity) (Object) this, false);

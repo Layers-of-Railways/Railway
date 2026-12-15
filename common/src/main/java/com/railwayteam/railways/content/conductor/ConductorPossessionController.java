@@ -26,11 +26,11 @@ import org.jetbrains.annotations.Nullable;
 import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
 import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.compat.tweakeroo.TweakerooCompat;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.CameraMoveC2SPacket;
 import com.railwayteam.railways.util.packet.DismountCameraPacket;
 import com.railwayteam.railways.util.packet.SpyConductorInteractPacket;
 
+import net.createmod.catnip.platform.CatnipServices;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -39,6 +39,7 @@ import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot;
 import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -182,8 +183,8 @@ public class ConductorPossessionController {
                 boolean bl3 = Mth.lengthSquared(d, e, f) > Mth.square(2.0E-4) || positionReminder >= 20;
                 boolean bl5 = g != 0.0 || h != 0.0;
                 if (bl3 || bl5)
-                    CRPackets.PACKETS.send(new CameraMoveC2SPacket(cam,
-                        new ServerboundMovePlayerPacket.PosRot(cam.getX(), cam.getY(), cam.getZ(),
+                    CatnipServices.NETWORK.sendToServer(new CameraMoveC2SPacket(cam,
+                        new PosRot(cam.getX(), cam.getY(), cam.getZ(),
                             cam.getYRot(), cam.getXRot(), cam.onGround())));
             }
         } else if (wasMounted && !Mods.TWEAKEROO.runIfInstalled(() -> TweakerooCompat::inFreecam).orElse(false)) { // catch in case we didn't want to dismount
@@ -256,7 +257,7 @@ public class ConductorPossessionController {
                         if (hitresult != null && hitresult.getType() == HitResult.Type.BLOCK && mc.level != null
                             && hitresult instanceof BlockHitResult blockHitResult
                             && ConductorEntity.canSpyInteract(mc.level.getBlockState(blockHitResult.getBlockPos()))) {
-                            CRPackets.PACKETS.send(new SpyConductorInteractPacket(blockHitResult.getBlockPos()));
+                            CatnipServices.NETWORK.sendToServer(new SpyConductorInteractPacket(blockHitResult.getBlockPos()));
                         }
                     }
                 } else {
@@ -272,7 +273,7 @@ public class ConductorPossessionController {
     @Environment(EnvType.CLIENT)
     @ApiStatus.Internal
     public static void dismount() {
-        CRPackets.PACKETS.send(new DismountCameraPacket());
+        CatnipServices.NETWORK.sendToServer(new DismountCameraPacket());
         wasMounted = false;
     }
 

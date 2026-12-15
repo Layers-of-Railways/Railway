@@ -29,7 +29,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.mixin_interfaces.ILimited;
-import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TrainIconType;
 import com.simibubi.create.content.trains.station.AbstractStationScreen;
@@ -40,6 +39,7 @@ import com.simibubi.create.content.trains.station.TrainEditPacket;
 import com.simibubi.create.foundation.gui.widget.ScrollInput;
 import com.simibubi.create.foundation.utility.CreateLang;
 
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.EditBox;
@@ -66,7 +66,7 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
             @Override
             public void onPress() {
                 super.onPress();
-                CRPackets.PACKETS.send(ILimited.makeLimitEnabledPacket(blockEntity.getBlockPos(), this.selected()));
+                CatnipServices.NETWORK.sendToServer(ILimited.makeLimitEnabledPacket(blockEntity.getBlockPos(), this.selected()));
             }
 
             @Override
@@ -90,7 +90,7 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
             Train train = displayedTrain.get();
             if (train != null) {
                 train.icon = TrainIconType.byId(iconTypes.get(s));
-                CRPackets.PACKETS.send(new TrainEditPacket(train.id, trainNameBox.getValue(), train.icon.getId(), train.mapColorIndex));
+                CatnipServices.NETWORK.sendToServer(new TrainEditPacket(train.id, trainNameBox.getValue(), train.icon.getId(), train.mapColorIndex));
             }
         });
         iconTypeScroll.active = false;

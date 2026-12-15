@@ -37,7 +37,6 @@ import com.railwayteam.railways.registry.CRDevCaps;
 import com.railwayteam.railways.registry.CREdgePointTypes;
 import com.railwayteam.railways.registry.CRFluids;
 import com.railwayteam.railways.registry.CRKeys;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.CustomTrackOverlayRendering;
 import com.railwayteam.railways.util.DevCapeUtils;
 
@@ -59,8 +58,6 @@ public class RailwaysClient {
         registerBuiltinPack("legacy_palettes", "Steam 'n' Rails Legacy Palettes Textures");
 
         registerClientCommands(CRCommandsClient::register);
-
-        CRPackets.PACKETS.registerS2CListener();
 
         // Register Ponders
         PonderIndex.addPlugin(new CRPonderPlugin());

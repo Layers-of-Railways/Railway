@@ -34,7 +34,6 @@ import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.multiloader.CommandRegistrar;
 import com.railwayteam.railways.multiloader.Loader;
 import com.railwayteam.railways.registry.CRCommands;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.Utils;
 import com.simibubi.create.CreateBuildInfo;
 import com.simibubi.create.foundation.data.CreateRegistrate;
@@ -101,7 +100,6 @@ public class Railways {
         finalizeRegistrate();
 
         registerCommands(CRCommands::register);
-        CRPackets.PACKETS.registerC2SListener();
 
         // everything should be registered (or at least loaded) by now.
         MultiRegistryCallback.enableFinalizers();

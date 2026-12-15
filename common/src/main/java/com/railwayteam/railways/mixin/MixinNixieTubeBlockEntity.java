@@ -29,14 +29,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.railwayteam.railways.content.distant_signals.IOverridableSignal;
-import com.railwayteam.railways.multiloader.PlayerSelection;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.OverridableSignalPacket;
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;
 import com.simibubi.create.content.trains.signal.SignalBlockEntity;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -80,10 +81,18 @@ public abstract class MixinNixieTubeBlockEntity extends SmartBlockEntity impleme
         cachedSignalTE = new WeakReference<>(signalBE);
         signalState = state;
         overrideLastingTicks = ticks;
-        if (!level.isClientSide) {
-            CRPackets.PACKETS.sendTo(PlayerSelection.tracking(this),
-                new OverridableSignalPacket(getBlockPos(), signalBE == null ? null : signalBE.getBlockPos(),
-                    state, ticks, distantSignal));
+        if (level instanceof ServerLevel serverLevel) {
+            CatnipServices.NETWORK.sendToClientsTrackingChunk(
+                serverLevel,
+                new ChunkPos(worldPosition),
+                new OverridableSignalPacket(
+                    worldPosition,
+                    signalBE == null ? null : signalBE.getBlockPos(),
+                    state,
+                    ticks,
+                    distantSignal
+                )
+            );
         }
     }
 

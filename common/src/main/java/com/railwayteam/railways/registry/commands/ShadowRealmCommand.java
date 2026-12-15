@@ -33,11 +33,11 @@ import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
 import com.railwayteam.railways.mixin.AccessorGlobalRailwayManager;
 import com.railwayteam.railways.mixin_interfaces.IShadowTrain;
 import com.railwayteam.railways.mixin_interfaces.RailwaySavedDataDuck;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.ShadowTrainRestorePacket;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.entity.Train;
 
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
@@ -114,7 +114,7 @@ public class ShadowRealmCommand {
             return 0;
         }
 
-        CRPackets.PACKETS.sendTo(player, new ShadowTrainRestorePacket(train));
+        CatnipServices.NETWORK.sendToClient(player, new ShadowTrainRestorePacket(train));
 
         source.sendSuccess(() -> Component.literal("Use a wrench on a track to restore '").append(train.name).append("'"), true);
         return 1;

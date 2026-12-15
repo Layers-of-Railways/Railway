@@ -28,9 +28,9 @@ import com.railwayteam.railways.content.custom_tracks.phantom.PhantomSpriteManag
 import com.railwayteam.railways.content.cycle_menu.TagCycleHandlerClient;
 import com.railwayteam.railways.content.qol.TrackEdgePointHighlighter;
 import com.railwayteam.railways.registry.CRKeys;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.ConfigureDevCapeC2SPacket;
 
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
 
@@ -47,7 +47,7 @@ public class ClientEvents {
         Level level = mc.level;
         long ticks = level == null ? 1 : level.getGameTime();
         if (ticks % 40 == 0 && previousDevCapeSetting != (previousDevCapeSetting = CRConfigs.client().useDevCape.get())) {
-            CRPackets.PACKETS.send(new ConfigureDevCapeC2SPacket(previousDevCapeSetting));
+            CatnipServices.NETWORK.sendToServer(new ConfigureDevCapeC2SPacket(previousDevCapeSetting));
         }
 
         if (isGameActive()) {

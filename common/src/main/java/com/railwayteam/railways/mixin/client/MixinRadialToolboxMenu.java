@@ -28,12 +28,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolbox;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxDisposeAllPacket;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxEquipPacket;
-import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.content.equipment.toolbox.RadialToolboxMenu;
 import com.simibubi.create.content.equipment.toolbox.RadialToolboxMenu.State;
 import com.simibubi.create.content.equipment.toolbox.ToolboxBlockEntity;
 
 import net.createmod.catnip.gui.AbstractSimiScreen;
+import net.createmod.catnip.platform.CatnipServices;
 
 @Mixin(value = RadialToolboxMenu.class, remap = false)
 public abstract class MixinRadialToolboxMenu extends AbstractSimiScreen {
@@ -51,7 +51,7 @@ public abstract class MixinRadialToolboxMenu extends AbstractSimiScreen {
     @Inject(method = "lambda$removed$0", at = @At("HEAD"), cancellable = true)
     private static void railways$sendConductorToolboxDisposeAllPacketsToAll(ToolboxBlockEntity te, CallbackInfo ci) {
         if (te instanceof MountedToolbox mounted) {
-            CRPackets.PACKETS.send(new MountedToolboxDisposeAllPacket(mounted.getParent()));
+            CatnipServices.NETWORK.sendToServer(new MountedToolboxDisposeAllPacket(mounted.getParent()));
             ci.cancel(); // lambda only sends packet, skip it
         }
     }
@@ -68,7 +68,7 @@ public abstract class MixinRadialToolboxMenu extends AbstractSimiScreen {
     )
     private void railways$sendConductorToolboxDisposeAllPacket(CallbackInfo ci) {
         if (selectedBox instanceof MountedToolbox mounted) {
-            CRPackets.PACKETS.send(new MountedToolboxDisposeAllPacket(mounted.getParent()));
+            CatnipServices.NETWORK.sendToServer(new MountedToolboxDisposeAllPacket(mounted.getParent()));
             ci.cancel(); // returns early anyway after send
         }
     }
@@ -98,7 +98,7 @@ public abstract class MixinRadialToolboxMenu extends AbstractSimiScreen {
             return;
         int selected = (scrollMode ? scrollSlot : hoveredSlot);
         int hotbarSlot = minecraft.player.getInventory().selected;
-        CRPackets.PACKETS.send(new MountedToolboxEquipPacket(mounted.getParent(), selected, hotbarSlot));
+        CatnipServices.NETWORK.sendToServer(new MountedToolboxEquipPacket(mounted.getParent(), selected, hotbarSlot));
         // cancel is safe
         // for first, returns afterwards anyway
         // for second, happens at tail
@@ -120,7 +120,7 @@ public abstract class MixinRadialToolboxMenu extends AbstractSimiScreen {
             return;
         int selected = (scrollMode ? scrollSlot : hoveredSlot);
         int hotbarSlot = minecraft.player.getInventory().selected;
-        CRPackets.PACKETS.send(new MountedToolboxEquipPacket(mounted.getParent(), selected, hotbarSlot));
+        CatnipServices.NETWORK.sendToServer(new MountedToolboxEquipPacket(mounted.getParent(), selected, hotbarSlot));
         // cancel is safe, sets state and returns true, replicated here
         state = State.SELECT_BOX;
         cir.setReturnValue(true);

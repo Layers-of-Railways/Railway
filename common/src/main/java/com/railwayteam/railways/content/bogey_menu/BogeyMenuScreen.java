@@ -37,7 +37,6 @@ import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerClien
 import com.railwayteam.railways.impl.bogeymenu.v0.BogeyMenuManagerImpl;
 import com.railwayteam.railways.registry.CRGuiTextures;
 import com.railwayteam.railways.registry.CRIcons;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.client.ClientTextUtils;
 import com.railwayteam.railways.util.packet.BogeyStyleSelectionPacket;
 import com.simibubi.create.AllBlocks;
@@ -59,6 +58,7 @@ import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.gui.AbstractSimiScreen;
 import net.createmod.catnip.gui.element.GuiGameElement;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -500,7 +500,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
         BogeyStyle style = selectedBogey.bogeyStyle();
         BogeySizes.BogeySize size = BogeyMenuHandlerClient.getSize(style);
 
-        CRPackets.PACKETS.send(new BogeyStyleSelectionPacket(style, size));
+        CatnipServices.NETWORK.sendToServer(new BogeyStyleSelectionPacket(style, size));
 
         onClose();
     }

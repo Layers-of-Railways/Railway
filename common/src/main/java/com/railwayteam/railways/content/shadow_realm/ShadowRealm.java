@@ -32,20 +32,19 @@ import com.railwayteam.railways.mixin.AccessorCarriage;
 import com.railwayteam.railways.mixin.AccessorGlobalRailwayManager;
 import com.railwayteam.railways.mixin_interfaces.IShadowTrain;
 import com.railwayteam.railways.mixin_interfaces.RailwaySavedDataDuck;
-import com.railwayteam.railways.multiloader.PlayerSelection;
-import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.contraptions.ContraptionRelocationPacket;
 import com.simibubi.create.content.trains.RailwaySavedData;
+import com.simibubi.create.content.trains.entity.AddTrainPacket;
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.Carriage.DimensionalCarriageEntity;
 import com.simibubi.create.content.trains.entity.Train;
-import com.simibubi.create.content.trains.entity.TrainPacket;
 import com.simibubi.create.content.trains.entity.TrainRelocator;
 import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -149,7 +148,7 @@ public class ShadowRealm {
         Create.RAILWAYS.addTrain(train);
         savedData.setDirty();
 
-        CRPackets.PACKETS.sendTo(PlayerSelection.all(), new TrainPacket(train, true));
+        CatnipServices.NETWORK.sendToAllClients(new AddTrainPacket(train));
         train.status.displayInformation("railways.shadow_realm.restored", true);
         return true;
     }
@@ -167,7 +166,7 @@ public class ShadowRealm {
 
             train.carriages.forEach(c -> c.forEachPresentEntity(e -> {
                 e.nonDamageTicks = 10;
-                CRPackets.PACKETS.sendTo(PlayerSelection.tracking(e), new ContraptionRelocationPacket(e.getId()));
+                CatnipServices.NETWORK.sendToClientsTrackingEntity(e, new ContraptionRelocationPacket(e.getId()));
             }));
 
             return true;

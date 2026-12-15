@@ -18,12 +18,12 @@
 
 package com.railwayteam.railways.util.packet;
 
-import com.railwayteam.railways.multiloader.PlayerSelection;
 import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.DevCapeUtils;
 
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +38,7 @@ public record ConfigureDevCapeC2SPacket(boolean useDevCape) implements Serverbou
     public void handle(ServerPlayer sender) {
         DevCapeUtils.usageStatusServerside.put(sender.getUUID(), useDevCape);
 
-        CRPackets.PACKETS.sendTo(PlayerSelection.all(), new ConfigureDevCapeS2CPacket(sender.getUUID(), useDevCape));
+        CatnipServices.NETWORK.sendToAllClients(new ConfigureDevCapeS2CPacket(sender.getUUID(), useDevCape));
     }
 
     @Override

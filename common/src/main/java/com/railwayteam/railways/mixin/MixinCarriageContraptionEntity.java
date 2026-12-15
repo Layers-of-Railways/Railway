@@ -49,7 +49,6 @@ import com.railwayteam.railways.mixin_interfaces.ICarriageBufferDistanceTracker;
 import com.railwayteam.railways.mixin_interfaces.IDistanceTravelled;
 import com.railwayteam.railways.mixin_interfaces.IGenerallySearchableNavigation;
 import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.BlockPosUtils;
 import com.railwayteam.railways.util.MixinVariables;
 import com.railwayteam.railways.util.packet.SwitchDataUpdatePacket;
@@ -65,6 +64,7 @@ import com.simibubi.create.content.trains.entity.Navigation;
 import com.simibubi.create.content.trains.entity.Train;
 
 import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
@@ -215,7 +215,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         if (!railways$switchMessage)
             return;
         if (player instanceof ServerPlayer sp)
-            CRPackets.PACKETS.sendTo(sp, SwitchDataUpdatePacket.cleared());
+            CatnipServices.NETWORK.sendToClient(sp, SwitchDataUpdatePacket.cleared());
         railways$switchMessage = false;
         railways$switchMessagePlayer.clear();
         railways$lastSwitchState = null;
@@ -224,7 +224,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
     @Unique
     private void sendSwitchInfo(Player player, SwitchState state, boolean automatic, boolean isWrong, boolean isLocked) {
         if (player instanceof ServerPlayer sp)
-            CRPackets.PACKETS.sendTo(sp, new SwitchDataUpdatePacket(state, automatic, isWrong, isLocked));
+            CatnipServices.NETWORK.sendToClient(sp, new SwitchDataUpdatePacket(state, automatic, isWrong, isLocked));
     }
 
     @Inject(method = "updateTrackGraph", at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/trains/entity/Train;graph:Lcom/simibubi/create/content/trains/graph/TrackGraph;", opcode = Opcodes.H_PUTFIELD, ordinal = 0), cancellable = true)

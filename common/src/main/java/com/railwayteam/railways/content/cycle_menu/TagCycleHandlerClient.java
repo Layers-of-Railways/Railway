@@ -24,12 +24,12 @@ import org.jetbrains.annotations.Nullable;
 
 import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
 import com.railwayteam.railways.registry.CRKeys;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.registry.CRPalettes;
 import com.railwayteam.railways.util.EntityUtils;
 import com.railwayteam.railways.util.packet.TagCycleSelectionPacket;
 
 import net.createmod.catnip.gui.ScreenOpener;
+import net.createmod.catnip.platform.CatnipServices;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -57,7 +57,7 @@ public class TagCycleHandlerClient {
     }
 
     static void select(Item target) {
-        CRPackets.PACKETS.send(new TagCycleSelectionPacket(target));
+        CatnipServices.NETWORK.sendToServer(new TagCycleSelectionPacket(target));
     }
 
     @MultiLoaderEvent

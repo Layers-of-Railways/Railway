@@ -23,10 +23,11 @@ import com.railwayteam.railways.registry.CRPackets;
 
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 
-public record DismountCameraPacket implements ServerboundPacketPayload {
+public record DismountCameraPacket() implements ServerboundPacketPayload {
     public static final StreamCodec<ByteBuf, DismountCameraPacket> STREAM_CODEC = StreamCodec.unit(new DismountCameraPacket());
 
     @Override
@@ -34,7 +35,7 @@ public record DismountCameraPacket implements ServerboundPacketPayload {
         if (sender.getCamera() instanceof ConductorEntity conductor) {
             conductor.stopViewing(sender);
         } else {
-            CRPackets.PACKETS.sendTo(sender, new SetCameraViewPacket(sender));
+            CatnipServices.NETWORK.sendToClient(sender, new SetCameraViewPacket(sender));
         }
     }
 

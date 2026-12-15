@@ -33,20 +33,18 @@ import com.railwayteam.railways.mixin.AccessorTrain;
 import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
 import com.railwayteam.railways.mixin_interfaces.IIndexedSchedule;
 import com.railwayteam.railways.mixin_interfaces.IStrictSignalTrain;
-import com.railwayteam.railways.multiloader.PlayerSelection;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.AddTrainEndPacket;
 import com.railwayteam.railways.util.packet.CarriageContraptionEntityUpdatePacket;
 import com.railwayteam.railways.util.packet.ChopTrainEndPacket;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.contraptions.ContraptionDisassemblyPacket;
 import com.simibubi.create.content.contraptions.StructureTransform;
+import com.simibubi.create.content.trains.entity.AddTrainPacket;
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.CarriageContraption;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import com.simibubi.create.content.trains.entity.Navigation;
 import com.simibubi.create.content.trains.entity.Train;
-import com.simibubi.create.content.trains.entity.TrainPacket;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.TrackNode;
 import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
@@ -55,6 +53,7 @@ import com.simibubi.create.content.trains.station.GlobalStation;
 
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
@@ -150,7 +149,7 @@ public class TrainUtils {
         train.updateSignalBlocks = true;
 
         Create.RAILWAYS.addTrain(newTrain);
-        CRPackets.PACKETS.sendTo(PlayerSelection.all(), new TrainPacket(newTrain, true));
+        CatnipServices.NETWORK.sendToAllClients(new AddTrainPacket(newTrain));
 //        CRPackets.PACKETS.sendTo(PlayerSelection.all(), new TrainPacket(train, true));
 
         Arrays.stream(lastCarriages).forEach(c -> c.forEachPresentEntity(CarriageContraptionEntity::syncCarriage));
@@ -161,13 +160,12 @@ public class TrainUtils {
         //DONE clientside carriages need to update carriage.train and cce.trainId
         // if we update cce.trainId and set cce.carriage to null and call cce.bindCarriage() and then
         // set cce.carriage.train to the correct train, we should be good (try skipping this last line to test some stuff)
-        PlayerSelection allPlayers = PlayerSelection.all();
         Arrays.stream(lastCarriages).forEach(
             c -> c.forEachPresentEntity(
-                cce -> CRPackets.PACKETS.sendTo(allPlayers, new CarriageContraptionEntityUpdatePacket(cce, newTrain))
+                cce -> CatnipServices.NETWORK.sendToAllClients(new CarriageContraptionEntityUpdatePacket(cce, newTrain))
             )
         );
-        CRPackets.PACKETS.sendTo(allPlayers, new ChopTrainEndPacket(train, numberOffEnd, train.doubleEnded));
+        CatnipServices.NETWORK.sendToAllClients(new ChopTrainEndPacket(train, numberOffEnd, train.doubleEnded));
 
         if (train.runtime.getSchedule() != null && ((IIndexedSchedule) train).railways$getIndex() >= train.carriages.size()) {
             int newIndex = ((IIndexedSchedule) train).railways$getIndex() - train.carriages.size();
@@ -282,10 +280,9 @@ public class TrainUtils {
         }
         frontTrain.collectInitiallyOccupiedSignalBlocks();
         Create.RAILWAYS.removeTrain(backTrain.id);
-        PlayerSelection allPlayers = PlayerSelection.all();
-        CRPackets.PACKETS.sendTo(allPlayers, new AddTrainEndPacket(frontTrain, backTrain, carriageSpacing, backTrain.doubleEnded));
+        CatnipServices.NETWORK.sendToAllClients(new AddTrainEndPacket(frontTrain, backTrain, carriageSpacing, backTrain.doubleEnded));
         frontTrain.carriages.forEach(carriage -> carriage.forEachPresentEntity(cce ->
-            CRPackets.PACKETS.sendTo(allPlayers, new CarriageContraptionEntityUpdatePacket(cce, frontTrain))
+            CatnipServices.NETWORK.sendToAllClients(new CarriageContraptionEntityUpdatePacket(cce, frontTrain))
         ));
 //        frontTrain.carriages.forEach(carriage -> carriage.forEachPresentEntity(CarriageContraptionEntity::syncCarriage));
         if (frontTrain.runtime.getSchedule() == null && backTrain.runtime.getSchedule() != null) {
@@ -329,7 +326,7 @@ public class TrainUtils {
 
             StructureTransform transform = ((AccessorOrientedContraptionEntity) entity).railways$makeStructureTransform();
 
-            CRPackets.PACKETS.sendTo(PlayerSelection.tracking(entity), new ContraptionDisassemblyPacket(entity.getId(), transform));
+            CatnipServices.NETWORK.sendToClientsTrackingEntity(entity, new ContraptionDisassemblyPacket(entity.getId(), transform));
             //entity.getContraption().addPassengersToWorld(entity.level, transform, entity.getPassengers()); // this just re-seats passengers, we want to eject them
             ((AccessorAbstractContraptionEntity) entity).railways$setSkipActorStop(true);
             entity.ejectPassengers();

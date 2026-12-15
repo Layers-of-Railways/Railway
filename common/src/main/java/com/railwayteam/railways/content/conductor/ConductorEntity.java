@@ -48,7 +48,6 @@ import com.railwayteam.railways.content.conductor.toolbox.MountedToolbox;
 import com.railwayteam.railways.content.conductor.vent.VentBlock;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock;
 import com.railwayteam.railways.registry.CREntities;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.EntityUtils;
 import com.railwayteam.railways.util.ItemUtils;
@@ -72,6 +71,7 @@ import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.data.WorldAttached;
+import net.createmod.catnip.platform.CatnipServices;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.model.PlayerModel;
@@ -84,7 +84,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket;
-import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -478,7 +478,7 @@ public class ConductorEntity extends AbstractGolem {
         lastGoodZ = z;
         ServerPlayer player;
         if (isPossessed() && (player = currentlyViewing.get()) != null) {
-            CRPackets.PACKETS.sendTo(player, new CameraMoveC2SPacket(this, new ServerboundMovePlayerPacket.PosRot(x, y, z, this.getYRot(), this.getXRot(), this.onGround())));
+            CatnipServices.NETWORK.sendToClient(player, new CameraMoveC2SPacket(this, new PosRot(x, y, z, this.getYRot(), this.getXRot(), this.onGround())));
         }
     }
 
@@ -538,7 +538,7 @@ public class ConductorEntity extends AbstractGolem {
 
         //can't use ServerPlayer#setCamera here because it also teleports the player
         player.camera = this;
-        CRPackets.PACKETS.sendTo(player, new SetCameraViewPacket(this));
+        CatnipServices.NETWORK.sendToClient(player, new SetCameraViewPacket(this));
         resetPosition();
         // update ConductorPossessionController.setRenderPosition in #tick
         return true;
@@ -558,7 +558,7 @@ public class ConductorEntity extends AbstractGolem {
 
         player.camera = player;
         RECENTLY_DISMOUNTED_PLAYER_IDS.add(player.getUUID());
-        CRPackets.PACKETS.sendTo(player, new SetCameraViewPacket(player));
+        CatnipServices.NETWORK.sendToClient(player, new SetCameraViewPacket(player));
 
         if (sentCenter != null) {
             for (int x = sentCenter.x() - viewDistance - 1;

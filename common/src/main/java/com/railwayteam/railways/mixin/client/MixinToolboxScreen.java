@@ -25,11 +25,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolbox;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxDisposeAllPacket;
-import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.content.equipment.toolbox.ToolboxMenu;
 import com.simibubi.create.content.equipment.toolbox.ToolboxScreen;
 import com.simibubi.create.foundation.gui.menu.AbstractSimiContainerScreen;
 
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -42,7 +42,7 @@ public abstract class MixinToolboxScreen extends AbstractSimiContainerScreen<Too
     @Inject(method = "lambda$init$1", at = @At("HEAD"), cancellable = true)
     private void railways$disposeConductorToolbox(CallbackInfo ci) {
         if (menu.contentHolder instanceof MountedToolbox mounted) {
-            CRPackets.PACKETS.send(new MountedToolboxDisposeAllPacket(mounted.getParent()));
+            CatnipServices.NETWORK.sendToServer(new MountedToolboxDisposeAllPacket(mounted.getParent()));
             ci.cancel();
         }
     }

@@ -19,11 +19,9 @@
 package com.railwayteam.railways.util.packet;
 
 import com.railwayteam.railways.RailwaysBuildInfo;
-import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
 import com.railwayteam.railways.content.minecarts.MinecartJukebox;
-import com.railwayteam.railways.multiloader.PlayerSelection;
-import com.railwayteam.railways.registry.CRPackets;
 
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -31,16 +29,14 @@ import net.minecraft.world.item.ItemStack;
 
 public class PacketSender {
     public static void updateJukeboxClientside(MinecartJukebox sender, ItemStack newDisc) {
-        CRPackets.PACKETS.sendTo(PlayerSelection.tracking(sender), new JukeboxCartPacket(sender, newDisc));
+        CatnipServices.NETWORK.sendToClientsTrackingEntity(sender, new JukeboxCartPacket(sender, newDisc));
     }
 
     public static void syncMountedToolboxNBT(Entity entity, CompoundTag nbt) {
-        CRPackets.PACKETS.sendTo(PlayerSelection.tracking(entity), new MountedToolboxSyncPacket(entity, nbt));
+        CatnipServices.NETWORK.sendToClientsTrackingEntity(entity, new MountedToolboxSyncPacket(entity, nbt));
     }
 
-    @MultiLoaderEvent
     public static void notifyServerVersion(ServerPlayer player) {
-        CRPackets.PACKETS.onPlayerJoin(player);
-        CRPackets.PACKETS.sendTo(player, new ModVersionPacket(RailwaysBuildInfo.VERSION));
+        CatnipServices.NETWORK.sendToClient(player, new ModVersionPacket(RailwaysBuildInfo.VERSION));
     }
 }

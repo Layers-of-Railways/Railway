@@ -30,10 +30,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.mixin_interfaces.ICarriageConductors;
-import com.railwayteam.railways.multiloader.PlayerSelection;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CREntities;
-import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.deployer.DeployerFakePlayer;
 import com.simibubi.create.content.trains.entity.Carriage;
@@ -48,6 +46,7 @@ import com.simibubi.create.content.trains.station.StationBlockEntity;
 import com.simibubi.create.content.trains.station.TrainEditPacket;
 
 import net.createmod.catnip.math.VecHelper;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -283,7 +282,7 @@ public abstract class MixinStationBlock {
                 if (train.name.getString().equals(newName)) return;
 
                 train.name = Component.literal(newName);
-                CRPackets.PACKETS.sendTo(PlayerSelection.all(),
+                CatnipServices.NETWORK.sendToAllClients(
                     new TrainEditPacket.TrainEditReturnPacket(train.id, newName, train.icon.getId(), train.mapColorIndex));
             } else { // Get the train's name and put it on the nametag
                 itemInHand.setHoverName(Component.literal(train.name.getString()));

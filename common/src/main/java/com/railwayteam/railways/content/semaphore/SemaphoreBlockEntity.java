@@ -26,9 +26,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.distant_signals.IOverridableSignal;
-import com.railwayteam.railways.multiloader.PlayerSelection;
 import com.railwayteam.railways.registry.CRIcons;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.packet.OverridableSignalPacket;
 import com.simibubi.create.content.trains.signal.SignalBlock;
@@ -42,9 +40,12 @@ import com.simibubi.create.foundation.gui.AllIcons;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.lang.Lang;
 import net.createmod.catnip.math.VecHelper;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -232,9 +233,18 @@ public class SemaphoreBlockEntity extends SmartBlockEntity implements IOverridab
         signalState = state;
         overrideLastingTicks = ticks;
         isDistantSignal = distantSignal;
-        if (!level.isClientSide) {
-            CRPackets.PACKETS.sendTo(PlayerSelection.tracking(this),
-                new OverridableSignalPacket(getBlockPos(), signalBE == null ? null : signalBE.getBlockPos(), state, ticks, distantSignal));
+        if (level instanceof ServerLevel serverLevel) {
+            CatnipServices.NETWORK.sendToClientsTrackingChunk(
+                serverLevel,
+                new ChunkPos(worldPosition),
+                new OverridableSignalPacket(
+                    worldPosition,
+                    signalBE == null ? null : signalBE.getBlockPos(),
+                    state,
+                    ticks,
+                    distantSignal
+                )
+            );
         }
     }
 

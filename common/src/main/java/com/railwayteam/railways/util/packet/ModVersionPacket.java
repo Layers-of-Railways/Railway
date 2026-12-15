@@ -26,6 +26,7 @@ import com.railwayteam.railways.registry.CRPackets;
 
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.net.base.ClientboundPacketPayload;
+import net.createmod.catnip.platform.CatnipServices;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
@@ -52,7 +53,7 @@ public record ModVersionPacket(String version) implements ClientboundPacketPaylo
             );
         }
         boolean useDevCape = CRConfigs.client().useDevCape.get();
-        CRPackets.PACKETS.send(new ConfigureDevCapeC2SPacket(useDevCape));
+        CatnipServices.NETWORK.sendToServer(new ConfigureDevCapeC2SPacket(useDevCape));
         ClientEvents.previousDevCapeSetting = useDevCape;
     }
 

@@ -31,18 +31,16 @@ import org.jetbrains.annotations.Nullable;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.mixin_interfaces.IDeployAnywayBlockItem;
 import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
-import com.railwayteam.railways.multiloader.PlayerSelection;
-import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType;
 import com.railwayteam.railways.util.packet.CurvedTrackHandcarPlacementPacket;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.contraptions.AssemblyException;
+import com.simibubi.create.content.trains.entity.AddTrainPacket;
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.CarriageBogey;
 import com.simibubi.create.content.trains.entity.CarriageContraption;
 import com.simibubi.create.content.trains.entity.Train;
-import com.simibubi.create.content.trains.entity.TrainPacket;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.entity.TravellingPoint.SteerDirection;
 import com.simibubi.create.content.trains.graph.TrackEdge;
@@ -61,6 +59,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
+import net.createmod.catnip.platform.CatnipServices;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
@@ -194,7 +193,7 @@ public class HandcarItem extends BlockItem implements IDeployAnywayBlockItem {
         if (!(trackType == TrackType.STANDARD || trackType == CRTrackType.UNIVERSAL))
             return false;
 
-        CRPackets.PACKETS.send(new CurvedTrackHandcarPlacementPacket(be.getBlockPos(), loc.curveTarget(),
+        CatnipServices.NETWORK.sendToServer(new CurvedTrackHandcarPlacementPacket(be.getBlockPos(), loc.curveTarget(),
             loc.segment(), front, player.getInventory().selected));
         return true;
     }
@@ -233,7 +232,7 @@ public class HandcarItem extends BlockItem implements IDeployAnywayBlockItem {
         train.name = Component.translatable("block.railways.handcar");
         train.collectInitiallyOccupiedSignalBlocks();
         Create.RAILWAYS.addTrain(train);
-        CRPackets.PACKETS.sendTo(PlayerSelection.all(), new TrainPacket(train, true));
+        CatnipServices.NETWORK.sendToAllClients(new AddTrainPacket(train));
         return train;
     }
 
