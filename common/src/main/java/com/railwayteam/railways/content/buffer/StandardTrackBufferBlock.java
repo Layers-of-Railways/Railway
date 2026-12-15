@@ -22,6 +22,7 @@ import java.util.Locale;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.Railways;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -37,6 +38,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 @MethodsReturnNonnullByDefault
 public class StandardTrackBufferBlock extends WoodVariantTrackBufferBlock {
     public static final EnumProperty<Style> STYLE = EnumProperty.create("style", Style.class);
+
+    public static final MapCodec<StandardTrackBufferBlock> CODEC = simpleCodec(StandardTrackBufferBlock::new);
 
     public StandardTrackBufferBlock(Properties pProperties) {
         super(pProperties);
@@ -71,5 +74,10 @@ public class StandardTrackBufferBlock extends WoodVariantTrackBufferBlock {
         public String getSerializedName() {
             return name().toLowerCase(Locale.ROOT);
         }
+    }
+
+    @Override
+    protected MapCodec<? extends WoodVariantTrackBufferBlock> codec() {
+        return CODEC;
     }
 }

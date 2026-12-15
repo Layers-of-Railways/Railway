@@ -35,7 +35,6 @@ import com.simibubi.create.foundation.block.IHaveBigOutline;
 import com.simibubi.create.foundation.placement.PoleHelper;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
-import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.placement.IPlacementHelper;
 import net.createmod.catnip.placement.PlacementHelpers;
@@ -48,9 +47,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -144,19 +143,19 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
-                                          Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldItem, @NotNull BlockState state,
+                                                       @NotNull Level level, @NotNull BlockPos pos,
+                                                       @NotNull Player player, @NotNull InteractionHand hand,
+                                                       @NotNull BlockHitResult hit) {
         if (player.isShiftKeyDown() || !player.mayBuild())
-            return InteractionResult.PASS;
-
-        ItemStack heldItem = player.getItemInHand(hand);
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
         IPlacementHelper helper = PlacementHelpers.get(placementHelperId);
         if (helper.matchesItem(heldItem))
             return helper.getOffset(player, level, state, pos, hit)
                 .placeInWorld(level, (BlockItem) heldItem.getItem(), player, hand, hit);
 
-        return InteractionResult.PASS;
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -275,8 +274,8 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
                 dir = dir.getOpposite();
                 int range = AllConfigs.server().equipment.placementAssistRange.get();
                 if (player != null) {
-                    AttributeInstance reach = player.getAttribute(getAttribute());
-                    if (reach != null && reach.hasModifier(ExtendoGripItem.singleRangeAttributeModifier))
+                    AttributeInstance reach = player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+                    if (reach != null && reach.hasModifier(ExtendoGripItem.singleRangeAttributeModifier.id()))
                         range += 4;
                 }
                 int poles = attachedPoles(level, pos, dir);
@@ -296,11 +295,6 @@ public class BoilerBlock extends Block implements IWrenchable, IHasCustomOutline
             }
 
             return offset;
-        }
-
-        @ExpectPlatform
-        public static Attribute getAttribute() {
-            throw new AssertionError();
         }
     }
 }

@@ -24,8 +24,6 @@ import com.railwayteam.railways.content.custom_tracks.casing.CasingChecker;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.util.AdventureUtils;
 import com.railwayteam.railways.util.EntityUtils;
-import com.simibubi.create.AllItems;
-import com.simibubi.create.content.trains.track.TrackPropagator;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -38,16 +36,16 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class CustomTrackBlock { //done using a brass hand on a track should call TrackPropagator.onRailAdded to update materials
+public class CustomTrackBlock {
     @Nullable
     public static InteractionResult casingUse(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (AdventureUtils.isAdventure(player))
             return InteractionResult.FAIL;
         ItemStack handStack = player.getItemInHand(hand);
-        if (AllItems.BRASS_HAND.isIn(handStack)) {
+        /*if (AllItems.BRASS_HAND.isIn(handStack)) {
             TrackPropagator.onRailAdded(world, pos, state);
             return InteractionResult.SUCCESS;
-        }
+        }*/
         Block newBlock;
         if (handStack.getItem() instanceof BlockItem blockItem && CasingChecker.isValid(newBlock = blockItem.getBlock())) {
             if (world.isClientSide) return InteractionResult.SUCCESS;

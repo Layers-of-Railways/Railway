@@ -25,8 +25,9 @@ import com.railwayteam.railways.util.BlockStateUtils;
 import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
@@ -49,15 +50,15 @@ public class CopycatHeadstockBlockEntity extends CopycatBlockEntity implements I
     }
 
     @Override
-    protected void write(CompoundTag tag, boolean clientPacket) {
-        super.write(tag, clientPacket);
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
         if (color != null)
             tag.putInt("Color", color.getId());
     }
 
     @Override
-    protected void read(CompoundTag tag, boolean clientPacket) {
-        super.read(tag, clientPacket);
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
         DyeColor prevColor = color;
 
         if (tag.contains("Color"))
@@ -78,17 +79,17 @@ public class CopycatHeadstockBlockEntity extends CopycatBlockEntity implements I
         }
     }
 
-    public InteractionResult applyDyeIfValid(ItemStack stack) {
+    public ItemInteractionResult applyDyeIfValid(ItemStack stack) {
         if (!(stack.getItem() instanceof DyeItem dyeItem))
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         DyeColor color = dyeItem.getDyeColor();
         if (color == this.color)
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide() && !isVirtual())
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.SUCCESS;
         this.color = color;
         notifyUpdate();
         level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, worldPosition, Block.getId(BlockStateUtils.getWoolBlock(color).defaultBlockState()));
-        return InteractionResult.SUCCESS;
+        return ItemInteractionResult.SUCCESS;
     }
 }

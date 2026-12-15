@@ -24,6 +24,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.custom_bogeys.special.monobogey.MonoBogeyBlock;
 
@@ -43,6 +44,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 public class MonoTrackBufferBlock extends WoodVariantTrackBufferBlock {
     public static final EnumProperty<Style> STYLE = EnumProperty.create("style", Style.class);
     public static final BooleanProperty UPSIDE_DOWN = MonoBogeyBlock.UPSIDE_DOWN;
+
+    public static final MapCodec<MonoTrackBufferBlock> CODEC = simpleCodec(MonoTrackBufferBlock::new);
 
     public MonoTrackBufferBlock(Properties pProperties) {
         super(pProperties);
@@ -88,5 +91,10 @@ public class MonoTrackBufferBlock extends WoodVariantTrackBufferBlock {
         public String getSerializedName() {
             return name().toLowerCase(Locale.ROOT);
         }
+    }
+
+    @Override
+    protected MapCodec<? extends WoodVariantTrackBufferBlock> codec() {
+        return CODEC;
     }
 }

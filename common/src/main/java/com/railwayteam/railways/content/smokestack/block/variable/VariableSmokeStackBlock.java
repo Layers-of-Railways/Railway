@@ -44,6 +44,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -59,6 +60,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import org.jetbrains.annotations.ApiStatus.Internal;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
@@ -160,28 +163,31 @@ public non-sealed class VariableSmokeStackBlock extends StyledSmokeStackBlock im
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         withBlockEntityDo(level, pos, SmokeStackBlockEntity::updateHeight);
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (oldState.getBlock() != this || oldState.getValue(partProperty) != state.getValue(partProperty))
             queueHeightUpdate(level, pos);
     }
 
     @Override
-    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
-        ItemStack heldItem = pPlayer.getItemInHand(pHand);
-        if (heldItem.is(getCloneItemStack(pLevel, pPos, pState).getItem())) {
-            incrementSize(pLevel, pPos);
-            return InteractionResult.SUCCESS;
-        }
+    @Internal
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        return super.useWithoutItem(state, level, pos, player, hitResult);
+    }
 
-        return super.use(pState, pLevel, pPos, pPlayer, pHand, pHit);
+    @Override
+    @Internal
+    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (stack.is(getCloneItemStack(level, pos, state).getItem())) {
+            incrementSize(level, pos);
+            return ItemInteractionResult.SUCCESS;
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
     public static void incrementSize(LevelAccessor level, BlockPos pos) {

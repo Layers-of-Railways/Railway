@@ -21,16 +21,12 @@ package com.railwayteam.railways.content.palettes.doors;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.railwayteam.railways.registry.CRBlockSetTypes;
-import com.railwayteam.railways.util.EntityUtils;
-import com.simibubi.create.AllItems;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -49,7 +45,7 @@ public class HingedDoorBlock extends DoorBlock implements IWrenchable {
     public static final BooleanProperty WINDOWED = BooleanProperty.create("windowed");
 
     public HingedDoorBlock(Properties properties) {
-        super(properties, CRBlockSetTypes.LOCOMETAL);
+        super(CRBlockSetTypes.LOCOMETAL, properties);
         registerDefaultState(defaultBlockState()
             .setValue(WINDOWED, false));
     }
@@ -76,13 +72,14 @@ public class HingedDoorBlock extends DoorBlock implements IWrenchable {
         return InteractionResult.SUCCESS;
     }
 
-    @Override
+    // TODO: is this still needed?
+    /*@Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (EntityUtils.isHolding(player, AllItems.WRENCH::isIn)) {
             return InteractionResult.PASS;
         }
         return super.use(state, level, pos, player, hand, hit);
-    }
+    }*/
 
     @Override
     public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {

@@ -195,9 +195,9 @@ public abstract class CasingRenderUtils {
     public static TransformedInstance makeCasingInstance(PartialModel baseModel, Block casingBlock, InstancerProvider instancerProvider) {
         PartialModel texturedPartial = reTexture(baseModel, casingBlock);
         SimpleModel model = flywheelModels.computeIfAbsent(texturedPartial, partial ->
-            BakedModelBuilder.create(partial.get())
-                .materialFunc((renderType, shaded) ->
-                    SimpleMaterial.builderOf(ModelUtil.getMaterial(RenderType.cutoutMipped(), shaded))
+            new BakedModelBuilder(partial.get())
+                .materialFunc((renderType, shaded, ao) ->
+                    SimpleMaterial.builderOf(ModelUtil.getMaterial(RenderType.cutoutMipped(), shaded, ao))
                         .light(LightShaders.FLAT)
                         .cardinalLightingMode(shaded ? CardinalLightingMode.CHUNK : CardinalLightingMode.OFF)
                         .build()

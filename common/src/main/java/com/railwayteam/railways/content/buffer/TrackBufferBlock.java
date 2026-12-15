@@ -23,6 +23,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.util.AdventureUtils;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
@@ -33,13 +34,14 @@ import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -77,8 +79,7 @@ public abstract class TrackBufferBlock<BE extends TrackBufferBlockEntity> extend
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public void onRemove(@NotNull BlockState state, @NotNull Level worldIn,
+    protected void onRemove(@NotNull BlockState state, @NotNull Level worldIn,
                          @NotNull BlockPos pos, @NotNull BlockState newState, boolean isMoving) {
         IBE.onRemove(state, worldIn, pos, newState);
     }
@@ -94,9 +95,8 @@ public abstract class TrackBufferBlock<BE extends TrackBufferBlockEntity> extend
         }
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public FluidState getFluidState(BlockState state) {
+    protected FluidState getFluidState(BlockState state) {
         return fluidState(state);
     }
 
@@ -110,31 +110,28 @@ public abstract class TrackBufferBlock<BE extends TrackBufferBlockEntity> extend
         return withWater(state, context);
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
         updateWater(level, state, currentPos);
         return state;
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         return CRBlocks.TRACK_BUFFER.asStack();
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
+    protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
         return Shapes.empty();
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand,
-                                 BlockHitResult pHit) {
-        if (AdventureUtils.isAdventure(pPlayer))
-            return InteractionResult.PASS;
-        return onBlockEntityUse(pLevel, pPos, be -> be.applyDyeIfValid(pPlayer.getItemInHand(pHand)));
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (AdventureUtils.isAdventure(player))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return onBlockEntityUseItemOn(level, pos, be -> be.applyDyeIfValid(player.getItemInHand(hand)));
     }
 
     public static int getBaseModelYRotationOf(BlockState state) {
@@ -154,4 +151,7 @@ public abstract class TrackBufferBlock<BE extends TrackBufferBlockEntity> extend
             (facing.toYRot() + 180) + offset
         ) % 360;
     }
+
+    @Override
+    protected abstract MapCodec<? extends TrackBufferBlock<BE>> codec();
 }

@@ -20,8 +20,6 @@ package com.railwayteam.railways.content.cycle_menu;
 
 import java.util.List;
 
-import org.jetbrains.annotations.Nullable;
-
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -40,7 +38,7 @@ import net.createmod.catnip.math.AngleHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -56,10 +54,10 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
     private int scrollSlot = 0;
     private final TagKey<Item> tag;
     private final List<Item> cycle;
-    private final @Nullable CompoundTag stackTag;
+    private final DataComponentPatch stackTag;
     private final int slotCount;
 
-    RadialTagCycleMenu(TagKey<Item> tag, List<Item> cycle, @Nullable CompoundTag stackTag) {
+    RadialTagCycleMenu(TagKey<Item> tag, List<Item> cycle, DataComponentPatch stackTag) {
         hoveredSlot = -1;
         this.cycle = cycle;
         this.tag = tag;
@@ -117,7 +115,7 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
             if (slot < cycle.size()) {
                 ItemStack stack = new ItemStack(cycle.get(slot));
                 if (stackTag != null) {
-                    stack.setTag(stackTag.copy());
+                    stack.applyComponentsAndValidate(stackTag);
                 }
 
                 if (minecraft != null) {
@@ -188,8 +186,10 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics guiGraphics) {
+    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         PoseStack ms = guiGraphics.pose();
+
+        // todo: make this match the toolbox background
 
         int a = ((int) (0x50 * Math.min(1, (ticksOpen + AnimationTickHolder.getPartialTicks()) / 20f))) << 24;
         guiGraphics.fillGradient(0, 0, this.width, this.height, 0x101010 | a, 0x101010 | a);
@@ -221,26 +221,27 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
 
     @SuppressWarnings("IntegerDivisionInFloatingPointContext")
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         Window window = Minecraft.getInstance().getWindow();
         double hoveredX = mouseX - window.getGuiScaledWidth() / 2;
         double hoveredY = mouseY - window.getGuiScaledHeight() / 2;
         double distance = hoveredX * hoveredX + hoveredY * hoveredY;
         if (distance <= 150) {
             scrollMode = true;
-            scrollSlot = (((int) (scrollSlot - delta)) + slotCount) % slotCount;
+            scrollSlot = (((int) (scrollSlot - scrollY)) + slotCount) % slotCount;
             for (int i = 0; i < 10; i++) {
 
                 if (scrollSlot < cycle.size())
                     break;
 
-                scrollSlot -= Mth.sign(delta);
+                //noinspection SuspiciousNameCombination
+                scrollSlot -= Mth.sign(scrollY);
                 scrollSlot = (scrollSlot + slotCount) % slotCount;
             }
             return true;
         }
 
-        return super.mouseScrolled(mouseX, mouseY, delta);
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override

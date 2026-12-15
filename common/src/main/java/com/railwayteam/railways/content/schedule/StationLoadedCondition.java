@@ -24,6 +24,7 @@ import com.simibubi.create.content.trains.schedule.condition.ScheduleWaitConditi
 import com.simibubi.create.content.trains.station.GlobalStation;
 
 import net.createmod.catnip.data.Pair;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -57,11 +58,11 @@ public class StationLoadedCondition extends ScheduleWaitCondition {
     }
 
     @Override
-    protected void writeAdditional(CompoundTag tag) {
+    protected void writeAdditional(HolderLookup.Provider registries, CompoundTag tag) {
     }
 
     @Override
-    protected void readAdditional(CompoundTag tag) {
+    protected void readAdditional(HolderLookup.Provider registries, CompoundTag tag) {
     }
 
     @Override

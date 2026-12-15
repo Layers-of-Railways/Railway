@@ -25,13 +25,14 @@ import org.jetbrains.annotations.Nullable;
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
+import com.railwayteam.railways.registry.CRItems;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 @ImplClass
 @MethodsReturnNonnullByDefault
@@ -50,9 +51,12 @@ public class PaintPitcherItemImpl extends PaintPitcherItem {
         return new PaintPitcherItemImpl(properties, color);
     }
 
-    @Override
-    public @Nullable ICapabilityProvider initCapabilities(ItemStack stack, @Nullable CompoundTag nbt) {
-        return new PaintPitcherCapability(stack);
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(
+            FluidHandler.ITEM,
+            (stack, $) -> new PaintPitcherCapability(stack),
+            CRItems.PAINT_PITCHERS.toArray()
+        );
     }
 
 }

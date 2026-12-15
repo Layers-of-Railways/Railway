@@ -23,6 +23,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import net.createmod.catnip.nbt.NBTHelper;
+
 import org.apache.commons.lang3.mutable.MutableObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -103,14 +105,14 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
-        super.appendHoverText(stack, level, tooltip, flag);
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.hasUUID("SelectedTrain") && tag.hasUUID("SelectedConductor")) {
             UUID trainId = tag.getUUID("SelectedTrain");
             UUID conductorId = tag.getUUID("SelectedConductor");
             String trainName = "NOT FOUND";
-            GlobalRailwayManager railways = Create.RAILWAYS.sided(level);
+            GlobalRailwayManager railways = Create.RAILWAYS.sided(null);
             if (railways != null && railways.trains.containsKey(trainId))
                 trainName = railways.trains.get(trainId).name.getString();
 
@@ -224,6 +226,7 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
                 boolean front = track.getNearestTrackAxis(level, pos, state, lookAngle)
                     .getSecond() == Direction.AxisDirection.POSITIVE;
 
+                // fixme switch these to components (see superclass)
                 stackTag.put("SelectedPos", NbtUtils.writeBlockPos(pos));
                 stackTag.putBoolean("SelectedDirection", front);
                 stackTag.remove("Bezier");
@@ -272,7 +275,7 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
                 teTag.putString("Name", stationName);
                 teTag.putByte("SelectedColor", stackTag.getByte("SelectedColor"));
                 teTag.putBoolean("TargetDirection", stackTag.getBoolean("SelectedDirection"));
-                BlockPos selectedPos = NbtUtils.readBlockPos(stackTag.getCompound("SelectedPos"));
+                BlockPos selectedPos = NBTHelper.readBlockPos(stackTag, "SelectedPos");
                 teTag.put("TargetTrack", NbtUtils.writeBlockPos(selectedPos.subtract(placePos)));
                 stackTag.put("BlockEntityTag", teTag);
                 stack.setTag(stackTag);
@@ -296,7 +299,7 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
             }
 
             if (train.runtime.getSchedule() != null && !train.runtime.isAutoSchedule) {
-                ItemStack scheduleStack = train.runtime.returnSchedule();
+                ItemStack scheduleStack = train.runtime.returnSchedule(pContext.getLevel().registryAccess());
                 if (!scheduleStack.isEmpty()) {
                     for (CompoundTag passengerTag : ((AccessorCarriage) conductorCarriage).getSerialisedPassengers().values()) {
                         if (passengerTag.contains("PlayerPassenger")) continue;
@@ -312,7 +315,7 @@ public class ConductorWhistleItem extends TrackTargetingBlockItem {
                                 } else {
                                     schedulesList = passengerTag.getList("heldSchedules", Tag.TAG_COMPOUND);
                                 }
-                                schedulesList.add(scheduleStack.save(new CompoundTag()));
+                                schedulesList.add(scheduleStack.save(pContext.getLevel().registryAccess()));
                                 scheduleStack.setCount(0);
                                 break;
                             }

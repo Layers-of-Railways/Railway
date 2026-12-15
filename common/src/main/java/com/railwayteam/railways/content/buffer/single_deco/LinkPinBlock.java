@@ -22,6 +22,7 @@ import java.util.Locale;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.buffer.BlockStateBlockItemGroup;
 import com.railwayteam.railways.registry.CRBlocks;
@@ -35,6 +36,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -45,6 +47,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 @MethodsReturnNonnullByDefault
 public class LinkPinBlock extends AbstractDyeableSingleBufferBlock implements BlockStateBlockItemGroup.GroupedBlock {
     public static final EnumProperty<Style> STYLE = EnumProperty.create("style", Style.class);
+
+    public static final MapCodec<LinkPinBlock> CODEC = simpleCodec(LinkPinBlock::new);
 
     public LinkPinBlock(Properties properties) {
         super(properties);
@@ -113,7 +117,12 @@ public class LinkPinBlock extends AbstractDyeableSingleBufferBlock implements Bl
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         return CRBlocks.LINK_AND_PIN_GROUP.get(state.getValue(STYLE)).asStack();
+    }
+
+    @Override
+    protected MapCodec<? extends AbstractDyeableSingleBufferBlock> codec() {
+        return CODEC;
     }
 }

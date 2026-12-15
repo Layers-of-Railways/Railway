@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.buffer.single_deco;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import com.mojang.serialization.MapCodec;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 
 import net.createmod.catnip.math.VoxelShaper;
@@ -35,9 +36,13 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 public class GenericDyeableSingleBufferBlock extends AbstractDyeableSingleBufferBlock {
     protected final VoxelShaper shaper;
 
+    // this will need a better solution at some point, but this will have to do for now
+    private final MapCodec<GenericDyeableSingleBufferBlock> codec;
+
     public GenericDyeableSingleBufferBlock(Properties properties, VoxelShaper shaper) {
         super(properties);
         this.shaper = shaper;
+        this.codec = simpleCodec(createFactory(shaper));
     }
 
     public static NonNullFunction<Properties, GenericDyeableSingleBufferBlock> createFactory(VoxelShaper shaper) {
@@ -52,5 +57,10 @@ public class GenericDyeableSingleBufferBlock extends AbstractDyeableSingleBuffer
     @Override
     protected VoxelShaper getShaper(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shaper;
+    }
+
+    @Override
+    protected MapCodec<? extends AbstractDyeableSingleBufferBlock> codec() {
+        return codec;
     }
 }

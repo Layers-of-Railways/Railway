@@ -58,8 +58,7 @@ public class AxialHazardStripesBlock extends HazardStripesBlock {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public BlockState rotate(BlockState state, Rotation rotation) {
+    protected BlockState rotate(BlockState state, Rotation rotation) {
         return switch (rotation) {
             case CLOCKWISE_90, COUNTERCLOCKWISE_90 -> state.cycle(AXIS);
             default -> state;

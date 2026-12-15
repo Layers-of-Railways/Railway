@@ -29,7 +29,6 @@ import com.railwayteam.railways.registry.CRBlockPartials;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRBogeyStyles;
 import com.railwayteam.railways.registry.CRShapes;
-import com.simibubi.create.AllItems;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import com.simibubi.create.content.trains.graph.TrackEdge;
@@ -53,14 +52,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -174,8 +168,7 @@ public class MonorailTrackBlock extends TrackBlock {
     }
 
     @Override
-    @SuppressWarnings("deprecation") // deprecated to call, fine to implement
-    public void randomTick(BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+    protected void randomTick(BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
         if (!state.hasProperty(SHAPE)) return;
         TrackGraphLocation location = TrackGraphHelper.getGraphLocationAt(level, pos,
             Direction.AxisDirection.POSITIVE, state.getValue(SHAPE).getAxes().get(0));
@@ -188,7 +181,7 @@ public class MonorailTrackBlock extends TrackBlock {
             TrackPropagator.onRailAdded(level, pos, state);
     }
 
-    @Override
+    /*@Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         InteractionResult result = super.use(state, world, pos, player, hand, hit);
         if (result.consumesAction())
@@ -199,5 +192,5 @@ public class MonorailTrackBlock extends TrackBlock {
             return InteractionResult.SUCCESS;
         }
         return result;
-    }
+    }*/
 }

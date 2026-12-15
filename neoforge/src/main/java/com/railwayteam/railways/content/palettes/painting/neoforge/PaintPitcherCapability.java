@@ -27,32 +27,17 @@ import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.content.palettes.painting.PitcherColor;
 import com.railwayteam.railways.registry.CRFluids;
 
-import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 
-class PaintPitcherCapability implements IFluidHandlerItem, ICapabilityProvider {
-    private final LazyOptional<IFluidHandlerItem> handler = LazyOptional.of(() -> this);
+class PaintPitcherCapability implements IFluidHandlerItem {
     private ItemStack container;
 
     public PaintPitcherCapability(ItemStack container) {
         this.container = container;
-    }
-
-    @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if (cap == ForgeCapabilities.FLUID_HANDLER_ITEM) {
-            return handler.cast();
-        }
-        return LazyOptional.empty();
     }
 
     @Override
@@ -70,6 +55,7 @@ class PaintPitcherCapability implements IFluidHandlerItem, ICapabilityProvider {
             return new FluidStack(Fluids.WATER, amount);
 
         FluidStack fluidStack = new FluidStack(CRFluids.PAINT.get().getSource(), amount);
+        // fixme: transition to paint fluid per color
         PaintFluid.setColor(fluidStack.getOrCreateTag(), color.color());
         return fluidStack;
     }
@@ -107,6 +93,7 @@ class PaintPitcherCapability implements IFluidHandlerItem, ICapabilityProvider {
         if (!CRFluids.PAINT.get().isSame(stack.getFluid()))
             return null;
 
+        // fixme: transition to paint fluid per color
         PalettesColor fluidColor = PaintFluid.getColor(stack.getTag()).orElse(null);
         if (fluidColor == null)
             return null;

@@ -34,6 +34,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -73,8 +74,8 @@ public class GenericCrossingBlockEntity extends SmartBlockEntity implements IMer
     }
 
     @Override
-    protected void read(CompoundTag tag, boolean clientPacket) {
-        super.read(tag, clientPacket);
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
 
         boolean updateMesh = false;
         TrackMaterial primary = TrackMaterial.deserialize(tag.getString("PrimaryMaterial"));
@@ -94,8 +95,8 @@ public class GenericCrossingBlockEntity extends SmartBlockEntity implements IMer
     }
 
     @Override
-    protected void write(CompoundTag tag, boolean clientPacket) {
-        super.write(tag, clientPacket);
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
 
         tag.putString("PrimaryMaterial", getPrimary().id.toString());
         tag.putString("SecondaryMaterial", getSecondary().id.toString());

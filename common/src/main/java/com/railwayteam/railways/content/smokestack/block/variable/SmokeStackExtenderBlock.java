@@ -40,6 +40,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -127,13 +128,12 @@ public non-sealed class SmokeStackExtenderBlock extends Block implements ProperW
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         return cycleGroup.get().get(state.getValue(STYLE)).asStack();
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public FluidState getFluidState(BlockState state) {
+    protected FluidState getFluidState(BlockState state) {
         return fluidState(state);
     }
 
@@ -145,20 +145,17 @@ public non-sealed class SmokeStackExtenderBlock extends Block implements ProperW
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public BlockState rotate(BlockState state, Rotation rotation) {
+    protected BlockState rotate(BlockState state, Rotation rotation) {
         return rotationType.rotate(state, rotation);
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public BlockState mirror(BlockState state, Mirror mirror) {
+    protected BlockState mirror(BlockState state, Mirror mirror) {
         return rotationType.mirror(state, mirror);
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return rotationType.getShape(state, shape.get(state.getValue(partProperty)));
     }
 
@@ -175,12 +172,26 @@ public non-sealed class SmokeStackExtenderBlock extends Block implements ProperW
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         BlockPos rootPos = findRoot(level, pos);
         BlockState rootState = level.getBlockState(rootPos);
         if (rootState.getBlock() instanceof VariableSmokeStackBlock rootBlock)
-            return rootBlock.use(rootState, level, rootPos, player, hand, new BlockHitResult(
+            return rootBlock.useItemOn(stack, rootState, level, rootPos, player, hand, new BlockHitResult(
+                hit.getLocation(),
+                hit.getDirection(),
+                rootPos,
+                hit.isInside()
+            ));
+
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        BlockPos rootPos = findRoot(level, pos);
+        BlockState rootState = level.getBlockState(rootPos);
+        if (rootState.getBlock() instanceof VariableSmokeStackBlock rootBlock)
+            return rootBlock.useWithoutItem(rootState, level, rootPos, player, new BlockHitResult(
                 hit.getLocation(),
                 hit.getDirection(),
                 rootPos,
@@ -191,15 +202,13 @@ public non-sealed class SmokeStackExtenderBlock extends Block implements ProperW
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState below = level.getBlockState(pos.below());
         return (below.is(this) || below.is(baseBlock())) && below.getValue(partProperty).isFullHeight();
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
         updateWater(level, state, currentPos);
 
         if (direction.getAxis() != Axis.Y)
@@ -223,15 +232,13 @@ public non-sealed class SmokeStackExtenderBlock extends Block implements ProperW
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         if (oldState.getBlock() != this || oldState.getValue(partProperty) != state.getValue(partProperty))
             VariableSmokeStackBlock.queueHeightUpdate(level, findRoot(level, pos));
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (newState.getBlock() != this)
             VariableSmokeStackBlock.queueHeightUpdate(level, findRoot(level, pos));
     }

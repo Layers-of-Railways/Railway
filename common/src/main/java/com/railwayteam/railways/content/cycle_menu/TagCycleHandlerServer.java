@@ -45,7 +45,7 @@ public class TagCycleHandlerServer {
         TagKey<Item> targetTag = CYCLE_TRACKER.getCycleTag(target);
         if (handTag == null || !handTag.equals(targetTag)) return false;
         ItemStack newStack = new ItemStack(target, handStack.getCount());
-        newStack.setTag(handStack.getTag());
+        newStack.applyComponentsAndValidate(handStack.getComponentsPatch());
         player.setItemInHand(hand, newStack);
         return true;
     }

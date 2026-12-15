@@ -25,6 +25,7 @@ import java.util.Set;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.registry.CRShapes;
@@ -36,7 +37,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -180,7 +180,9 @@ public abstract class VentBlock extends CopycatBlock implements IWrenchable {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level,
+                                                        @NotNull BlockPos pos, @NotNull Player player,
+                                                        @NotNull BlockHitResult hit) {
         if (player instanceof ServerPlayer serverPlayer && level instanceof ServerLevel serverLevel && ConductorEntity.isPlayerDisguised(player)) {
             Direction direction = hit.getDirection().getOpposite();
 
@@ -195,12 +197,11 @@ public abstract class VentBlock extends CopycatBlock implements IWrenchable {
                 return InteractionResult.SUCCESS;
             }
         }
-        return super.use(state, level, pos, player, hand, hit);
+        return super.useWithoutItem(state, level, pos, player, hit);
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public void entityInside(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Entity entity) {
+    protected void entityInside(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Entity entity) {
         super.entityInside(state, level, pos, entity);
         teleportConductor(level, pos, entity, null);
     }
@@ -219,18 +220,16 @@ public abstract class VentBlock extends CopycatBlock implements IWrenchable {
     public static final VoxelShape OUTLINE_SHAPE = CRShapes.BLOCK;
 
     @Override
-    @SuppressWarnings("deprecation")
-    public @NotNull VoxelShape getCollisionShape(@NotNull BlockState state, @NotNull BlockGetter level,
-                                                 @NotNull BlockPos pos, @NotNull CollisionContext context) {
+    protected @NotNull VoxelShape getCollisionShape(@NotNull BlockState state, @NotNull BlockGetter level,
+                                                    @NotNull BlockPos pos, @NotNull CollisionContext context) {
         if (context instanceof EntityCollisionContext ec && ec.getEntity() instanceof ConductorEntity)
             return COLLISION_SHAPE;
         return OUTLINE_SHAPE;
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos,
-                                        @NotNull CollisionContext context) {
+    protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos,
+                                           @NotNull CollisionContext context) {
         return OUTLINE_SHAPE;
     }
 
@@ -242,4 +241,7 @@ public abstract class VentBlock extends CopycatBlock implements IWrenchable {
                                      Direction dir) {
         throw new AssertionError();
     }
+
+    @Override
+    protected abstract @NotNull MapCodec<? extends VentBlock> codec();
 }

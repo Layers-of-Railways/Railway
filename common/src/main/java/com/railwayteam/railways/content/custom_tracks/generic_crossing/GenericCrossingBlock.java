@@ -107,9 +107,8 @@ public class GenericCrossingBlock extends Block implements IBE<GenericCrossingBl
         builder.add(SHAPE, WATERLOGGED);
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public FluidState getFluidState(BlockState state) {
+    protected FluidState getFluidState(BlockState state) {
         return fluidState(state);
     }
 
@@ -119,9 +118,8 @@ public class GenericCrossingBlock extends Block implements IBE<GenericCrossingBl
         return withWater(super.getStateForPlacement(context), context);
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
         updateWater(level, state, currentPos);
         return state;
     }
@@ -192,15 +190,13 @@ public class GenericCrossingBlock extends Block implements IBE<GenericCrossingBl
         return CRBlockEntities.GENERIC_CROSSING.get();
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter p_60556_, BlockPos p_60557_, CollisionContext p_60558_) {
+    protected VoxelShape getShape(BlockState state, BlockGetter p_60556_, BlockPos p_60557_, CollisionContext p_60558_) {
         return getFullShape(state);
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public VoxelShape getInteractionShape(BlockState state, BlockGetter pLevel, BlockPos pPos) {
+    protected VoxelShape getInteractionShape(BlockState state, BlockGetter pLevel, BlockPos pPos) {
         return getFullShape(state);
     }
 
@@ -248,9 +244,8 @@ public class GenericCrossingBlock extends Block implements IBE<GenericCrossingBl
         return AllShapes.TRACK_FALLBACK;
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public VoxelShape getCollisionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos,
+    protected VoxelShape getCollisionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos,
                                         CollisionContext pContext) {
         return switch (pState.getValue(SHAPE)) {
             case AE, AW, AN, AS -> Shapes.empty();
@@ -258,15 +253,13 @@ public class GenericCrossingBlock extends Block implements IBE<GenericCrossingBl
         };
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource p_60465_) {
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource p_60465_) {
         TrackPropagator.onRailAdded(level, pos, state);
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pIsMoving) {
+    protected void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pIsMoving) {
         if (pOldState.getBlock() == this)
             return;
         if (pLevel.isClientSide)
@@ -302,15 +295,16 @@ public class GenericCrossingBlock extends Block implements IBE<GenericCrossingBl
     }
 
     @Override
-    public void playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
-        super.playerWillDestroy(pLevel, pPos, pState, pPlayer);
+    public BlockState playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
+        BlockState state = super.playerWillDestroy(pLevel, pPos, pState, pPlayer);
         if (pLevel.isClientSide())
-            return;
+            return state;
         if (!pPlayer.isCreative())
-            return;
+            return state;
         withBlockEntityDo(pLevel, pPos, be -> {
             be.cancelDrops = true;
         });
+        return state;
     }
 
     @Override
@@ -333,9 +327,8 @@ public class GenericCrossingBlock extends Block implements IBE<GenericCrossingBl
         return IWrenchable.super.onSneakWrenched(state, context);
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (!state.is(newState.getBlock())) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof GenericCrossingBlockEntity crossingBE && !crossingBE.cancelDrops) {

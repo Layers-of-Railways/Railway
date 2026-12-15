@@ -18,16 +18,14 @@
 
 package com.railwayteam.railways.content.palettes.painting.neoforge;
 
-import org.jetbrains.annotations.Nullable;
-
 import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.palettes.painting.EmptyPaintPitcherItem;
+import com.railwayteam.railways.registry.CRItems;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 @ImplClass
 public class EmptyPaintPitcherItemImpl extends EmptyPaintPitcherItem {
@@ -39,8 +37,11 @@ public class EmptyPaintPitcherItemImpl extends EmptyPaintPitcherItem {
         return new EmptyPaintPitcherItemImpl(properties);
     }
 
-    @Override
-    public @Nullable ICapabilityProvider initCapabilities(ItemStack stack, @Nullable CompoundTag nbt) {
-        return new PaintPitcherCapability(stack);
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(
+            FluidHandler.ITEM,
+            (stack, $) -> new PaintPitcherCapability(stack),
+            CRItems.EMPTY_PAINT_PITCHER.get()
+        );
     }
 }

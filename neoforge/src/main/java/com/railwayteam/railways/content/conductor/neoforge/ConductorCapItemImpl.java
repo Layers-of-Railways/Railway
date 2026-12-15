@@ -29,15 +29,17 @@ import com.railwayteam.railways.content.conductor.ConductorCapModel;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ArmorMaterial.Layer;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 public class ConductorCapItemImpl extends ConductorCapItem {
     protected ConductorCapItemImpl(Properties props, DyeColor color) {
@@ -60,10 +62,10 @@ public class ConductorCapItemImpl extends ConductorCapItem {
         super.initializeClient(consumer);
     }
 
-    @Nullable
     @Override
-    public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-        return textureStr;
+    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, Layer layer, boolean innerModel) {
+        // todo check if this renders correctly
+        return textureId;
     }
 
     @Override

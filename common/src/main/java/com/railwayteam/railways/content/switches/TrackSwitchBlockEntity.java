@@ -64,6 +64,7 @@ import net.createmod.catnip.math.VecHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -526,21 +527,21 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
     }
 
     @Override
-    protected void write(CompoundTag tag, boolean clientPacket) {
-        super.write(tag, clientPacket);
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
         if (clientPacket)
             tag.putString("SwitchState", (state == null ? SwitchState.NORMAL : state).getSerializedName());
         tag.putInt("AnalogOutput", lastAnalogOutput);
         byte previousPowerState = 0;
         for (int i = 0; i < 6; i++) {
-            previousPowerState |= (previousPower[i] ? 1 : 0) << i;
+            previousPowerState |= (byte) ((previousPower[i] ? 1 : 0) << i);
         }
         tag.putByte("PreviousPowerState", previousPowerState);
     }
 
     @Override
-    protected void read(CompoundTag tag, boolean clientPacket) {
-        super.read(tag, clientPacket);
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
         if (clientPacket) {
             String switchState = tag.getString("SwitchState").toUpperCase(Locale.ROOT);
             try {
@@ -568,7 +569,7 @@ public class TrackSwitchBlockEntity extends SmartBlockEntity implements Transfor
 
     @Override
     protected AABB createRenderBoundingBox() {
-        return new AABB(worldPosition, edgePoint.getGlobalPosition())
+        return AABB.encapsulatingFullBlocks(worldPosition, edgePoint.getGlobalPosition())
             .inflate(2);
     }
 }

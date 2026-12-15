@@ -46,8 +46,8 @@ public class TrackBuffer extends SingleBlockEntityEdgePoint {
      */
     public static int getBufferRoom(Train train, boolean backwards) {
         Carriage leadingCarriage = backwards
-            ? train.carriages.get(train.carriages.size() - 1)
-            : train.carriages.get(0);
+            ? train.carriages.getLast()
+            : train.carriages.getFirst();
         if (leadingCarriage instanceof ICarriageBufferDistanceTracker bufferDistanceTracker) {
             Integer distance = backwards
                 ? bufferDistanceTracker.railways$getTrailingDistance()

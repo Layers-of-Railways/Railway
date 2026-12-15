@@ -60,8 +60,7 @@ public class RotatedPillarWindowBlock extends WindowBlock {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public BlockState rotate(BlockState state, Rotation rotation) {
+    protected BlockState rotate(BlockState state, Rotation rotation) {
         return rotatePillar(state, rotation);
     }
 

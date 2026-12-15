@@ -39,9 +39,8 @@ public class GuiBlockMovingInteractionBehaviour extends MovingInteractionBehavio
         Contraption contraption = contraptionEntity.getContraption();
         StructureTemplate.StructureBlockInfo info = contraption.getBlocks().get(localPos);
 
-        info.state.use(new GuiBlockContraptionWorld(player.level, contraption, localPos),
+        info.state.useWithoutItem(new GuiBlockContraptionWorld(player.level, contraption, localPos),
             player,
-            activeHand,
             new BlockHitResult(Vec3.atCenterOf(localPos), Direction.DOWN, localPos, false)
         );
 

@@ -20,6 +20,9 @@ package com.railwayteam.railways.content.semaphore;
 
 import java.util.function.Predicate;
 
+import org.jetbrains.annotations.NotNull;
+
+import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.registry.CRBlockEntities;
 import com.railwayteam.railways.registry.CRBlocks;
@@ -37,6 +40,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +61,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class SemaphoreBlock extends HorizontalDirectionalBlock implements IBE<SemaphoreBlockEntity>, IWrenchable {
+    public static final MapCodec<SemaphoreBlock> CODEC = simpleCodec(SemaphoreBlock::new);
 
     public static final int placementHelperId = PlacementHelpers.register(new PlacementHelper());
     public static final int girderPlacementHelperId = PlacementHelpers.register(new GirderPlacementHelper());
@@ -74,22 +79,17 @@ public class SemaphoreBlock extends HorizontalDirectionalBlock implements IBE<Se
         super.createBlockStateDefinition(pBuilder.add(FACING).add(FLIPPED).add(FULL).add(UPSIDE_DOWN));
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand,
-                                 BlockHitResult ray) {
-        ItemStack heldItem = player.getItemInHand(hand);
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldItem, @NotNull BlockState state,
+                                                       @NotNull Level level, @NotNull BlockPos pos,
+                                                       @NotNull Player player, @NotNull InteractionHand hand,
+                                                       @NotNull BlockHitResult hit) {
+        IPlacementHelper helper = PlacementHelpers.get(girderPlacementHelperId);
 
-        //IPlacementHelper placementHelper = PlacementHelpers.get(placementHelperId);
-
-
-        ItemStack itemInHand = player.getItemInHand(hand);
-        IPlacementHelper helper = PlacementHelpers.get(SemaphoreBlock.girderPlacementHelperId);
-
-        if (helper.matchesItem(itemInHand))
-            return helper.getOffset(player, world, state, pos, ray)
-                .placeInWorld(world, (BlockItem) itemInHand.getItem(), player, hand, ray);
-        return InteractionResult.PASS;
+        if (helper.matchesItem(heldItem))
+            return helper.getOffset(player, level, state, pos, hit)
+                .placeInWorld(level, (BlockItem) heldItem.getItem(), player, hand, hit);
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -168,9 +168,8 @@ public class SemaphoreBlock extends HorizontalDirectionalBlock implements IBE<Se
         return InteractionResult.SUCCESS;
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public void onPlace(BlockState state, Level world, BlockPos pos, BlockState oldState, boolean isMoving) {
+    protected void onPlace(BlockState state, Level world, BlockPos pos, BlockState oldState, boolean isMoving) {
         super.onPlace(state, world, pos, oldState, isMoving);
         BlockPos currentPos = pos.below();
         for (int i = 0; i < 16; i++) {
@@ -308,9 +307,13 @@ public class SemaphoreBlock extends HorizontalDirectionalBlock implements IBE<Se
         return CRBlockEntities.SEMAPHORE.get();
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+    protected VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
         return CRShapes.SEMAPHORE.get(pState.getValue(FACING));
+    }
+
+    @Override
+    protected @NotNull MapCodec<? extends SemaphoreBlock> codec() {
+        return CODEC;
     }
 }

@@ -18,6 +18,9 @@
 
 package com.railwayteam.railways.content.conductor.vent.neoforge;
 
+import org.jetbrains.annotations.NotNull;
+
+import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.content.conductor.vent.VentBlock;
 
 import net.minecraft.core.BlockPos;
@@ -26,6 +29,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class VentBlockImpl extends VentBlock {
+    public static final MapCodec<VentBlock> CODEC = simpleCodec(VentBlockImpl::new);
+
     public VentBlockImpl(Properties properties) {
         super(properties);
     }
@@ -48,5 +53,10 @@ public class VentBlockImpl extends VentBlock {
 
     public static VentBlock create(Properties properties) {
         return new VentBlockImpl(properties);
+    }
+
+    @Override
+    protected @NotNull MapCodec<? extends VentBlock> codec() {
+        return CODEC;
     }
 }

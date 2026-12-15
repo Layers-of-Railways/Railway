@@ -48,6 +48,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -151,14 +152,14 @@ public class RedstoneLinkInstruction extends ScheduleInstruction {
     }
 
     @Override
-    protected void writeAdditional(CompoundTag tag) {
-        tag.put("Frequency", freq.serializeEach(f -> f.getStack().save(new CompoundTag())));
+    protected void writeAdditional(HolderLookup.Provider registries, CompoundTag tag) {
+        tag.put("Frequency", freq.serializeEach(f -> (CompoundTag) f.getStack().save(registries)));
     }
 
     @Override
-    protected void readAdditional(CompoundTag tag) {
+    protected void readAdditional(HolderLookup.Provider registries, CompoundTag tag) {
         if (tag.contains("Frequency", Tag.TAG_LIST))
-            freq = Couple.deserializeEach(tag.getList("Frequency", Tag.TAG_COMPOUND), c -> RedstoneLinkNetworkHandler.Frequency.of(ItemStack.of(c)));
+            freq = Couple.deserializeEach(tag.getList("Frequency", Tag.TAG_COMPOUND), c -> RedstoneLinkNetworkHandler.Frequency.of(ItemStack.parseOptional(registries, c)));
         else
             freq = Couple.create(() -> RedstoneLinkNetworkHandler.Frequency.EMPTY);
     }

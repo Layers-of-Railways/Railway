@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.bogey_menu;
 
 import java.util.List;
 
+import org.joml.Matrix4fStack;
 import org.joml.Quaternionf;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11;
@@ -271,10 +272,10 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 
             // Push current pose and Setup model view
             ms.pushPose();
-            PoseStack modelViewStack = RenderSystem.getModelViewStack();
-            modelViewStack.pushPose();
+            Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
+            modelViewStack.pushMatrix();
             modelViewStack.translate(18 * scalePercentage, 6 * scalePercentage, 0);
-            modelViewStack.translate(x + 189.5, y + 86, 1500);
+            modelViewStack.translate(x + 189.5f, y + 86, 1500);
             modelViewStack.scale(1, 1, -1);
             RenderSystem.applyModelViewMatrix();
 
@@ -306,7 +307,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 
             // End batch, pop modelViewStack & apply and pop the pose
             bufferSource.endBatch();
-            modelViewStack.popPose();
+            modelViewStack.popMatrix();
             RenderSystem.applyModelViewMatrix();
             ms.popPose();
 
@@ -415,14 +416,14 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-        super.mouseScrolled(mouseX, mouseY, delta);
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
         if (!canScroll()) return false;
         if (insideCategorySelector(mouseX, mouseY)) return false;
         if (selectedCategory.getBogeyEntryList().size() < 6) return false;
 
         double listSize = selectedCategory.getBogeyEntryList().size() - 6;
-        float scrollFactor = (float) (delta / listSize);
+        float scrollFactor = (float) (scrollX / listSize);
 
         final float oldScrollOffs = scrollOffs;
 

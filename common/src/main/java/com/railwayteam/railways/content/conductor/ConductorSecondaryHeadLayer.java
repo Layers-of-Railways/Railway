@@ -22,7 +22,6 @@ import java.util.Map;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.EntityModel;
@@ -36,14 +35,15 @@ import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.AbstractSkullBlock;
 import net.minecraft.world.level.block.SkullBlock;
 
@@ -87,10 +87,7 @@ public class ConductorSecondaryHeadLayer<T extends ConductorEntity, M extends En
         if (item instanceof BlockItem && ((BlockItem) item).getBlock() instanceof AbstractSkullBlock) {
             CompoundTag compoundTag;
             matrixStack.scale(1.1875f, -1.1875f, -1.1875f);
-            GameProfile gameProfile = null;
-            if (itemStack.hasTag() && (compoundTag = itemStack.getTag()).contains("SkullOwner", 10)) {
-                gameProfile = NbtUtils.readGameProfile(compoundTag.getCompound("SkullOwner"));
-            }
+            ResolvableProfile gameProfile = itemStack.get(DataComponents.PROFILE);
             matrixStack.translate(-0.5, 0.0, -0.5);
             SkullBlock.Type type = ((AbstractSkullBlock) ((BlockItem) item).getBlock()).getType();
             SkullModelBase skullModelBase = this.skullModels.get(type);

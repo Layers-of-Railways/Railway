@@ -24,14 +24,15 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import com.railwayteam.railways.registry.CRBlocks;
-import com.railwayteam.railways.registry.CRTrackMaterials;
+import com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.content.trains.graph.EdgePointType;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlock;
-import com.simibubi.create.content.trains.track.TrackBlockOutline;
+import com.simibubi.create.content.trains.track.TrackBlockOutline.BezierPointSelection;
 import com.simibubi.create.content.trains.track.TrackShape;
 import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
+import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.tterrag.registrate.util.nullness.NonNullBiFunction;
 
@@ -45,6 +46,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
@@ -52,10 +54,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -89,7 +93,7 @@ public class TrackBufferBlockItem extends TrackTargetingBlockItem {
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public @NotNull InteractionResult useOn(UseOnContext context) {
         ItemStack stack = context.getItemInHand();
         BlockPos pos = context.getClickedPos();
         Level level = context.getLevel();
@@ -130,13 +134,11 @@ public class TrackBufferBlockItem extends TrackTargetingBlockItem {
                 return InteractionResult.FAIL;
             }
 
-            CompoundTag stackTag = stack.getOrCreateTag();
-            stack.setTag(stackTag);
-
-            CompoundTag oldTeTag = stackTag.getCompound("BlockEntityTag");
+            CustomData oldTeData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
 
             CompoundTag teTag = new CompoundTag();
-            if (oldTeTag != null) {
+            if (oldTeData != null) {
+                CompoundTag oldTeTag = oldTeData.copyTag();
                 if (oldTeTag.contains("Material", Tag.TAG_COMPOUND))
                     //noinspection DataFlowIssue
                     teTag.put("Material", oldTeTag.get("Material"));
@@ -150,18 +152,20 @@ public class TrackBufferBlockItem extends TrackTargetingBlockItem {
             Direction placeDirection = Direction.UP;
 
             TrackBufferBlock<?> overrideBlock = null;
-            if (track.getMaterial().trackType == CRTrackMaterials.CRTrackType.NARROW_GAUGE) {
+            if (track.getMaterial().trackType == CRTrackType.NARROW_GAUGE) {
                 overrideBlock = CRBlocks.TRACK_BUFFER_NARROW.get();
-            } else if (track.getMaterial().trackType == CRTrackMaterials.CRTrackType.WIDE_GAUGE) {
+            } else if (track.getMaterial().trackType == CRTrackType.WIDE_GAUGE) {
                 overrideBlock = CRBlocks.TRACK_BUFFER_WIDE.get();
-            } else if (track.getMaterial().trackType == CRTrackMaterials.CRTrackType.MONORAIL) {
+            } else if (track.getMaterial().trackType == CRTrackType.MONORAIL) {
                 overrideBlock = CRBlocks.TRACK_BUFFER_MONO.get();
                 placedPos = context.getClickedFace() == Direction.DOWN ? pos.below() : pos.above();
                 placeDirection = context.getClickedFace();
             }
 
             teTag.put("TargetTrack", NbtUtils.writeBlockPos(pos.subtract(placedPos)));
-            stackTag.put("BlockEntityTag", teTag);
+            BlockEntity.addEntityType(teTag, ((IBE<?>) this.getBlock()).getBlockEntityType());
+
+            stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(teTag));
 
             TrackShape shape = state.getValue(TrackBlock.SHAPE);
             boolean diagonal = shape == TrackShape.PD || shape == TrackShape.ND;
@@ -172,8 +176,7 @@ public class TrackBufferBlockItem extends TrackTargetingBlockItem {
                 overrideBlock, diagonal
             ));
 
-            teTag.remove("TargetTrack");
-            teTag.remove("TargetDirection");
+            stack.set(DataComponents.BLOCK_ENTITY_DATA, oldTeData);
 
             return useOn;
         }
@@ -183,7 +186,7 @@ public class TrackBufferBlockItem extends TrackTargetingBlockItem {
 
     @Environment(EnvType.CLIENT)
     @Override
-    public boolean useOnCurve(TrackBlockOutline.BezierPointSelection selection, ItemStack stack) {
+    public boolean useOnCurve(BezierPointSelection selection, ItemStack stack) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         Level level = mc.level;

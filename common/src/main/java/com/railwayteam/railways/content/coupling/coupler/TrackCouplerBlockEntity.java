@@ -65,6 +65,7 @@ import net.createmod.catnip.nbt.NBTHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -106,20 +107,20 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
     }
 
     @Override
-    protected void write(CompoundTag tag, boolean clientPacket) {
-        super.write(tag, clientPacket);
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
         tag.putBoolean("EdgePointsOk", edgePointsOk);
         tag.putBoolean("Power", lastReportedPower);
         tag.putInt("AnalogOutput", lastAnalogOutput);
         tag.putInt("EdgeSpacing", edgeSpacing);
         tag.putInt("LastEdgeSpacing", lastEdgeSpacing);
         if (clientPacket && clientInfo != null)
-            tag.put("ClientInfo", clientInfo.write());
+            tag.put("ClientInfo", clientInfo.write(registries));
     }
 
     @Override
-    protected void read(CompoundTag tag, boolean clientPacket) {
-        super.read(tag, clientPacket);
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
         edgePointsOk = tag.getBoolean("EdgePointsOk");
         lastReportedPower = tag.getBoolean("Power");
         lastAnalogOutput = tag.getInt("AnalogOutput");
@@ -127,7 +128,7 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
         lastEdgeSpacing = tag.getInt("LastEdgeSpacing");
         edgeSpacingScroll.setValue(edgeSpacing);
         if (clientPacket && tag.contains("ClientInfo"))
-            clientInfo = new ClientInfo(tag.getCompound("ClientInfo"));
+            clientInfo = new ClientInfo(tag.getCompound("ClientInfo"), registries);
         invalidateRenderBoundingBox();
     }
 
@@ -537,8 +538,8 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
 
     @Override
     protected AABB createRenderBoundingBox() {
-        return new AABB(worldPosition, edgePoint.getGlobalPosition())
-            .minmax(new AABB(worldPosition, secondEdgePoint.getGlobalPosition()))
+        return AABB.encapsulatingFullBlocks(worldPosition, edgePoint.getGlobalPosition())
+            .minmax(AABB.encapsulatingFullBlocks(worldPosition, secondEdgePoint.getGlobalPosition()))
             .inflate(2);
     }
 
@@ -612,25 +613,25 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
             error2 = te.error2;
         }
 
-        public ClientInfo(CompoundTag tag) {
+        public ClientInfo(CompoundTag tag, HolderLookup.Provider registries) {
             mode = NBTHelper.readEnum(tag, "mode", OperationMode.class);
             trainName1 = tag.getString("trainName1");
             trainName2 = tag.getString("trainName2");
             edgePointsOk = tag.getBoolean("edgePointsOk");
-            error = tag.contains("error") ? Component.Serializer.fromJson(tag.getString("error")) : null;
-            error2 = tag.contains("error2") ? Component.Serializer.fromJson(tag.getString("error2")) : null;
+            error = tag.contains("error") ? Component.Serializer.fromJson(tag.getString("error"), registries) : null;
+            error2 = tag.contains("error2") ? Component.Serializer.fromJson(tag.getString("error2"), registries) : null;
         }
 
-        public CompoundTag write() {
+        public CompoundTag write(HolderLookup.Provider registries) {
             CompoundTag tag = new CompoundTag();
             NBTHelper.writeEnum(tag, "mode", mode);
             tag.putString("trainName1", trainName1);
             tag.putString("trainName2", trainName2);
             tag.putBoolean("edgePointsOk", edgePointsOk);
             if (error != null)
-                tag.putString("error", Component.Serializer.toJson(error));
+                tag.putString("error", Component.Serializer.toJson(error, registries));
             if (error2 != null)
-                tag.putString("error2", Component.Serializer.toJson(error2));
+                tag.putString("error2", Component.Serializer.toJson(error2, registries));
             return tag;
         }
 

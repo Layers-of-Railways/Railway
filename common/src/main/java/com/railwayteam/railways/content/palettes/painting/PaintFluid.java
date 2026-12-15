@@ -31,6 +31,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 
+// fixme make this an actual fluid with color field - or actually just follow PotionFluid and use components, they're fine
 public class PaintFluid {
     public static final String LANG_PREFIX = "fluid.railways.paint.";
 

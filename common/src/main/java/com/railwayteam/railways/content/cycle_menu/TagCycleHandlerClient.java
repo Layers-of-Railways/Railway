@@ -18,6 +18,8 @@
 
 package com.railwayteam.railways.content.cycle_menu;
 
+import net.minecraft.core.component.DataComponentPatch;
+
 import org.apache.commons.lang3.mutable.MutableObject;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
@@ -75,13 +77,13 @@ public class TagCycleHandlerClient {
             return;
 
         MutableObject<TagKey<Item>> cycleTag = new MutableObject<>();
-        MutableObject<@Nullable CompoundTag> stackTag = new MutableObject<>();
+        MutableObject<DataComponentPatch> stackTag = new MutableObject<>();
         if (!EntityUtils.isHolding(player, stack -> {
             Item item = stack.getItem();
             TagKey<Item> tag = CYCLE_TRACKER.getCycleTag(item);
             if (tag != null) {
                 cycleTag.setValue(tag);
-                stackTag.setValue(stack.getTag());
+                stackTag.setValue(stack.getComponentsPatch());
             }
             return tag != null;
         })) return;

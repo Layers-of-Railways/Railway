@@ -45,6 +45,7 @@ import com.simibubi.create.content.trains.signal.SingleBlockEntityEdgePoint;
 
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.nbt.NBTHelper;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -337,8 +338,8 @@ public class TrackSwitch extends SingleBlockEntityEdgePoint {
     }
 
     @Override
-    public void write(CompoundTag nbt, DimensionPalette dimensions) {
-        super.write(nbt, dimensions);
+    public void write(CompoundTag nbt, HolderLookup.Provider registries, DimensionPalette dimensions) {
+        super.write(nbt, registries, dimensions);
         nbt.put("SwitchPoint", switchPoint.write(dimensions));
         nbt.put("Exits", NBTHelper.writeCompoundList(exits, e -> e.write(dimensions)));
         nbt.putString("SwitchState", switchState.getSerializedName());
@@ -358,8 +359,8 @@ public class TrackSwitch extends SingleBlockEntityEdgePoint {
     }
 
     @Override
-    public void read(CompoundTag nbt, boolean migration, DimensionPalette dimensions) {
-        super.read(nbt, migration, dimensions);
+    public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean migration, DimensionPalette dimensions) {
+        super.read(nbt, registries, migration, dimensions);
         String exit = nbt.getString("SwitchState");
         try {
             switchState = SwitchState.valueOf(exit.toUpperCase(Locale.ROOT));

@@ -68,27 +68,13 @@ public abstract class TrackCouplerBlock extends Block implements IBE<TrackCouple
         return this.defaultBlockState().setValue(POWERED, pContext.getLevel().hasNeighborSignal(pContext.getClickedPos()));
     }
 
-    /**
-     * @deprecated call via {@link
-     * BlockStateBase#hasAnalogOutputSignal} whenever possible.
-     * Implementing/overriding is fine.
-     */
-    @SuppressWarnings("deprecation")
-    @Deprecated
     @Override
-    public boolean hasAnalogOutputSignal(@NotNull BlockState state) {
+    protected boolean hasAnalogOutputSignal(@NotNull BlockState state) {
         return true;
     }
 
-    /**
-     * @deprecated call via {@link
-     * BlockStateBase#getAnalogOutputSignal} whenever possible.
-     * Implementing/overriding is fine.
-     */
-    @SuppressWarnings("deprecation")
-    @Deprecated
     @Override
-    public int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
+    protected int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof TrackCouplerBlockEntity te)
             return te.getTargetAnalogOutput();
         return 0;
@@ -105,12 +91,12 @@ public abstract class TrackCouplerBlock extends Block implements IBE<TrackCouple
     }
 
     @Override
-    public void onRemove(BlockState state, Level worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
+    protected void onRemove(BlockState state, Level worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
         IBE.onRemove(state, worldIn, pos, newState);
     }
 
     @Override
-    public void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, BlockPos pFromPos,
+    protected void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, BlockPos pFromPos,
                                 boolean pIsMoving) {
         if (pLevel.isClientSide)
             return;
@@ -125,7 +111,7 @@ public abstract class TrackCouplerBlock extends Block implements IBE<TrackCouple
     }
 
     @Override
-    public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRand) {
+    protected void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRand) {
         if (pState.getValue(POWERED) && !pLevel.hasNeighborSignal(pPos))
             pLevel.setBlock(pPos, pState.cycle(POWERED), 2);
     }

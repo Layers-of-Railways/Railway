@@ -20,6 +20,7 @@ package com.railwayteam.railways.content.buffer;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.registry.CRBlockEntities;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -30,6 +31,8 @@ import net.minecraft.world.level.block.state.BlockState;
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class WideTrackBufferBlock extends TrackBufferBlock<TrackBufferBlockEntity> {
+    public static final MapCodec<WideTrackBufferBlock> CODEC = simpleCodec(WideTrackBufferBlock::new);
+
     public WideTrackBufferBlock(Properties pProperties) {
         super(pProperties);
     }
@@ -47,5 +50,10 @@ public class WideTrackBufferBlock extends TrackBufferBlock<TrackBufferBlockEntit
     @Override
     protected BlockState getCycledStyle(BlockState originalState, Direction targetedFace) {
         return originalState;
+    }
+
+    @Override
+    protected MapCodec<? extends TrackBufferBlock<TrackBufferBlockEntity>> codec() {
+        return CODEC;
     }
 }

@@ -24,10 +24,11 @@ import com.railwayteam.railways.content.buffer.DyeableBlockEntity;
 import com.railwayteam.railways.content.buffer.IMaterialAdaptingBuffer;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -49,26 +50,26 @@ public class HeadstockBlockEntity extends DyeableBlockEntity implements IMateria
         return material;
     }
 
-    public InteractionResult applyMaterialIfValid(ItemStack stack) {
+    public ItemInteractionResult applyMaterialIfValid(ItemStack stack) {
         if (!(stack.getItem() instanceof BlockItem blockItem))
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         BlockState material = blockItem.getBlock()
             .defaultBlockState();
         if (material == this.material)
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!material.is(BlockTags.PLANKS))
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide() && !isVirtual())
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.SUCCESS;
         this.material = material;
         notifyUpdate();
         level.levelEvent(2001, worldPosition, Block.getId(material));
-        return InteractionResult.SUCCESS;
+        return ItemInteractionResult.SUCCESS;
     }
 
     @Override
-    protected void read(CompoundTag compound, boolean clientPacket) {
-        super.read(compound, clientPacket);
+    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(compound, registries, clientPacket);
         BlockState prevMaterial = material;
         if (!compound.contains("Material"))
             return;
@@ -82,8 +83,8 @@ public class HeadstockBlockEntity extends DyeableBlockEntity implements IMateria
     }
 
     @Override
-    public void write(CompoundTag compound, boolean clientPacket) {
-        super.write(compound, clientPacket);
+    public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(compound, registries, clientPacket);
         compound.put("Material", NbtUtils.writeBlockState(material));
     }
 }
