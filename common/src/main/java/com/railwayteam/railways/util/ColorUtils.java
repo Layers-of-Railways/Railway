@@ -78,4 +78,13 @@ public class ColorUtils {
             case BLACK -> Items.BLACK_DYE;
         };
     }
+
+    @SuppressWarnings("PointlessBitwiseExpression")
+    public static float[] getTextureDiffuseColors(@NotNull DyeColor color) {
+        int rgb = color.getTextureDiffuseColor();
+        float r = ((rgb >> 16) & 0xff) / 256.0f;
+        float g = ((rgb >> 8) & 0xff) / 256.0f;
+        float b = ((rgb >> 0) & 0xff) / 256.0f;
+        return new float[] {r, g, b};
+    }
 }

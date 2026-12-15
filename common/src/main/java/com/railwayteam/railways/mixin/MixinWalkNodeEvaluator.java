@@ -27,16 +27,16 @@ import com.railwayteam.railways.content.extended_sliding_doors.SlidingDoorMode;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 
 @Mixin(WalkNodeEvaluator.class)
 public class MixinWalkNodeEvaluator {
-    @Inject(method = "getBlockPathTypeRaw", at = @At("RETURN"), cancellable = true)
-    private static void doNotOpenSpecialDoors(BlockGetter level, BlockPos pos, CallbackInfoReturnable<BlockPathTypes> cir) {
-        if (cir.getReturnValue() == BlockPathTypes.DOOR_WOOD_CLOSED) {
+    @Inject(method = "getPathTypeFromState", at = @At("RETURN"), cancellable = true)
+    private static void doNotOpenSpecialDoors(BlockGetter level, BlockPos pos, CallbackInfoReturnable<PathType> cir) {
+        if (cir.getReturnValue() == PathType.DOOR_WOOD_CLOSED) {
             if (level.getBlockEntity(pos) instanceof SlidingDoorMode.IHasDoorMode doorMode && doorMode.railways$getSlidingDoorMode() == SlidingDoorMode.SPECIAL) {
-                cir.setReturnValue(BlockPathTypes.DOOR_IRON_CLOSED);
+                cir.setReturnValue(PathType.DOOR_IRON_CLOSED);
             }
         }
     }

@@ -24,6 +24,7 @@ import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.smokestack.particles.legacy.SmokeParticleData;
 import com.railwayteam.railways.content.smokestack.particles.puffs.PuffSmokeParticle;
 import com.railwayteam.railways.content.smokestack.particles.puffs.PuffSmokeParticleData;
+import com.railwayteam.railways.util.ColorUtils;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -74,7 +75,7 @@ public record SmokeEmissionParams(
             case OLD -> {
                 ParticleOptions particleType;
                 if (color != null) {
-                    float[] c = color.getTextureDiffuseColors();
+                    float[] c = ColorUtils.getTextureDiffuseColors(color);
                     particleType = new SmokeParticleData(stationary, c[0], c[1], c[2]);
                 } else {
                     particleType = new SmokeParticleData(stationary);
