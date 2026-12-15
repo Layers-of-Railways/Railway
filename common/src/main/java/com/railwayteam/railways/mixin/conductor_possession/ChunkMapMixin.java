@@ -18,22 +18,9 @@
 
 package com.railwayteam.railways.mixin.conductor_possession;
 
-import org.apache.commons.lang3.mutable.MutableObject;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.railwayteam.railways.content.conductor.ConductorEntity;
-import com.railwayteam.railways.content.conductor.ConductorPossessionController;
-
-import net.minecraft.core.SectionPos;
-import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.server.level.ChunkMap;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.ChunkPos;
 
 /**
  * This mixin makes sure that chunks near cameras are properly sent to the player viewing it, as well as fixing block updates
@@ -43,16 +30,17 @@ import net.minecraft.world.level.ChunkPos;
  */
 @Mixin(value = ChunkMap.class, priority = 1200)
 public abstract class ChunkMapMixin {
-    @Shadow
+    // TODO: rewrite using ServerPlayer#getChunkTrackingView once we can debug
+    /*@Shadow
     int viewDistance;
 
     @Shadow
     protected abstract void updateChunkTracking(ServerPlayer player, ChunkPos chunkPos, MutableObject<ClientboundLevelChunkWithLightPacket> packetCache, boolean wasLoaded, boolean load);
 
-    /**
+    *//**
      * Fixes block updates not getting sent to chunks loaded by cameras by returning the camera's SectionPos to the distance
      * checking methods
-     */
+     *//*
     @SuppressWarnings("UnresolvedMixinReference")
     @Redirect(method = {
         "getPlayers",
@@ -65,10 +53,10 @@ public abstract class ChunkMapMixin {
         return player.getLastSectionPos();
     }
 
-    /**
+    *//**
      * Tracks chunks loaded by cameras to send them to the client, and tracks chunks around the player to properly update them
      * when they stop viewing a camera
-     */
+     *//*
     @Inject(method = "move", at = @At(value = "TAIL"))
     private void railways$securitycraft$trackCameraLoadedChunks(ServerPlayer player, CallbackInfo callback) {
         if (!(player.getCamera() instanceof ConductorEntity camera)) {
@@ -79,7 +67,7 @@ public abstract class ChunkMapMixin {
                 // Resend the chunks around the player's body once. These chunks may have missed block and block-entity updates during possession.
                 for (int x = playerPos.x() - viewDistance - 1; x <= playerPos.x() + viewDistance + 1; x++) {
                     for (int z = playerPos.z() - viewDistance - 1; z <= playerPos.z() + viewDistance + 1; z++) {
-                        if (ChunkMap.isChunkInRange(x, z, playerPos.x(), playerPos.z(), viewDistance)) {
+                        if (ChunkTrackingView.isInViewDistance(playerPos.x(), playerPos.z(), viewDistance, x, z)) {
                             updateChunkTracking(player, new ChunkPos(x, z), new MutableObject<>(), false, true);
                         }
                     }
@@ -103,9 +91,9 @@ public abstract class ChunkMapMixin {
         if (oldPos != null) {
             for (int x = oldPos.x() - viewDistance - 1; x <= oldPos.x() + viewDistance + 1; x++) {
                 for (int z = oldPos.z() - viewDistance - 1; z <= oldPos.z() + viewDistance + 1; z++) {
-                    boolean wasLoaded = ChunkMap.isChunkInRange(x, z, oldPos.x(), oldPos.z(), viewDistance);
-                    boolean stillLoaded = ChunkMap.isChunkInRange(x, z, newPos.x(), newPos.z(), viewDistance);
-                    boolean playerLoaded = ChunkMap.isChunkInRange(x, z, playerPos.x(), playerPos.z(), viewDistance);
+                    boolean wasLoaded = ChunkTrackingView.isInViewDistance(oldPos.x(), oldPos.z(), viewDistance, x, z);
+                    boolean stillLoaded = ChunkTrackingView.isInViewDistance(newPos.x(), newPos.z(), viewDistance, x, z);
+                    boolean playerLoaded = ChunkTrackingView.isInViewDistance(playerPos.x(), playerPos.z(), viewDistance, x, z);
 
                     if (wasLoaded && !stillLoaded && !playerLoaded) {
                         updateChunkTracking(player, new ChunkPos(x, z), new MutableObject<>(), true, false);
@@ -117,9 +105,9 @@ public abstract class ChunkMapMixin {
         // Load chunks newly entering the camera's viewing area.
         for (int x = newPos.x() - viewDistance - 1; x <= newPos.x() + viewDistance + 1; x++) {
             for (int z = newPos.z() - viewDistance - 1; z <= newPos.z() + viewDistance + 1; z++) {
-                boolean wasLoaded = oldPos != null && ChunkMap.isChunkInRange(x, z, oldPos.x(), oldPos.z(), viewDistance);
-                boolean shouldLoad = ChunkMap.isChunkInRange(x, z, newPos.x(), newPos.z(), viewDistance);
-                boolean playerLoaded = ChunkMap.isChunkInRange(x, z, playerPos.x(), playerPos.z(), viewDistance);
+                boolean wasLoaded = oldPos != null && ChunkTrackingView.isInViewDistance(oldPos.x(), oldPos.z(), viewDistance, x, z);
+                boolean shouldLoad = ChunkTrackingView.isInViewDistance(newPos.x(), newPos.z(), viewDistance, x, z);
+                boolean playerLoaded = ChunkTrackingView.isInViewDistance(playerPos.x(), playerPos.z(), viewDistance, x, z);
 
                 if (shouldLoad && !wasLoaded && !playerLoaded) {
                     updateChunkTracking(player, new ChunkPos(x, z), new MutableObject<>(), false, true);
@@ -128,5 +116,5 @@ public abstract class ChunkMapMixin {
         }
 
         camera.setHasSentChunks(true);
-    }
+    }*/
 }
