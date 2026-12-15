@@ -34,6 +34,7 @@ import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.mixin_interfaces.ItemStackDuck;
 import com.railwayteam.railways.multiloader.fluid.FluidUnits;
 import com.railwayteam.railways.registry.CRAdvancements;
+import com.railwayteam.railways.registry.CRDataComponents;
 import com.railwayteam.railways.registry.CRItems;
 import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.ItemUtils;
@@ -42,7 +43,6 @@ import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -126,18 +126,13 @@ public abstract class PaintPitcherItem extends Item {
             throw new IllegalArgumentException("Levels must be between 1 and " + MAX_LEVELS);
         }
 
-        var tag = stack.getOrCreateTag();
-        tag.putInt("FillLevel", levels);
+        stack.set(CRDataComponents.FILL_LEVEL, levels);
     }
 
     public int getLevels(ItemStack stack) {
         if (!(stack.getItem() instanceof PaintPitcherItem)) return 0;
 
-        var tag = stack.getTag();
-        if (tag == null || !tag.contains("FillLevel", Tag.TAG_INT))
-            return MAX_LEVELS;
-
-        return tag.getInt("FillLevel");
+        return stack.getOrDefault(CRDataComponents.FILL_LEVEL, MAX_LEVELS);
     }
 
     public long getFluidAmount(ItemStack stack) {
@@ -149,7 +144,7 @@ public abstract class PaintPitcherItem extends Item {
         if (levels == 0) {
             ItemStack stack = CRItems.EMPTY_PAINT_PITCHER.asStack();
             copyStackData(base, stack);
-            stack.removeTagKey("FillLevel");
+            stack.remove(CRDataComponents.FILL_LEVEL);
             return stack;
         } else {
             ItemStack stack = new ItemStack(this);
@@ -161,7 +156,7 @@ public abstract class PaintPitcherItem extends Item {
 
     public void setFillInPlace(ItemStack stack, int levels) {
         if (levels <= 0) {
-            stack.removeTagKey("FillLevel");
+            stack.remove(CRDataComponents.FILL_LEVEL);
             ((ItemStackDuck) (Object) stack).railways$setItem(CRItems.EMPTY_PAINT_PITCHER.get());
         } else {
             ((ItemStackDuck) (Object) stack).railways$setItem(this);
@@ -170,7 +165,7 @@ public abstract class PaintPitcherItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack) {
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return 42;
     }
 

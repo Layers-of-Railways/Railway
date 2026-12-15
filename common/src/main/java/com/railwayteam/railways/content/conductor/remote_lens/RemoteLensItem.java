@@ -21,6 +21,8 @@ package com.railwayteam.railways.content.conductor.remote_lens;
 import java.util.List;
 import java.util.UUID;
 
+import com.railwayteam.railways.registry.CRDataComponents;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -53,10 +55,8 @@ public class RemoteLensItem extends Item {
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
-        CompoundTag tag = stack.getTag();
-        if (tag != null && tag.hasUUID("SelectedConductor")) {
-            UUID conductorId = tag.getUUID("SelectedConductor");
-
+        UUID conductorId = stack.get(CRDataComponents.SELECTED_CONDUCTOR);
+        if (conductorId != null) {
             tooltip.add(Component.translatable("railways.whistle.tool.bound").withStyle(ChatFormatting.DARK_GREEN));
             tooltip.add(TextUtils.translateWithFormatting("railways.whistle.tool.conductor_id", conductorId.toString().substring(0, 5)));
             tooltip.add(Component.translatable("railways.remote_lens.tool.bound_usage"));
@@ -71,10 +71,8 @@ public class RemoteLensItem extends Item {
         if (pPlayer.level.isClientSide)
             return InteractionResult.CONSUME;
         if (pInteractionTarget instanceof ConductorEntity conductor && conductor.getJob() == ConductorEntity.Job.SPY) {
-            CompoundTag stackTag = pStack.getOrCreateTag();
-            stackTag.putUUID("SelectedConductor", conductor.getUUID());
+            pStack.set(CRDataComponents.SELECTED_CONDUCTOR, conductor.getUUID());
             pPlayer.displayClientMessage(Component.translatable("railways.remote_lens.set"), true);
-            pStack.setTag(stackTag);
             pPlayer.setItemInHand(pUsedHand, pStack);
             AllSoundEvents.PECULIAR_BELL_USE.play(pPlayer.level, null, conductor.getX(), conductor.getY(), conductor.getZ(), .5f, 1.1f);
             return InteractionResult.SUCCESS;
@@ -93,12 +91,11 @@ public class RemoteLensItem extends Item {
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand usedHand) {
         ItemStack stack = player.getItemInHand(usedHand);
         if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
-            CompoundTag stackTag = stack.getTag();
-            if (stackTag == null || !stackTag.hasUUID("SelectedConductor"))
+            UUID conductorId = stack.get(CRDataComponents.SELECTED_CONDUCTOR);
+            if (conductorId == null)
                 return InteractionResultHolder.fail(stack);
-            UUID conductorId = stackTag.getUUID("SelectedConductor");
             if (player.isShiftKeyDown()) {
-                stack.removeTagKey("SelectedConductor");
+                stack.remove(CRDataComponents.SELECTED_CONDUCTOR);
                 AllSoundEvents.CONTROLLER_CLICK.play(level, null, player.blockPosition(), .5f, 1.1f);
                 player.displayClientMessage(Component.translatable("railways.remote_lens.clear"), true);
                 return InteractionResultHolder.success(stack);

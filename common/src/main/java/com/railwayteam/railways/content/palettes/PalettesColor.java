@@ -29,8 +29,11 @@ import com.railwayteam.railways.content.palettes.painting.PaintFluid;
 import com.railwayteam.railways.util.Utils;
 import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
 
+import io.netty.buffer.ByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.DyeColor;
@@ -75,6 +78,7 @@ public enum PalettesColor implements StringRepresentable {
     private static final IntFunction<PalettesColor> BY_ID = ByIdMap.continuous(PalettesColor::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
     @SuppressWarnings("deprecation")
     public static final StringRepresentable.EnumCodec<PalettesColor> CODEC = StringRepresentable.fromEnum(PalettesColor::values);
+    public static final StreamCodec<ByteBuf, PalettesColor> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, PalettesColor::getId);
 
     /**
      * guaranteed to match the appropriate {@link DyeColor}, if such exists

@@ -34,6 +34,7 @@ import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRBogeyStyles;
 import com.railwayteam.railways.registry.CRContainerTypes;
 import com.railwayteam.railways.registry.CRCreativeModeTabs;
+import com.railwayteam.railways.registry.CRDataComponents;
 import com.railwayteam.railways.registry.CRDataFixers;
 import com.railwayteam.railways.registry.CRDisplaySources;
 import com.railwayteam.railways.registry.CRDisplayTargets;
@@ -89,6 +90,7 @@ public class ModSetup {
         CREntities.register();
         CRSounds.register();
         CRTags.register();
+        CRDataComponents.register();
         CREdgePointTypes.register();
         CRSchedule.register();
         CRDataFixers.register();

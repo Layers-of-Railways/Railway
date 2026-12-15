@@ -23,6 +23,7 @@ import org.jetbrains.annotations.NotNull;
 import com.railwayteam.railways.content.buffer.headstock.HeadstockStyle;
 import com.railwayteam.railways.content.buffer.single_deco.LinkPinBlock;
 import com.railwayteam.railways.content.palettes.PalettesColor;
+import com.railwayteam.railways.content.palettes.painting.PaintFluid;
 import com.railwayteam.railways.multiloader.CommonTags;
 import com.railwayteam.railways.multiloader.fluid.MultiloaderFluidStack;
 import com.railwayteam.railways.registry.CRBlocks;
@@ -180,9 +181,8 @@ public abstract class RailwaysRecipeProvider {
         public static SizedFluidIngredient palettesPaint(@NotNull PalettesColor color, long amount) {
             return MultiloaderFluidStack.create(
                 CRFluids.PAINT.get(),
-                amount
-                // fixme: register paint fluids per-color
-                //PaintFluid.setColor(new CompoundTag(), color)
+                amount,
+                PaintFluid.patchColor(color)
             ).asFluidIngredient();
         }
 

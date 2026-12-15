@@ -32,11 +32,11 @@ import com.tterrag.registrate.util.entry.FluidEntry;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 
 @ImplClass
 public class CRFluidsImpl {
@@ -82,7 +82,7 @@ public class CRFluidsImpl {
 
                 @Override
                 public ResourceLocation getStillTexture(FluidStack stack) {
-                    return $getStillTexture(PaintFluid.getColor(stack.getTag()).orElse(null));
+                    return $getStillTexture(PaintFluid.getColor(stack).orElse(null));
                 }
 
                 @Override
@@ -92,14 +92,14 @@ public class CRFluidsImpl {
 
                 @Override
                 public ResourceLocation getFlowingTexture(FluidStack stack) {
-                    return $getFlowingTexture(PaintFluid.getColor(stack.getTag()).orElse(null));
+                    return $getFlowingTexture(PaintFluid.getColor(stack).orElse(null));
                 }
             });
         }
 
         @Override
         public String getDescriptionId(FluidStack stack) {
-            return PaintFluid.getColor(stack.getTag())
+            return PaintFluid.getColor(stack)
                 .map(PalettesColor::getPaintNameId)
                 .orElse("fluid.railways.paint");
         }

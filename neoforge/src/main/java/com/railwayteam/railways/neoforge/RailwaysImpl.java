@@ -22,6 +22,8 @@ import java.net.URI;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.railwayteam.railways.registry.neoforge.CRDataComponentsImpl;
+
 import org.apache.logging.log4j.core.LoggerContext;
 import org.apache.logging.log4j.core.config.ConfigurationFactory;
 import org.apache.logging.log4j.core.config.ConfigurationSource;
@@ -66,6 +68,7 @@ public class RailwaysImpl {
         restoreLoggers();
         RailwaysImpl.modEventBus = modEventBus;
         CRCreativeModeTabsImpl.register(modEventBus);
+        CRDataComponentsImpl.register(modEventBus);
         Railways.init();
 
         CRConfigsImpl.register(ModLoadingContext.get(), modContainer);

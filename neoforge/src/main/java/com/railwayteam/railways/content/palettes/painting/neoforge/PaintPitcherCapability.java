@@ -55,9 +55,7 @@ class PaintPitcherCapability implements IFluidHandlerItem {
             return new FluidStack(Fluids.WATER, amount);
 
         FluidStack fluidStack = new FluidStack(CRFluids.PAINT.get().getSource(), amount);
-        // fixme: transition to paint fluid per color
-        PaintFluid.setColor(fluidStack.getOrCreateTag(), color.color());
-        return fluidStack;
+        return PaintFluid.setColor(fluidStack, color.color());
     }
 
     @Override
@@ -94,7 +92,7 @@ class PaintPitcherCapability implements IFluidHandlerItem {
             return null;
 
         // fixme: transition to paint fluid per color
-        PalettesColor fluidColor = PaintFluid.getColor(stack.getTag()).orElse(null);
+        PalettesColor fluidColor = PaintFluid.getColor(stack).orElse(null);
         if (fluidColor == null)
             return null;
 
