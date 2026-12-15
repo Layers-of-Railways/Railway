@@ -23,6 +23,8 @@ import java.util.concurrent.CompletableFuture;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.RailwaysData;
 
+import com.railwayteam.railways.base.data.neoforge.GeneratedEntriesProvider;
+
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
@@ -40,7 +42,11 @@ public class RailwaysDataNeoForge {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
 
-        CompletableFuture<Provider> lookupProvider = event.getLookupProvider();
+        CompletableFuture<Provider> lookupProvider$ = event.getLookupProvider();
+
+        GeneratedEntriesProvider generatedEntriesProvider = new GeneratedEntriesProvider(output, lookupProvider$);
+        generator.addProvider(event.includeServer(), generatedEntriesProvider);
+        CompletableFuture<Provider> lookupProvider = generatedEntriesProvider.getRegistryProvider();
 
         RailwaysData.PROVIDERS.forEach(func -> {
             DataProvider provider = func.apply(output, lookupProvider);

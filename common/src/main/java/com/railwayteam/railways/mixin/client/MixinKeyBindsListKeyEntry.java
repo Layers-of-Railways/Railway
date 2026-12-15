@@ -26,7 +26,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.registry.CRKeys;
 
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.screens.controls.KeyBindsList;
+import net.minecraft.client.gui.screens.options.controls.KeyBindsList;
 
 @Mixin(KeyBindsList.KeyEntry.class)
 public class MixinKeyBindsListKeyEntry {

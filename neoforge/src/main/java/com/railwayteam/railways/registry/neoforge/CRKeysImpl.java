@@ -23,7 +23,7 @@ import java.util.List;
 
 import net.minecraft.client.KeyMapping;
 
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 public class CRKeysImpl {
     private static final List<KeyMapping> KEYBINDS = new ArrayList<>();

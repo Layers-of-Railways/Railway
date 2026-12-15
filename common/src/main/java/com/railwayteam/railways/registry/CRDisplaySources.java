@@ -28,11 +28,11 @@ import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 
 public class CRDisplaySources {
-    public static RegistryEntry<TrackCouplerDisplaySource> TRACK_COUPLER_INFO = simple("track_coupler_info", TrackCouplerDisplaySource::new);
-    public static RegistryEntry<SwitchDisplaySource> TRACK_SWITCH = simple("track_switch", SwitchDisplaySource::new);
-    public static RegistryEntry<SignalDisplaySource> SIGNAL = simple("track_signal_source", SignalDisplaySource::new);
+    public static RegistryEntry<DisplaySource, TrackCouplerDisplaySource> TRACK_COUPLER_INFO = simple("track_coupler_info", TrackCouplerDisplaySource::new);
+    public static RegistryEntry<DisplaySource, SwitchDisplaySource> TRACK_SWITCH = simple("track_switch", SwitchDisplaySource::new);
+    public static RegistryEntry<DisplaySource, SignalDisplaySource> SIGNAL = simple("track_signal_source", SignalDisplaySource::new);
 
-    private static <T extends DisplaySource> RegistryEntry<T> simple(String name, Supplier<T> supplier) {
+    private static <T extends DisplaySource> RegistryEntry<DisplaySource, T> simple(String name, Supplier<T> supplier) {
         return Railways.registrate().displaySource(name, supplier).register();
     }
 
