@@ -18,40 +18,55 @@
 
 package com.railwayteam.railways.compat.tracks;
 
-import java.util.stream.Stream;
-
 import org.jetbrains.annotations.NotNull;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
+import com.google.gson.internal.UnsafeAllocator;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.Holder.Reference;
+import net.minecraft.core.HolderOwner;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
 /**
  * Represents a special ingredient for datagen - it references an item that does not necessarily exist
+ * <p>
+ * This code is awful, but it should only run during datagen, so whatever
  */
-public class SoftIngredient extends Ingredient {
-    public final ResourceLocation item;
+public class SoftIngredient {
+    public static Ingredient of(ResourceLocation item) {
+        if (!GenericTrackCompat.isDataGen())
+            return Ingredient.of(Items.STRUCTURE_VOID);
 
-    public SoftIngredient(ResourceLocation item) {
-        super(Stream.empty());
-        this.item = item;
+        SoftItem soft;
+        try {
+            soft = UnsafeAllocator.INSTANCE.newInstance(SoftItem.class);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        soft.holder = Holder.Reference.createStandAlone(EvilHolderOwner.INSTANCE, ResourceKey.create(Registries.ITEM, item));
+        return Ingredient.of(() -> soft);
     }
 
-    public static SoftIngredient of(ResourceLocation item) {
-        return new SoftIngredient(item);
+    private enum EvilHolderOwner implements HolderOwner<Item> {
+        INSTANCE;
     }
 
-    @Override
-    public @NotNull JsonElement toJson() {
-        JsonObject jsonobject = new JsonObject();
-        jsonobject.addProperty("item", item.toString());
-        return jsonobject;
-    }
+    private static class SoftItem extends Item {
+        private Holder.Reference<Item> holder;
 
-    @Override
-    public boolean isEmpty() {
-        return false;
+        public SoftItem(ResourceLocation id) {
+            super(new Properties());
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public @NotNull Reference<Item> builtInRegistryHolder() {
+            return holder;
+        }
     }
 }

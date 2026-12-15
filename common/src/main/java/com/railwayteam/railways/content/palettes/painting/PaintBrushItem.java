@@ -32,14 +32,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
-import net.minecraft.world.item.Vanishable;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
-public class PaintBrushItem extends Item implements Vanishable {
+public class PaintBrushItem extends Item {
     public PaintBrushItem(Properties properties) {
         super(properties);
     }
@@ -75,8 +74,7 @@ public class PaintBrushItem extends Item implements Vanishable {
         if (!target.repaint(pitcherColor)) return InteractionResult.FAIL;
 
         PaintPitcherItem.usePaint(player, InteractionHand.OFF_HAND);
-        player.getMainHandItem().hurtAndBreak(1, player,
-            (playerEntity) -> playerEntity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 
         return InteractionResult.SUCCESS;
     }

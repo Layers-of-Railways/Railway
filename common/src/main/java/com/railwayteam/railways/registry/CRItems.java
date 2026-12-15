@@ -54,6 +54,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.DyeColor;
@@ -154,6 +155,7 @@ public class CRItems {
     public static final ItemEntry<? extends PaintBrushItem> PAINT_BRUSH = REGISTRATE.item("paint_brush", PaintBrushItem::new)
         .properties(p -> p.durability(250))
         .lang("Paint Brush")
+        .tag(ItemTags.VANISHING_ENCHANTABLE, ItemTags.DURABILITY_ENCHANTABLE)
         .register();
 
     public static final ItemEntry<? extends Item> EMPTY_PAINT_PITCHER = REGISTRATE.item("empty_paint_pitcher", EmptyPaintPitcherItem::create)

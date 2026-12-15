@@ -30,6 +30,8 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.sounds.SoundEvent;
@@ -43,7 +45,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.RecordItem;
+import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -68,10 +70,10 @@ public class MinecartJukebox extends MinecartBlock {
     }
 
     public int getComparatorOutput() {
-        if (disc.getItem() instanceof RecordItem record) {
-            return record.getAnalogOutput();
-        }
-        return 0;
+        return JukeboxSong.fromStack(level.registryAccess(), disc)
+            .map(Holder::value)
+            .map(JukeboxSong::comparatorOutput)
+            .orElse(0);
     }
 
     @Override
@@ -110,7 +112,7 @@ public class MinecartJukebox extends MinecartBlock {
             if (disc.isEmpty()) { // no disc inserted
                 // get the disc from the player, if they have one
                 ItemStack handStack = player.getItemInHand(hand);
-                if (handStack.getItem() instanceof RecordItem) {
+                if (handStack.has(DataComponents.JUKEBOX_PLAYABLE)) {
                     __insertRecord(handStack);
                     if (!player.isCreative()) player.setItemInHand(hand, ItemStack.EMPTY);
                     player.awardStat(Stats.PLAY_RECORD);
@@ -123,17 +125,17 @@ public class MinecartJukebox extends MinecartBlock {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compound) {
+    protected void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Disc", Tag.TAG_COMPOUND)) {
-            disc = ItemStack.of(compound.getCompound("Disc"));
+            disc = ItemStack.parseOptional(level.registryAccess(), compound.getCompound("Disc"));
         }
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compound) {
+    protected void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
-        compound.put("Disc", disc.save(new CompoundTag()));
+        compound.put("Disc", disc.save(level.registryAccess()));
     }
 
     // clientside
@@ -176,8 +178,9 @@ public class MinecartJukebox extends MinecartBlock {
     @Environment(EnvType.CLIENT)
     // clientside
     private void startPlaying() {
-        if (!this.disc.isEmpty()) {
-            sound = new JukeboxCartSoundInstance(((RecordItem) this.disc.getItem()).getSound());
+        var song = JukeboxSong.fromStack(level.registryAccess(), disc);
+        if (song.isPresent()) {
+            sound = new JukeboxCartSoundInstance(song.get().value().soundEvent().value());
             Minecraft.getInstance().getSoundManager().play(sound);
         }
     }
