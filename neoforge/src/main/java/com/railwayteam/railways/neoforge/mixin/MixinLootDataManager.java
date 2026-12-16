@@ -1,3 +1,5 @@
+// todo replace this with something new if needed. load conditions?
+/*
 package com.railwayteam.railways.neoforge.mixin;
 
 import java.util.Map;
@@ -26,3 +28,4 @@ public class MixinLootDataManager {
         }
     }
 }
+*/

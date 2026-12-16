@@ -19,20 +19,26 @@
 package com.railwayteam.railways.compat.jei.neoforge;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.painting.PaintFluid;
 
-import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
-public class PaintFluidSubtypeInterpreter implements IIngredientSubtypeInterpreter<FluidStack> {
+public class PaintFluidSubtypeInterpreter implements ISubtypeInterpreter<FluidStack> {
     @Override
-    public @NotNull String apply(@NotNull FluidStack ingredient, @NotNull UidContext context) {
-        return PaintFluid.getColor(ingredient.getTag())
+    public @Nullable Object getSubtypeData(@NotNull FluidStack ingredient, @NotNull UidContext context) {
+        return PaintFluid.getColor(ingredient).orElse(null);
+    }
+
+    @Override
+    public @NotNull String getLegacyStringSubtypeInfo(@NotNull FluidStack ingredient, @NotNull UidContext context) {
+        return PaintFluid.getColor(ingredient)
             .map(PalettesColor::getSerializedName)
-            .orElse(NONE);
+            .orElse("");
     }
 }

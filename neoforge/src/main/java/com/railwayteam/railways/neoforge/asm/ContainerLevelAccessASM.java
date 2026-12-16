@@ -29,10 +29,6 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-import cpw.mods.modlauncher.api.INameMappingService;
-
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
-
 /*
  * What this does is
  * 1. Load's the "Level" parameter to stack
@@ -53,7 +49,8 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 public class ContainerLevelAccessASM {
     public static void processNode(ClassNode classNode) {
         for (MethodNode node : classNode.methods) {
-            if (node.name.equals(ObfuscationReflectionHelper.remapName(INameMappingService.Domain.METHOD, "m_39289_"))) {
+            // todo check this still works
+            if (node.name.equals("create") && node.desc.equals("(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/inventory/ContainerLevelAccess;")) {
                 InsnList instructions = node.instructions;
                 InsnList newInstructions = new InsnList();
 

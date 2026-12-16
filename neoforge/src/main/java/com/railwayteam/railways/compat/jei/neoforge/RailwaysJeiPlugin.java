@@ -33,12 +33,12 @@ import com.railwayteam.railways.registry.CRItems;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.fluids.VirtualFluid;
 import com.simibubi.create.content.fluids.transfer.FillingRecipe;
-import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
+import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.helpers.IPlatformFluidHelper;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
@@ -65,7 +65,7 @@ public class RailwaysJeiPlugin implements IModPlugin {
 
             String path = "create/filling/railways/empty_paint_pitcher/with/railways/paint/" + color.getSerializedName();
             recipes.add(
-                new ProcessingRecipeBuilder<>(FillingRecipe::new, Railways.asResource(path))
+                new StandardProcessingRecipe.Builder<>(FillingRecipe::new, Railways.asResource(path))
                     .withItemIngredients(Ingredient.of(CRItems.EMPTY_PAINT_PITCHER))
                     .withFluidIngredients(palettesPaint(color, PaintPitcherItem.FLUID_PER_LEVEL * PaintPitcherItem.MAX_LEVELS))
                     .withSingleItemOutput(CRItems.PAINT_PITCHERS.get(color).asStack())
@@ -79,7 +79,7 @@ public class RailwaysJeiPlugin implements IModPlugin {
     public <T> void registerFluidSubtypes(@NotNull ISubtypeRegistration registration, @NotNull IPlatformFluidHelper<T> platformFluidHelper) {
         PaintFluidSubtypeInterpreter interpreter = new PaintFluidSubtypeInterpreter();
         VirtualFluid paintFluid = CRFluids.PAINT.get();
-        registration.registerSubtypeInterpreter(ForgeTypes.FLUID_STACK, paintFluid.getSource(), interpreter);
-        registration.registerSubtypeInterpreter(ForgeTypes.FLUID_STACK, paintFluid.getFlowing(), interpreter);
+        registration.registerSubtypeInterpreter(NeoForgeTypes.FLUID_STACK, paintFluid.getSource(), interpreter);
+        registration.registerSubtypeInterpreter(NeoForgeTypes.FLUID_STACK, paintFluid.getFlowing(), interpreter);
     }
 }

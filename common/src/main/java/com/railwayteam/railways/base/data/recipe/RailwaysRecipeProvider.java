@@ -32,6 +32,7 @@ import com.railwayteam.railways.registry.CRItems;
 import com.railwayteam.railways.registry.CRTags;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.foundation.data.recipe.CommonMetal;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -59,15 +60,15 @@ public abstract class RailwaysRecipeProvider {
         }
 
         public static TagKey<Item> ironNugget() {
-            return CommonTags.IRON_NUGGETS.tag;
+            return CommonMetal.IRON.nuggets;
         }
 
         public static TagKey<Item> ironIngot() {
-            return CommonTags.IRON_INGOTS.tag;
+            return CommonMetal.IRON.ingots;
         }
 
         public static TagKey<Item> zincNugget() {
-            return CommonTags.ZINC_NUGGETS.tag;
+            return CommonMetal.ZINC.nuggets;
         }
 
         public static ItemLike girder() {
@@ -79,7 +80,7 @@ public abstract class RailwaysRecipeProvider {
         }
 
         public static TagKey<Item> ironSheet() {
-            return CommonTags.IRON_PLATES.tag;
+            return CommonMetal.IRON.plates;
         }
 
         public static TagKey<Item> fence() {
@@ -123,11 +124,11 @@ public abstract class RailwaysRecipeProvider {
         }
 
         public static TagKey<Item> copperIngot() {
-            return CommonTags.COPPER_INGOTS.tag;
+            return CommonMetal.COPPER.ingots;
         }
 
         public static TagKey<Item> brassNugget() {
-            return CommonTags.BRASS_NUGGETS.tag;
+            return CommonMetal.BRASS.nuggets;
         }
 
         public static ItemLike phantomMembrane() {
@@ -143,7 +144,7 @@ public abstract class RailwaysRecipeProvider {
         }
 
         public static TagKey<Item> brassSheet() {
-            return CommonTags.BRASS_PLATES.tag;
+            return CommonMetal.BRASS.plates;
         }
 
         public static TagKey<Item> woodenSlab() {
@@ -187,7 +188,7 @@ public abstract class RailwaysRecipeProvider {
         }
 
         public static TagKey<Item> brassIngot() {
-            return CommonTags.BRASS_INGOTS.tag;
+            return CommonMetal.BRASS.ingots;
         }
 
         public static ItemLike shaft() {

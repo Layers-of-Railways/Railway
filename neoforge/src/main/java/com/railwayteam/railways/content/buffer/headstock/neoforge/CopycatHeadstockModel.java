@@ -53,6 +53,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
@@ -61,14 +62,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import net.minecraftforge.client.model.data.ModelData;
-import net.minecraftforge.client.model.data.ModelProperty;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 @MethodsReturnNonnullByDefault
 public class CopycatHeadstockModel implements BakedModel {
@@ -284,16 +286,14 @@ public class CopycatHeadstockModel implements BakedModel {
         BlockState material = AllBlocks.COPYCAT_BASE.getDefaultState();
         UnaryOperator<TextureAtlasSprite> colorSwapper = null;
 
-        if (stack.hasTag()) {
-            CompoundTag tag = stack.getTag();
-            if (tag.contains("BlockEntityTag", Tag.TAG_COMPOUND)) {
-                CompoundTag blockEntityTag = tag.getCompound("BlockEntityTag");
-                if (blockEntityTag.contains("Material", Tag.TAG_COMPOUND)) {
-                    material = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), blockEntityTag.getCompound("Material"));
-                }
-                if (blockEntityTag.contains("Color", Tag.TAG_INT)) {
-                    colorSwapper = getSwapper(DyeColor.byId(blockEntityTag.getInt("Color")));
-                }
+        CustomData beData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
+        if (beData != null) {
+            CompoundTag blockEntityTag = beData.getUnsafe();
+            if (blockEntityTag.contains("Material", Tag.TAG_COMPOUND)) {
+                material = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), blockEntityTag.getCompound("Material"));
+            }
+            if (blockEntityTag.contains("Color", Tag.TAG_INT)) {
+                colorSwapper = getSwapper(DyeColor.byId(blockEntityTag.getInt("Color")));
             }
         }
         final BlockState finalMaterial = material;

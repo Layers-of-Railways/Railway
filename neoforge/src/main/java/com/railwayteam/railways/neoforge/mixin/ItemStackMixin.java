@@ -26,11 +26,8 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import com.railwayteam.railways.mixin_interfaces.ItemStackDuck;
 
-import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-
-import net.minecraftforge.registries.ForgeRegistries;
 
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin implements ItemStackDuck {
@@ -39,18 +36,9 @@ public abstract class ItemStackMixin implements ItemStackDuck {
     @Final
     private @Nullable Item item;
 
-    @Mutable
-    @Shadow
-    @Final
-    private Holder.Reference<Item> delegate;
-
-    @Shadow
-    protected abstract void forgeInit();
-
     @Override
     public void railways$setItem(Item item) {
+        // fixme check whether paint pitchers are properly emptied when fired with potato cannon
         this.item = item;
-        this.delegate = ForgeRegistries.ITEMS.getDelegateOrThrow(item);
-        this.forgeInit();
     }
 }

@@ -22,9 +22,12 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
-import net.minecraftforge.fml.loading.LoadingModList;
-import net.minecraftforge.fml.loading.moddiscovery.ModInfo;
+import com.railwayteam.railways.annotation.multiloader.ImplClass;
 
+import net.neoforged.fml.loading.LoadingModList;
+import net.neoforged.fml.loading.moddiscovery.ModInfo;
+
+@ImplClass
 public class ModsImpl {
     public static boolean isModLoaded(String id, @Nullable String fabricId) {
         List<ModInfo> mods = LoadingModList.get().getMods();

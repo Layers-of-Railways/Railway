@@ -25,12 +25,11 @@ import com.railwayteam.railways.util.RegistrationListening.Listener;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
 
-@EventBusSubscriber(bus = Bus.MOD)
+@EventBusSubscriber
 public class RegistrationListeningImpl {
     private static final Set<Listener<?>> listeners = new HashSet<>();
 

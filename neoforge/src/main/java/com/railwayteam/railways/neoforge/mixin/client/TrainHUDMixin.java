@@ -26,14 +26,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.railwayteam.railways.content.switches.TrainHUDSwitchExtension;
 import com.simibubi.create.content.trains.TrainHUD;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
-
-import net.minecraftforge.client.gui.overlay.ForgeGui;
 
 @Mixin(value = TrainHUD.class, remap = false)
 public class TrainHUDMixin {
     @Inject(method = "renderOverlay", at = @At("HEAD"))
-    private static void renderOverlayHook(ForgeGui gui, GuiGraphics graphics, float partialTicks, int width, int height, CallbackInfo ci) {
-        TrainHUDSwitchExtension.renderOverlay(graphics, partialTicks, width, height);
+    private static void renderOverlayHook(GuiGraphics guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+        TrainHUDSwitchExtension.renderOverlay(guiGraphics, deltaTracker);
     }
 }

@@ -37,8 +37,8 @@ import com.railwayteam.railways.content.custom_tracks.CustomTrackBlockStateGener
 import com.railwayteam.railways.content.custom_tracks.gen_template.OutputPrefixer;
 import com.railwayteam.railways.content.custom_tracks.gen_template.TextureMaps;
 import com.railwayteam.railways.content.custom_tracks.gen_template.TrackGenTemplate;
+import com.railwayteam.railways.mixin.AccessorIngredient;
 import com.railwayteam.railways.mixin.AccessorIngredient$TagValue;
-import com.railwayteam.railways.multiloader.CommonTags;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType;
@@ -47,6 +47,7 @@ import com.railwayteam.railways.util.Utils;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.foundation.data.recipe.CommonMetal;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -171,9 +172,9 @@ public class GenericTrackCompat {
     }
 
     protected Ingredient getIngredientForRail() {
-        return Ingredient.fromValues(Stream.of(
-            AccessorIngredient$TagValue.railways$create(CommonTags.IRON_NUGGETS.tag),
-            AccessorIngredient$TagValue.railways$create(CommonTags.ZINC_NUGGETS.tag)
+        return AccessorIngredient.railways$fromValues(Stream.of(
+            AccessorIngredient$TagValue.railways$create(CommonMetal.IRON.nuggets),
+            AccessorIngredient$TagValue.railways$create(CommonMetal.ZINC.nuggets)
         ));
     }
 

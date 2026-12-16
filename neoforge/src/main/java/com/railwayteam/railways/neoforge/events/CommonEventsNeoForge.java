@@ -19,6 +19,8 @@
 package com.railwayteam.railways.neoforge.events;
 
 import com.railwayteam.railways.content.fuel.LiquidFuelManager;
+import com.railwayteam.railways.content.fuel.psi.PortableFuelInterfaceBlockEntity;
+import com.railwayteam.railways.content.fuel.tank.FuelTankBlockEntity;
 import com.railwayteam.railways.content.palettes.painting.neoforge.EmptyPaintPitcherItemImpl;
 import com.railwayteam.railways.content.palettes.painting.neoforge.PaintPitcherItemImpl;
 import com.railwayteam.railways.events.CommonEvents;
@@ -50,6 +52,8 @@ public class CommonEventsNeoForge {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         EmptyPaintPitcherItemImpl.registerCapabilities(event);
         PaintPitcherItemImpl.registerCapabilities(event);
+        FuelTankBlockEntity.registerCapabilities(event);
+        PortableFuelInterfaceBlockEntity.registerCapabilities(event);
     }
 
     /*private static final ResourceLocation conductorItemCap = Railways.asResource("conductor_item_capability");

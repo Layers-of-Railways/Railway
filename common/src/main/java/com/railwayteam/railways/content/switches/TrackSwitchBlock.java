@@ -185,6 +185,10 @@ public abstract class TrackSwitchBlock extends HorizontalDirectionalBlock implem
             .setValue(LOCKED, false));
     }
 
+    public boolean isAutomatic() {
+        return isAutomatic;
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(FACING)

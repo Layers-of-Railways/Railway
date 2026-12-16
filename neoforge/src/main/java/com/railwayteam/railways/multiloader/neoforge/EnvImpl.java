@@ -18,11 +18,13 @@
 
 package com.railwayteam.railways.multiloader.neoforge;
 
+import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.multiloader.Env;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 
+@ImplClass
 public class EnvImpl {
     public static Env getCurrent() {
         return FMLEnvironment.dist == Dist.CLIENT ? Env.CLIENT : Env.SERVER;

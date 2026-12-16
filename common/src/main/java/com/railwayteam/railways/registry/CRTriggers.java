@@ -24,7 +24,8 @@ import java.util.List;
 import com.railwayteam.railways.registry.advancement.CriterionTriggerBase;
 import com.railwayteam.railways.registry.advancement.SimpleRailwaysTrigger;
 
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class CRTriggers {
 
@@ -40,7 +41,8 @@ public class CRTriggers {
     }
 
     public static void register() {
-        triggers.forEach(CriteriaTriggers::register);
+        for (CriterionTriggerBase<?> trigger : triggers)
+            Registry.register(BuiltInRegistries.TRIGGER_TYPES, trigger.getId(), trigger);
     }
 
 }

@@ -25,25 +25,26 @@ import com.railwayteam.railways.registry.neoforge.CRKeysImpl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.event.TagsUpdatedEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 @EventBusSubscriber(Dist.CLIENT)
-public class ClientEventsForge {
+public class ClientEventsNeoForge {
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase == Phase.START)
-            ClientEvents.onClientTickStart(Minecraft.getInstance());
-        else if (event.phase == Phase.END)
-            ClientEvents.onClientTickEnd(Minecraft.getInstance());
+    public static void onClientTickStart(ClientTickEvent.Pre event) {
+        ClientEvents.onClientTickStart(Minecraft.getInstance());
+    }
+
+    @SubscribeEvent
+    public static void onClientTickEnd(ClientTickEvent.Post event) {
+        ClientEvents.onClientTickEnd(Minecraft.getInstance());
     }
 
     @SubscribeEvent
@@ -64,16 +65,13 @@ public class ClientEventsForge {
             ClientEvents.onTagsUpdated();
     }
 
-    @EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
-    public static class ModBusEvents {
-        @SubscribeEvent
-        public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
-            CRKeysImpl.onRegisterKeyMappings(event);
-        }
+    @SubscribeEvent
+    public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
+        CRKeysImpl.onRegisterKeyMappings(event);
+    }
 
-        @SubscribeEvent
-        public static void registerClientReloadListeners(RegisterClientReloadListenersEvent event) {
-            event.registerReloadListener(ClientResourceReloadListener.INSTANCE);
-        }
+    @SubscribeEvent
+    public static void registerClientReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(ClientResourceReloadListener.INSTANCE);
     }
 }

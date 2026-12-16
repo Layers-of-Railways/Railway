@@ -27,7 +27,7 @@ import com.simibubi.create.foundation.block.render.ReducedDestroyEffects;
 
 import net.minecraft.world.level.block.Block;
 
-import net.minecraftforge.client.extensions.common.IClientBlockExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 
 @Mixin(BoilerBlock.class)
 public class BoilerBlockMixin extends Block {

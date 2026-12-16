@@ -1,6 +1,6 @@
 /*
  * Steam 'n' Rails
- * Copyright (c) 2022-2024 The Railways Team
+ * Copyright (c) 2026 The Railways Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -16,20 +16,19 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.railwayteam.railways.mixin.client;
+package com.railwayteam.railways.mixin;
 
-import net.minecraft.client.gui.components.MultiLineLabel;
-import net.minecraft.client.gui.screens.multiplayer.WarningScreen;
+import java.util.stream.Stream;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(WarningScreen.class)
-public interface AccessorWarningScreen {
+import net.minecraft.world.item.crafting.Ingredient;
 
-    @Accessor("message")
-    MultiLineLabel getMessageText();
-
-    @Accessor("message")
-    void setMessageText(MultiLineLabel messageText);
+@Mixin(Ingredient.class)
+public interface AccessorIngredient {
+    @Invoker("fromValues")
+    static Ingredient railways$fromValues(Stream<?> stream) {
+        throw new AssertionError();
+    }
 }

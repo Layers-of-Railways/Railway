@@ -53,6 +53,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.ComparatorBlock;
@@ -567,7 +568,7 @@ public class TrainScenes {
         scene.idle(20);
 
         for (int i = 0; i < 3; i++) {
-            scene.world().createEntity((level) -> new Arrow(level, switchPos.getX() + 0.5, 30, switchPos.getZ() + 0.5) {
+            scene.world().createEntity((level) -> new Arrow(level, switchPos.getX() + 0.5, 30, switchPos.getZ() + 0.5, ItemStack.EMPTY, null) {
                 @Override
                 protected void onHitBlock(@NotNull BlockHitResult result) {
                     super.onHitBlock(result);

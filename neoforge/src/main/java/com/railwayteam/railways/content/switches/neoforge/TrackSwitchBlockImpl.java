@@ -18,17 +18,27 @@
 
 package com.railwayteam.railways.content.switches.neoforge;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.SignalGetter;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TrackSwitchBlockImpl extends TrackSwitchBlock {
+    public static final MapCodec<TrackSwitchBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+        propertiesCodec(),
+        Codec.BOOL.fieldOf("automatic").forGetter(TrackSwitchBlock::isAutomatic)
+    ).apply(i, TrackSwitchBlockImpl::new));
+
     protected TrackSwitchBlockImpl(Properties properties, boolean isAutomatic) {
         super(properties, isAutomatic);
     }
@@ -49,5 +59,10 @@ public class TrackSwitchBlockImpl extends TrackSwitchBlock {
     @Override
     public boolean shouldCheckWeakPower(BlockState state, SignalGetter level, BlockPos pos, Direction side) {
         return false;
+    }
+
+    @Override
+    protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return CODEC;
     }
 }

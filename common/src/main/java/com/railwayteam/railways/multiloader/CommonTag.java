@@ -58,15 +58,17 @@ public class CommonTag<T> {
     }
 
     public CommonTag<T> generateBoth(RegistrateTagsProvider<T> tags, Consumer<TagAppender<T>> consumer) {
-        consumer.accept(CRTagGen.tagAppender(tags, fabric));
         consumer.accept(CRTagGen.tagAppender(tags, forge));
+        if (!fabric.equals(forge))
+            consumer.accept(CRTagGen.tagAppender(tags, fabric));
         return this;
     }
 
     public CommonTag<T> generateCommon(RegistrateTagsProvider<T> tags) {
-        CRTagGen.tagAppender(tags, tag)
-            .addOptionalTag(fabric.location())
-            .addOptionalTag(forge.location());
+        TagAppender<T> appender = CRTagGen.tagAppender(tags, tag);
+        appender.addOptionalTag(forge.location());
+        if (!fabric.equals(forge))
+            appender.addOptionalTag(fabric.location());
         return this;
     }
 }

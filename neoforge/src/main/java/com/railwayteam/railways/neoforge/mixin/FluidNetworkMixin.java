@@ -30,23 +30,24 @@ import com.railwayteam.railways.content.fuel.psi.PortableFuelInterfaceBlockEntit
 import com.simibubi.create.content.contraptions.actors.psi.PortableFluidInterfaceBlockEntity;
 import com.simibubi.create.content.fluids.FluidNetwork;
 import com.simibubi.create.content.fluids.PipeConnection;
+import com.simibubi.create.foundation.ICapabilityProvider;
 
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.math.BlockFace;
 
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 @Mixin(value = FluidNetwork.class, remap = false)
 public class FluidNetworkMixin {
     @Shadow
     Set<Pair<BlockFace, PipeConnection>> frontier;
     @Shadow
-    LazyOptional<IFluidHandler> source;
+    ICapabilityProvider<IFluidHandler> source;
 
     @Inject(method = "keepPortableFluidInterfaceEngaged", at = @At("HEAD"))
     private void keepPortableFluidInterfaceEngaged(CallbackInfo ci) {
-        IFluidHandler handler = source.orElse(null);
+        // fixme check whether this should compare source or source.getCapability()... I suspect Create's impl is bugged
+        IFluidHandler handler = source.getCapability();
         if (!(handler instanceof InterfaceFluidHandler || handler instanceof PortableFluidInterfaceBlockEntity.InterfaceFluidHandler))
             return;
         if (frontier.isEmpty())

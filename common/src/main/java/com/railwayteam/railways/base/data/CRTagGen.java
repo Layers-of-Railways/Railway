@@ -87,17 +87,9 @@ public class CRTagGen {
         CreateTagsProvider<Item> prov = new CreateTagsProvider<>(provIn, Item::builtInRegistryHolder);
 
         CommonTags.DYES.values().forEach(tag -> tag.generateCommon(provIn));
-        CommonTags.IRON_NUGGETS.generateCommon(provIn);
-        CommonTags.ZINC_NUGGETS.generateCommon(provIn);
-        CommonTags.BRASS_NUGGETS.generateCommon(provIn);
-        CommonTags.COPPER_INGOTS.generateCommon(provIn);
-        CommonTags.BRASS_INGOTS.generateCommon(provIn);
-        CommonTags.IRON_INGOTS.generateCommon(provIn);
         CommonTags.COLORLESS_GLASS_I.generateCommon(provIn);
         CommonTags.STRING.generateCommon(provIn)
             .generateBoth(provIn, tag -> tag.add(Items.STRING.builtInRegistryHolder().key()));
-        CommonTags.IRON_PLATES.generateCommon(provIn);
-        CommonTags.BRASS_PLATES.generateCommon(provIn);
         CommonTags.WORKBENCH.generateCommon(provIn)
             .generateBoth(provIn, tag -> tag.add(Items.CRAFTING_TABLE.builtInRegistryHolder().key()));
 

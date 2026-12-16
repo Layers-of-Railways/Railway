@@ -19,64 +19,60 @@
 package com.railwayteam.railways.content.fuel.psi;
 
 import com.railwayteam.railways.mixin_interfaces.IContraptionFuel;
+import com.railwayteam.railways.registry.neoforge.CRBlockEntitiesImpl;
 import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
 import com.simibubi.create.content.contraptions.Contraption;
 import com.simibubi.create.content.contraptions.actors.psi.PortableStorageInterfaceBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public class PortableFuelInterfaceBlockEntity extends PortableStorageInterfaceBlockEntity {
 
-    protected LazyOptional<IFluidHandler> capability;
+    protected IFluidHandler capability;
 
     public PortableFuelInterfaceBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         capability = createEmptyHandler();
     }
 
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+            FluidHandler.BLOCK,
+            CRBlockEntitiesImpl.PORTABLE_FUEL_INTERFACE.get(),
+            (be, context) -> be.capability
+        );
+    }
+
     @Override
     public void startTransferringTo(Contraption contraption, float distance) {
-        LazyOptional<IFluidHandler> oldcap = capability;
-        capability = LazyOptional.of(() -> {
-            MountedFluidStorageWrapper fuels = ((IContraptionFuel) contraption).railways$getFluidFuels();
-            return new InterfaceFluidHandler(fuels != null ? fuels : new FluidTank(0));
-        });
-        oldcap.invalidate();
+        MountedFluidStorageWrapper fuels = ((IContraptionFuel) contraption).railways$getFluidFuels();
+        capability = new InterfaceFluidHandler(fuels != null ? fuels : new FluidTank(0));
+        invalidateCapability();
         super.startTransferringTo(contraption, distance);
     }
 
     @Override
     protected void invalidateCapability() {
-        capability.invalidate();
+        invalidateCapabilities();
     }
 
     @Override
     protected void stopTransferring() {
-        LazyOptional<IFluidHandler> oldcap = capability;
         capability = createEmptyHandler();
-        oldcap.invalidate();
+        invalidateCapability();
         super.stopTransferring();
     }
 
-    private LazyOptional<IFluidHandler> createEmptyHandler() {
-        return LazyOptional.of(() -> new InterfaceFluidHandler(new FluidTank(0)));
-    }
-
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
-        if (isFluidHandlerCap(cap))
-            return capability.cast();
-        return super.getCapability(cap, side);
+    private IFluidHandler createEmptyHandler() {
+        return new InterfaceFluidHandler(new FluidTank(0));
     }
 
     public class InterfaceFluidHandler implements IFluidHandler {

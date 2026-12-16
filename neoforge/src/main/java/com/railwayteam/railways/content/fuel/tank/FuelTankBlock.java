@@ -39,6 +39,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -63,11 +64,10 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.ForgeSoundType;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
+import net.neoforged.neoforge.common.util.DeferredSoundType;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlockEntity> {
 
@@ -129,26 +129,24 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand,
-                                 BlockHitResult ray) {
-        ItemStack heldItem = player.getItemInHand(hand);
+    public ItemInteractionResult useItemOn(ItemStack heldItem, BlockState state, Level world, BlockPos pos,
+                                           Player player, InteractionHand hand, BlockHitResult ray) {
         boolean onClient = world.isClientSide;
 
         if (heldItem.isEmpty())
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!player.isCreative())
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
         FluidHelper.FluidExchange exchange = null;
         FuelTankBlockEntity be = ConnectivityHandler.partAt(getBlockEntityType(), world, pos);
         if (be == null)
-            return InteractionResult.FAIL;
+            return ItemInteractionResult.FAIL;
 
-        LazyOptional<IFluidHandler> tankCapability = be.getCapability(ForgeCapabilities.FLUID_HANDLER);
-        if (!tankCapability.isPresent())
-            return InteractionResult.PASS;
-        IFluidHandler fluidTank = tankCapability.orElse(null);
-        FluidStack prevFluidInTank = fluidTank.getFluidInTank(0)
+        IFluidHandler tankCapability = world.getCapability(FluidHandler.BLOCK, be.getBlockPos(), null);
+        if (tankCapability == null)
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        FluidStack prevFluidInTank = tankCapability.getFluidInTank(0)
             .copy();
 
         if (FluidHelper.tryEmptyItemIntoBE(world, player, hand, heldItem, be))
@@ -159,14 +157,13 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
         if (exchange == null) {
             if (GenericItemEmptying.canItemBeEmptied(world, heldItem)
                 || GenericItemFilling.canItemBeFilled(world, heldItem))
-                return InteractionResult.SUCCESS;
-            return InteractionResult.PASS;
+                return ItemInteractionResult.SUCCESS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         SoundEvent soundevent = null;
         BlockState fluidState = null;
-        FluidStack fluidInTank = tankCapability.map(fh -> fh.getFluidInTank(0))
-            .orElse(FluidStack.EMPTY);
+        FluidStack fluidInTank = tankCapability.getFluidInTank(0);
 
         if (exchange == FluidHelper.FluidExchange.ITEM_TO_TANK) {
             Fluid fluid = fluidInTank.getFluid();
@@ -191,14 +188,14 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
             world.playSound(null, pos, soundevent, SoundSource.BLOCKS, .5f, pitch);
         }
 
-        if (!fluidInTank.isFluidStackIdentical(prevFluidInTank)) {
+        if (!FluidStack.isSameFluidSameComponents(fluidInTank, prevFluidInTank)) {
             if (be instanceof FuelTankBlockEntity) {
                 FuelTankBlockEntity controllerBE = ((FuelTankBlockEntity) be).getControllerBE();
                 if (controllerBE != null) {
                     if (fluidState != null && onClient) {
                         BlockParticleOption blockParticleData =
                             new BlockParticleOption(ParticleTypes.BLOCK, fluidState);
-                        float level = (float) fluidInTank.getAmount() / fluidTank.getTankCapacity(0);
+                        float level = (float) fluidInTank.getAmount() / tankCapability.getTankCapacity(0);
 
                         boolean reversed = fluidInTank.getFluid()
                             .getFluidType()
@@ -214,7 +211,7 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
                             .scale(1 / 20f);
                         vec = vec.add(motion);
                         world.addParticle(blockParticleData, vec.x, vec.y, vec.z, motion.x, motion.y, motion.z);
-                        return InteractionResult.SUCCESS;
+                        return ItemInteractionResult.SUCCESS;
                     }
 
                     controllerBE.sendDataImmediately();
@@ -223,7 +220,7 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
             }
         }
 
-        return InteractionResult.SUCCESS;
+        return ItemInteractionResult.SUCCESS;
     }
 
     @Override
@@ -300,7 +297,7 @@ public class FuelTankBlock extends Block implements IWrenchable, IBE<FuelTankBlo
 
     // Tanks are less noisy when placed in batch
     public static final SoundType SILENCED_METAL =
-        new ForgeSoundType(0.1F, 1.5F, () -> SoundEvents.METAL_BREAK, () -> SoundEvents.METAL_STEP,
+        new DeferredSoundType(0.1F, 1.5F, () -> SoundEvents.METAL_BREAK, () -> SoundEvents.METAL_STEP,
             () -> SoundEvents.METAL_PLACE, () -> SoundEvents.METAL_HIT, () -> SoundEvents.METAL_FALL);
 
     @Override

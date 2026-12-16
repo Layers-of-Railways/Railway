@@ -40,7 +40,7 @@ public record ShadowTrainRestorePacket(Train train) implements ClientboundPacket
             if (mc.player == null) return;
 
             AccessorTrainRelocator.railways$setRelocatingTrain(ShadowRealm.MARKER);
-            AccessorTrainRelocator.railways$setRelocatingOrigin(mc.player.position());
+            AccessorTrainRelocator.railways$setRelocatingOrigin(mc.player.blockPosition());
             AccessorTrainRelocator.railways$setRelocatingEntityId(-1);
             ShadowRealm.clientShadowRestoringTrain = train;
         });

@@ -23,13 +23,12 @@ import com.railwayteam.railways.annotation.multiloader.ImplClass;
 
 import net.minecraft.world.item.Item;
 
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.server.command.EnumArgument;
+import net.neoforged.neoforge.server.command.EnumArgument;
 
 @ImplClass
 public class PlatformAbstractionHelperImpl {
     public static int getBurnTime(Item item) {
-        return ForgeHooks.getBurnTime(item.getDefaultInstance(), null);
+        return item.getDefaultInstance().getBurnTime(null);
     }
 
     public static <T extends Enum<T>> ArgumentType<T> enumArgument(Class<T> enumClass) {

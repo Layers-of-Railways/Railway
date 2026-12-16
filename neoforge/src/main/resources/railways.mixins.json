@@ -16,7 +16,6 @@
     "FluidNetworkMixin",
     "ItemStackMixin",
     "MixinConfigHelper",
-    "MixinLootDataManager",
     "RollingModeMixin",
     "TrainMixin",
     "TrainRelocationPacketMixin",

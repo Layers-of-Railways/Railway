@@ -23,6 +23,7 @@ import java.util.stream.Stream;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.compat.tracks.GenericTrackCompat;
+import com.railwayteam.railways.mixin.AccessorIngredient;
 import com.railwayteam.railways.mixin.AccessorIngredient$TagValue;
 
 import net.minecraft.core.registries.Registries;
@@ -37,9 +38,9 @@ public class TFCTrackCompat extends GenericTrackCompat {
 
     @Override
     protected Ingredient getIngredientForRail() {
-        return Ingredient.fromValues(Stream.of(
-            AccessorIngredient$TagValue.railways$create(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "rods/wrought_iron"))),
-            AccessorIngredient$TagValue.railways$create(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "rods/zinc")))
+        return AccessorIngredient.railways$fromValues(Stream.of(
+            AccessorIngredient$TagValue.railways$create(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "rods/wrought_iron"))),
+            AccessorIngredient$TagValue.railways$create(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "rods/zinc")))
         ));
     }
 
