@@ -78,7 +78,7 @@ public class RailwaysJeiPlugin implements IModPlugin {
     @Override
     public <T> void registerFluidSubtypes(@NotNull ISubtypeRegistration registration, @NotNull IPlatformFluidHelper<T> platformFluidHelper) {
         PaintFluidSubtypeInterpreter interpreter = new PaintFluidSubtypeInterpreter();
-        VirtualFluid paintFluid = CRFluids.PAINT.get();
+        VirtualFluid paintFluid = CRFluids.PAINT.getSource();
         registration.registerSubtypeInterpreter(NeoForgeTypes.FLUID_STACK, paintFluid.getSource(), interpreter);
         registration.registerSubtypeInterpreter(NeoForgeTypes.FLUID_STACK, paintFluid.getFlowing(), interpreter);
     }

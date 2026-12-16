@@ -37,6 +37,7 @@ import net.minecraft.world.level.material.Fluid;
 
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.crafting.DataComponentFluidIngredient;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 @ImplClass
@@ -189,6 +190,6 @@ public class MultiloaderFluidStackImpl extends MultiloaderFluidStack {
 
     @Override
     public SizedFluidIngredient asFluidIngredient() {
-        return SizedFluidIngredient.of(getWrapped());
+        return new SizedFluidIngredient(DataComponentFluidIngredient.of(false, getWrapped()), getWrapped().getAmount());
     }
 }

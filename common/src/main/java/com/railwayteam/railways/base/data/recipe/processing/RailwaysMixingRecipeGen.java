@@ -71,7 +71,7 @@ public class RailwaysMixingRecipeGen extends MixingRecipeGen {
             b.require(Ingredients.dye(dyeColor));
             b.require(Ingredients.bindingAgent());
             b.require(SizedFluidIngredient.of(FluidTags.WATER, (int) FluidUnits.bucket()));
-            FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), FluidUnits.bucket(), PaintFluid.patchColor(color));
+            FluidUtils.addFluidOutput(b, CRFluids.PAINT.getSource(), FluidUnits.bucket(), PaintFluid.patchColor(color));
             return b;
         }
     ));
@@ -129,7 +129,7 @@ public class RailwaysMixingRecipeGen extends MixingRecipeGen {
                 b.require(Ingredients.bindingAgent());
                 b.require(SizedFluidIngredient.of(FluidTags.WATER, (int) FluidUnits.bucket()));
                 b.requiresHeat(HeatCondition.HEATED);
-                FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), FluidUnits.bucket(), PaintFluid.patchColor(color));
+                FluidUtils.addFluidOutput(b, CRFluids.PAINT.getSource(), FluidUnits.bucket(), PaintFluid.patchColor(color));
                 return b;
             }
         );
@@ -152,7 +152,7 @@ public class RailwaysMixingRecipeGen extends MixingRecipeGen {
             b -> {
                 b.require(Ingredients.palettesPaint(colorA, PaintPitcherItem.FLUID_PER_LEVEL));
                 b.require(Ingredients.palettesPaint(colorB, PaintPitcherItem.FLUID_PER_LEVEL));
-                FluidUtils.addFluidOutput(b, CRFluids.PAINT.get(), PaintPitcherItem.FLUID_PER_LEVEL * 2, PaintFluid.patchColor(result));
+                FluidUtils.addFluidOutput(b, CRFluids.PAINT.getSource(), PaintPitcherItem.FLUID_PER_LEVEL * 2, PaintFluid.patchColor(result));
                 return b;
             }
         );

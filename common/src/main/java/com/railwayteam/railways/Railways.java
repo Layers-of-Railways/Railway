@@ -44,7 +44,9 @@ import com.simibubi.create.foundation.item.TooltipModifier;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.createmod.catnip.lang.FontHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
 
 public class Railways {
     public static final String MOD_ID = "railways";
@@ -64,6 +66,7 @@ public class Railways {
     private static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID);
 
     static {
+        REGISTRATE.defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
         REGISTRATE.setTooltipModifierFactory(item -> new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
             .andThen(TooltipModifier.mapNull(KineticStats.create(item))));
     }

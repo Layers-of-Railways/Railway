@@ -242,7 +242,6 @@ public class CRBlocks {
             .lang(description)
             .item(styled ? BlockStateBlockItem.create(StyledSmokeStackBlock.STYLE, SmokestackStyle.STEEL, true) : BlockItem::new)
             .transform(b -> styled ? b.lang(description) : b)
-            .tab(CRCreativeModeTabs.getBaseTabKey())
             .model((c, p) -> p.withExistingParent(
                 c.getName(),
                 p.modLoc(styled ? "block/smokestack_" + variant + "_steel" : "block/smokestack/block_" + variant)
@@ -263,7 +262,7 @@ public class CRBlocks {
                 StyledSmokeStackBlock.STYLE,
                 SmokestackStyle.values(),
                 BLOCK,
-                i -> i.tab(null),
+                i -> i,
                 cycleTag,
                 SmokestackStyle.STEEL,
                 "block.railways.smokestack"
@@ -297,7 +296,6 @@ public class CRBlocks {
             .lang(description)
             .item(BlockStateBlockItem.create(StyledSmokeStackBlock.STYLE, SmokestackStyle.STEEL, true))
             .lang(description)
-            .tab(CRCreativeModeTabs.getBaseTabKey())
             .model((c, p) -> p.withExistingParent(
                 c.getName(),
                 p.modLoc("block/smokestack_" + variant + "_steel" + variationType.modelSuffix)
@@ -318,7 +316,7 @@ public class CRBlocks {
             StyledSmokeStackBlock.STYLE,
             SmokestackStyle.values(),
             BASE,
-            i -> i.tab(null),
+            i -> i,
             cycleTag,
             SmokestackStyle.STEEL,
             "block.railways.smokestack"

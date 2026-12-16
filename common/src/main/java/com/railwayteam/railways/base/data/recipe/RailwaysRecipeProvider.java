@@ -181,7 +181,7 @@ public abstract class RailwaysRecipeProvider {
 
         public static SizedFluidIngredient palettesPaint(@NotNull PalettesColor color, long amount) {
             return MultiloaderFluidStack.create(
-                CRFluids.PAINT.get(),
+                CRFluids.PAINT.getSource(),
                 amount,
                 PaintFluid.patchColor(color)
             ).asFluidIngredient();
