@@ -5,9 +5,12 @@
       "tag": "railways:palettes/dye_groups/copper_wrapped_slashed"
     },
     {
-      "type": "neoforge:single",
+      "type": "neoforge:components",
       "amount": 125,
-      "fluid": "railways:flowing_paint"
+      "components": {
+        "railways:paint_color": "dripstone"
+      },
+      "fluids": "railways:paint"
     }
   ],
   "results": [

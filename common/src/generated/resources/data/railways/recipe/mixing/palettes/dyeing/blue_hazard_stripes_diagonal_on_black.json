@@ -5,9 +5,12 @@
       "tag": "railways:palettes/dye_groups/hazard_stripes_diagonal_black"
     },
     {
-      "type": "neoforge:single",
+      "type": "neoforge:components",
       "amount": 125,
-      "fluid": "railways:flowing_paint"
+      "components": {
+        "railways:paint_color": "blue"
+      },
+      "fluids": "railways:paint"
     }
   ],
   "results": [

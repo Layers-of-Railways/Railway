@@ -2,14 +2,20 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "type": "neoforge:single",
+      "type": "neoforge:components",
       "amount": 125,
-      "fluid": "railways:flowing_paint"
+      "components": {
+        "railways:paint_color": "blue"
+      },
+      "fluids": "railways:paint"
     },
     {
-      "type": "neoforge:single",
+      "type": "neoforge:components",
       "amount": 125,
-      "fluid": "railways:flowing_paint"
+      "components": {
+        "railways:paint_color": "white"
+      },
+      "fluids": "railways:paint"
     }
   ],
   "results": [
@@ -18,7 +24,7 @@
       "components": {
         "railways:paint_color": "light_blue"
       },
-      "id": "railways:flowing_paint"
+      "id": "railways:paint"
     }
   ]
 }

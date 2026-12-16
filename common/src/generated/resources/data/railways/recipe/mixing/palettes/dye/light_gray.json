@@ -19,7 +19,7 @@
       "components": {
         "railways:paint_color": "light_gray"
       },
-      "id": "railways:flowing_paint"
+      "id": "railways:paint"
     }
   ]
 }

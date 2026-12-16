@@ -5,9 +5,12 @@
       "tag": "railways:palettes/dye_groups/two_pane_window"
     },
     {
-      "type": "neoforge:single",
+      "type": "neoforge:components",
       "amount": 125,
-      "fluid": "railways:flowing_paint"
+      "components": {
+        "railways:paint_color": "turquoise"
+      },
+      "fluids": "railways:paint"
     }
   ],
   "results": [

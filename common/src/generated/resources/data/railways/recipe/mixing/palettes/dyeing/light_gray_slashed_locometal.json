@@ -5,9 +5,12 @@
       "tag": "railways:palettes/dye_groups/slashed"
     },
     {
-      "type": "neoforge:single",
+      "type": "neoforge:components",
       "amount": 125,
-      "fluid": "railways:flowing_paint"
+      "components": {
+        "railways:paint_color": "light_gray"
+      },
+      "fluids": "railways:paint"
     }
   ],
   "results": [
