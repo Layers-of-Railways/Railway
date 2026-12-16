@@ -57,12 +57,15 @@ public enum DevCapeUtils {
     }
 
     public void refresh() {
+        if (Utils.isDevEnv() && Utils.isEnvVarTrue("DATAGEN"))
+            return;
+
+        // todo make a new threadpool for this?
         CompletableFuture.runAsync(() -> {
-            HttpClient client = HttpClient.newHttpClient();
-            HttpRequest request = HttpRequest.newBuilder(URI.create(url))
-                .GET()
-                .build();
-            try {
+            try (HttpClient client = HttpClient.newHttpClient()) {
+                HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+                    .GET()
+                    .build();
                 String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
                 JsonArray devArray = JsonParser.parseString(body).getAsJsonObject().getAsJsonArray("dev");
                 Set<UUID> fetched = new HashSet<>();

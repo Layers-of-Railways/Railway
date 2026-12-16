@@ -89,7 +89,7 @@ public class CRAdvancements implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         return this.registries.thenCompose(provider -> {
-            PathProvider pathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancements");
+            PathProvider pathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancement");
             List<CompletableFuture<?>> futures = new ArrayList<>();
 
             Set<ResourceLocation> set = Sets.newHashSet();

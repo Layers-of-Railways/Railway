@@ -53,7 +53,7 @@ public class CommonTag<T> {
             registry,
             Railways.asResource("internal/" + common),
             ResourceLocation.fromNamespaceAndPath("c", fabric),
-            ResourceLocation.fromNamespaceAndPath("forge", forge)
+            ResourceLocation.fromNamespaceAndPath("c", forge)
         );
     }
 
