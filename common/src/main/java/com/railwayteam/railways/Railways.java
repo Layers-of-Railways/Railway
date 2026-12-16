@@ -88,7 +88,8 @@ public class Railways {
     }
 
     public static void init() {
-        LOGGER.info("{} v{} initializing! Commit hash: {} on Create version: {} on platform: {}", NAME, RailwaysBuildInfo.VERSION, RailwaysBuildInfo.GIT_COMMIT, CreateBuildInfo.VERSION, Loader.getFormatted());
+        String datagenText = Utils.isEnvVarTrue("DATAGEN") ? " (datagen)" : "";
+        LOGGER.info("{} v{} initializing! Commit hash: {} on Create version: {} on platform: {}{}", NAME, RailwaysBuildInfo.VERSION, RailwaysBuildInfo.GIT_COMMIT, CreateBuildInfo.VERSION, Loader.getFormatted(), datagenText);
         Path configDir = Utils.configDir();
         Path clientConfigDir = configDir.resolve(MOD_ID + "-client.toml");
         migrateConfig(clientConfigDir, CRConfigs::migrateClient);
@@ -96,8 +97,12 @@ public class Railways {
         Path commonConfigDir = configDir.resolve(MOD_ID + "-common.toml");
         migrateConfig(commonConfigDir, CRConfigs::migrateCommon);
 
-        ModSetup.register();
+        Runnable modSetup = ModSetup::register;
+        if (Loader.FABRIC.isCurrent())
+            modSetup.run();
         finalizeRegistrate();
+        if (Loader.NEOFORGE.isCurrent())
+            modSetup.run();
 
         registerCommands(CRCommands::register);
 
@@ -105,7 +110,7 @@ public class Railways {
         MultiRegistryCallback.enableFinalizers();
 
         // TODO - Forge entirely breaks with mixin audit, truly incredible
-        if (FORCE_MIXIN_AUDIT || Utils.isDevEnv() && !Loader.FORGE.isCurrent() && !Mods.BYG.isLoaded && !Mods.SODIUM.isLoaded && !Utils.isEnvVarTrue("DATAGEN")) // force all mixins to load in dev
+        if (FORCE_MIXIN_AUDIT || Utils.isDevEnv() && !Loader.NEOFORGE.isCurrent() && !Mods.BYG.isLoaded && !Mods.SODIUM.isLoaded && !Utils.isEnvVarTrue("DATAGEN")) // force all mixins to load in dev
             MixinEnvironment.getCurrentEnvironment().audit();
     }
 

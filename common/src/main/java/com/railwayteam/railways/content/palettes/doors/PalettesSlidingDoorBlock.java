@@ -44,7 +44,7 @@ import net.minecraft.world.phys.BlockHitResult;
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 public class PalettesSlidingDoorBlock extends SlidingDoorBlock implements IWrenchable {
-    public static final BooleanProperty WINDOWED = BooleanProperty.create("windowed");
+    public static final BooleanProperty WINDOWED = HingedDoorBlock.WINDOWED;
     public final PalettesColor color;
 
     public static NonNullFunction<Properties, PalettesSlidingDoorBlock> create(boolean folds, PalettesColor color) {

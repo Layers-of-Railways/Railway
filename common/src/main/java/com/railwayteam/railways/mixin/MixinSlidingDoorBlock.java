@@ -31,7 +31,6 @@ import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -61,8 +60,8 @@ public abstract class MixinSlidingDoorBlock {
 
     @Inject(method = "isDoorPowered",
         at = @At("RETURN"), cancellable = true)
-    private static void railways$invertPoweredState(Level pLevel, BlockPos pPos, BlockState pState, CallbackInfoReturnable<Boolean> cir) {
-        BlockEntity be = pLevel.getBlockEntity(pState.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER ? pPos : pPos.below());
+    private static void railways$invertPoweredState(Level pLevel, BlockPos pPos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
+        BlockEntity be = pLevel.getBlockEntity(state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER ? pPos : pPos.below());
         if (be instanceof SlidingDoorBlockEntity) {
             if (((SlidingDoorMode.IHasDoorMode) be).railways$getSlidingDoorMode() == SlidingDoorMode.SPECIAL_INVERTED) {
                 cir.setReturnValue(!cir.getReturnValueZ());
@@ -70,12 +69,11 @@ public abstract class MixinSlidingDoorBlock {
         }
     }
 
-    @Inject(method = "use", at = @At("HEAD"), remap = true, cancellable = true)
-    private void railways$preventSpecialDoorManualOpen(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
-                                                       InteractionHand pHand, BlockHitResult pHit,
-                                                       CallbackInfoReturnable<InteractionResult> cir) {
-        boolean lower = pState.getValue(SlidingDoorBlock.HALF) == DoubleBlockHalf.LOWER;
-        BlockEntity be = pLevel.getBlockEntity(lower ? pPos : pPos.below());
+    @Inject(method = "useWithoutItem", at = @At("HEAD"), remap = true, cancellable = true)
+    private void railways$preventSpecialDoorManualOpen(BlockState state, Level level, BlockPos pos, Player player,
+                                                       BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+        boolean lower = state.getValue(SlidingDoorBlock.HALF) == DoubleBlockHalf.LOWER;
+        BlockEntity be = level.getBlockEntity(lower ? pos : pos.below());
         if (be instanceof SlidingDoorMode.IHasDoorMode doorMode && !doorMode.railways$getSlidingDoorMode().canOpenManually())
             cir.setReturnValue(InteractionResult.FAIL);
     }

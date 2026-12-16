@@ -67,7 +67,6 @@ import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -98,13 +97,13 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
             railways$fakePlayer = true;
     }
 
-    @WrapOperation(method = "control", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;closerThan(Lnet/minecraft/core/Position;D)Z", remap = true))
-    private boolean railways$closerThan(Vec3 instance, Position pos, double distance, Operation<Boolean> original) {
+    @WrapOperation(method = "control", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/CarriageContraptionEntity;canInteractWithBlock(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/Vec3;D)Z", remap = true))
+    private boolean railways$closerThan(CarriageContraptionEntity instance, Player player, Vec3 vec3, double distance, Operation<Boolean> original) {
         if (railways$fakePlayer) {
             railways$fakePlayer = false;
             return true;
         }
-        return original.call(instance, pos, distance);
+        return original.call(instance, player, vec3, distance);
     }
 
     @WrapOperation(method = "control", at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/trains/entity/Train;throttle:D", opcode = Opcodes.GETFIELD))

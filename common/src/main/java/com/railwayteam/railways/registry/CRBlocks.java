@@ -241,7 +241,7 @@ public class CRBlocks {
             .blockstate(blockStateProvider)
             .lang(description)
             .item(styled ? BlockStateBlockItem.create(StyledSmokeStackBlock.STYLE, SmokestackStyle.STEEL, true) : BlockItem::new)
-            .lang(description)
+            .transform(b -> styled ? b.lang(description) : b)
             .tab(CRCreativeModeTabs.getBaseTabKey())
             .model((c, p) -> p.withExistingParent(
                 c.getName(),

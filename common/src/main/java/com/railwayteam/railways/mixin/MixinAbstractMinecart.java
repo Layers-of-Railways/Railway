@@ -26,9 +26,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.railwayteam.railways.content.minecarts.MinecartJukebox;
 import com.railwayteam.railways.content.minecarts.MinecartWorkbench;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.AbstractMinecart.Type;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.ItemStack;
 
 @Mixin(AbstractMinecart.class)
 public class MixinAbstractMinecart {
@@ -37,10 +40,16 @@ public class MixinAbstractMinecart {
         at = @At("HEAD"),
         cancellable = true
     )
-    private static void railways$createCustomMinecarts(Level level, double x, double y, double z, Type type, CallbackInfoReturnable<AbstractMinecart> cir) {
-        if (type == MinecartJukebox.TYPE)
-            cir.setReturnValue(new MinecartJukebox(level, x, y, z));
-        if (type == MinecartWorkbench.TYPE)
-            cir.setReturnValue(new MinecartWorkbench(level, x, y, z));
+    private static void railways$createCustomMinecarts(ServerLevel level, double x, double y, double z, Type type, ItemStack stack, Player player, CallbackInfoReturnable<AbstractMinecart> cir) {
+        if (type == MinecartJukebox.TYPE) {
+            MinecartJukebox cart = new MinecartJukebox(level, x, y, z);
+            EntityType.createDefaultStackConfig(level, stack, player).accept(cart);
+            cir.setReturnValue(cart);
+        }
+        if (type == MinecartWorkbench.TYPE) {
+            MinecartWorkbench cart = new MinecartWorkbench(level, x, y, z);
+            EntityType.createDefaultStackConfig(level, stack, player).accept(cart);
+            cir.setReturnValue(cart);
+        }
     }
 }

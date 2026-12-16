@@ -56,6 +56,7 @@ import com.railwayteam.railways.content.handcar.HandcarBlock;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.RotatedPillarWindowBlock;
 import com.railwayteam.railways.content.palettes.doors.HingedDoorBlock;
+import com.railwayteam.railways.content.palettes.doors.PalettesSlidingDoorBlock;
 import com.railwayteam.railways.content.palettes.hazard_stripes.HazardStripesBlock;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.content.palettes.smokebox.PalettesSmokeboxBlock;
@@ -472,7 +473,7 @@ public class BuilderTransformersImpl {
                 boolean right = state.getValue(DoorBlock.HINGE) == DoorHingeSide.RIGHT;
                 boolean open = state.getValue(DoorBlock.OPEN);
                 boolean lower = state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER;
-                boolean windowed = state.getValue(HingedDoorBlock.WINDOWED);
+                boolean windowed = state.getValue(PalettesSlidingDoorBlock.WINDOWED);
 
                 if (open) {
                     yRot += 90;

@@ -29,7 +29,7 @@ import com.railwayteam.railways.util.TextUtils;
 import dev.architectury.injectables.annotations.ExpectPlatform;
 
 public enum Loader {
-    FORGE, NEOFORGE, FABRIC, QUILT;
+    NEOFORGE, FABRIC, QUILT;
 
     public static final Loader CURRENT = getCurrent();
 
@@ -43,6 +43,8 @@ public enum Loader {
     }
 
     public static String getFormatted() {
+        if (getActual() == NEOFORGE)
+            return "NeoForge";
         return TextUtils.titleCaseConversion(getActual().name().toLowerCase(Locale.ROOT));
     }
 

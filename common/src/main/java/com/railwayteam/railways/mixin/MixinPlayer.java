@@ -19,11 +19,13 @@
 package com.railwayteam.railways.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 
 import net.minecraft.world.entity.EntityDimensions;
@@ -39,7 +41,8 @@ public abstract class MixinPlayer extends LivingEntity {
         super(entityType, level);
     }
 
-    @Inject(method = "getStandingEyeHeight", at = @At("RETURN"), cancellable = true)
+    // todo is the new WrapMethod sufficient?
+    /*@Inject(method = "getStandingEyeHeight", at = @At("RETURN"), cancellable = true)
     private void conductorsAreSmaller(Pose pose, EntityDimensions dimensions, CallbackInfoReturnable<Float> cir) {
         if (ConductorEntity.isPlayerDisguised((Player) (Object) this)) {
             if (pose == Pose.SLEEPING || pose == Pose.FALL_FLYING || pose == Pose.SPIN_ATTACK || pose == Pose.SWIMMING || pose == Pose.DYING)
@@ -58,15 +61,26 @@ public abstract class MixinPlayer extends LivingEntity {
             EntityDimensions dimensions = cir.getReturnValue();
             cir.setReturnValue(dimensions.scale(1.0f, 1.5f / 1.8f));
         }
+    }*/
+
+    @WrapMethod(method = "getDefaultDimensions")
+    private EntityDimensions shrinkConductorPlayer2(Pose pose, Operation<EntityDimensions> original) {
+        EntityDimensions dim = original.call(pose);
+        if (ConductorEntity.isPlayerDisguised((Player) (Object) this)) {
+            if (!(pose == Pose.SLEEPING || pose == Pose.FALL_FLYING || pose == Pose.SPIN_ATTACK || pose == Pose.SWIMMING || pose == Pose.DYING))
+                dim = dim.scale(1.0f, 1.5f / 1.8f);
+        }
+        return dim;
     }
 
-    private boolean wasDisguised = false;
+    @Unique
+    private boolean railway$wasDisguised = false;
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void updateDimensions(CallbackInfo ci) {
         boolean isDisguised = ConductorEntity.isPlayerDisguised((Player) (Object) this);
-        if (isDisguised != wasDisguised) {
-            wasDisguised = isDisguised;
+        if (isDisguised != railway$wasDisguised) {
+            railway$wasDisguised = isDisguised;
             this.refreshDimensions();
         }
     }

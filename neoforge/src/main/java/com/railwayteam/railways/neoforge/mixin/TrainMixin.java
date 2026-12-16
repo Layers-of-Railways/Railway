@@ -20,22 +20,22 @@ package com.railwayteam.railways.neoforge.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.registry.CRTags;
 import com.simibubi.create.content.trains.entity.Train;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
 
 @Mixin(Train.class)
 public class TrainMixin {
-    @ModifyArg(method = "burnFuel", at = @At(value = "INVOKE", target = "Lnet/minecraftforge/common/ForgeHooks;getBurnTime(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/crafting/RecipeType;)I"), remap = false)
-    private ItemStack railways$disableFuelConsumptionBasedOnTag(ItemStack stack) {
-        if (stack.is(CRTags.AllItemTags.NOT_TRAIN_FUEL.tag)) {
-            return Items.AIR.getDefaultInstance();
+    @WrapOperation(method = "burnFuel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getBurnTime(Lnet/minecraft/world/item/crafting/RecipeType;)I"), remap = false)
+    private int railways$disableFuelConsumptionBasedOnTag(ItemStack instance, RecipeType<?> recipeType, Operation<Integer> original) {
+        if (instance.is(CRTags.AllItemTags.NOT_TRAIN_FUEL.tag)) {
+            return 0;
         }
-        return stack;
+        return original.call(instance, recipeType);
     }
 }
-

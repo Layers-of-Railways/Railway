@@ -41,6 +41,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -66,9 +67,9 @@ public abstract class MixinAbstractBogeyBlock {
         railways$trackType.remove();
     }
 
-    @Inject(method = "use", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/bogey/AbstractBogeyBlock;getNextStyle(Lcom/simibubi/create/content/trains/bogey/BogeyStyle;)Lcom/simibubi/create/content/trains/bogey/BogeyStyle;"), remap = true)
-    private void storeSupportTypeUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
-                                     BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
+    @Inject(method = "useItemOn", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/bogey/AbstractBogeyBlock;getNextStyle(Lcom/simibubi/create/content/trains/bogey/BogeyStyle;)Lcom/simibubi/create/content/trains/bogey/BogeyStyle;"), remap = true)
+    private void storeSupportTypeUse(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+                                     BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         AbstractBogeyBlock<?> $this = (AbstractBogeyBlock<?>) (Object) this;
         BlockPos trackPos = $this.isUpsideDown(state) ? pos.above() : pos.below();
         if (level.getBlockState(trackPos).getBlock() instanceof ITrackBlock trackBlock) {
@@ -78,9 +79,9 @@ public abstract class MixinAbstractBogeyBlock {
         }
     }
 
-    @Inject(method = "use", at = @At("RETURN"), remap = true)
-    private void clearSupportTypeUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
-                                     BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
+    @Inject(method = "useItemOn", at = @At("RETURN"), remap = true)
+    private void clearSupportTypeUse(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+                                     BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         railways$trackType.remove();
     }
 
@@ -99,7 +100,7 @@ public abstract class MixinAbstractBogeyBlock {
         try {
             return original.call(list, style);
         } catch (IllegalArgumentException e) {
-            return list.get(0);
+            return list.getFirst();
         }
     }
 }
