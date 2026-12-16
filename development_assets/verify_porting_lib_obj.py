@@ -1,4 +1,4 @@
-# Verify that all models with a "loader": "forge:obj" entry also have a "porting_lib:loader": "porting_lib:obj" entry
+# Verify that all models with a "loader": "neoforge:obj" entry also have a "porting_lib:loader": "porting_lib:obj" entry
 import sys
 
 import pygame
@@ -22,10 +22,10 @@ def recursive_scan(directory: str):
         if os.path.isfile(filepath) and filename.endswith(".json"):
             with open(filepath, "r") as f:
                 contents: dict[str] = json.load(f)
-                if "loader" in contents and contents["loader"] == "forge:obj":
+                if "loader" in contents and contents["loader"] == "neoforge:obj":
                     if "porting_lib:loader" not in contents or contents["porting_lib:loader"] != "porting_lib:obj":
                         bad_files.append(filepath)
-                        print(f"File {filepath} has a \"loader\": \"forge:obj\" entry,"
+                        print(f"File {filepath} has a \"loader\": \"neoforge:obj\" entry,"
                               f" but no \"porting_lib:loader\": \"porting_lib:obj\" entry")
         elif os.path.isdir(filepath):
             recursive_scan(filepath)
@@ -35,7 +35,7 @@ for dir in directories:
     recursive_scan(dir)
 
 if len(bad_files) > 0:
-    print(f"{len(bad_files)} files have a \"loader\": \"forge:obj\" entry,"
+    print(f"{len(bad_files)} files have a \"loader\": \"neoforge:obj\" entry,"
           f" but no \"porting_lib:loader\": \"porting_lib:obj\" entry.")
     if input("Do you want to automatically fix this? (y/n) ").lower() == "y":
         for file in bad_files:
@@ -48,8 +48,8 @@ if len(bad_files) > 0:
                 contents = f.read()
             lines = contents.split("\n")
             for i, line in enumerate(lines):
-                if '"loader"' in line and '"forge:obj"' in line:
-                    lines.insert(i + 1, line.replace('"loader"', '"porting_lib:loader"').replace('"forge:obj"', '"porting_lib:obj"'))
+                if '"loader"' in line and '"neoforge:obj"' in line:
+                    lines.insert(i + 1, line.replace('"loader"', '"porting_lib:loader"').replace('"neoforge:obj"', '"porting_lib:obj"'))
                     if not line.endswith(","):
                         lines[i] = line + ","
                     break
