@@ -21,12 +21,14 @@ package com.railwayteam.railways.compat.jei.neoforge;
 import static com.railwayteam.railways.base.data.recipe.RailwaysRecipeProvider.Ingredients.palettesPaint;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import org.jetbrains.annotations.NotNull;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.palettes.PalettesColor;
+import com.railwayteam.railways.content.palettes.painting.PaintFluid;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.registry.CRFluids;
 import com.railwayteam.railways.registry.CRItems;
@@ -40,10 +42,14 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IPlatformFluidHelper;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.registration.IExtraIngredientRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+
+import net.neoforged.neoforge.fluids.FluidStack;
 
 @JeiPlugin
 public class RailwaysJeiPlugin implements IModPlugin {
@@ -57,20 +63,22 @@ public class RailwaysJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(@NotNull IRecipeRegistration registration) {
         final ResourceLocation spoutFillingCategory = Create.asResource("spout_filling");
-        final RecipeType<FillingRecipe> spoutFillingType = new RecipeType<>(spoutFillingCategory, FillingRecipe.class);
+        final RecipeType<RecipeHolder<FillingRecipe>> spoutFillingType = RecipeType.createRecipeHolderType(spoutFillingCategory);
 
-        List<FillingRecipe> recipes = new ArrayList<>();
+        List<RecipeHolder<FillingRecipe>> recipes = new ArrayList<>();
         for (PalettesColor color : PalettesColor.values()) {
             if (color.isNetherite()) continue;
 
             String path = "create/filling/railways/empty_paint_pitcher/with/railways/paint/" + color.getSerializedName();
-            recipes.add(
-                new StandardProcessingRecipe.Builder<>(FillingRecipe::new, Railways.asResource(path))
+            ResourceLocation id = Railways.asResource(path);
+            recipes.add(new RecipeHolder<>(
+                id,
+                new StandardProcessingRecipe.Builder<>(FillingRecipe::new, id)
                     .withItemIngredients(Ingredient.of(CRItems.EMPTY_PAINT_PITCHER))
                     .withFluidIngredients(palettesPaint(color, PaintPitcherItem.FLUID_PER_LEVEL * PaintPitcherItem.MAX_LEVELS))
                     .withSingleItemOutput(CRItems.PAINT_PITCHERS.get(color).asStack())
                     .build()
-            );
+            ));
         }
         registration.addRecipes(spoutFillingType, recipes);
     }
@@ -81,5 +89,16 @@ public class RailwaysJeiPlugin implements IModPlugin {
         VirtualFluid paintFluid = CRFluids.PAINT.getSource();
         registration.registerSubtypeInterpreter(NeoForgeTypes.FLUID_STACK, paintFluid.getSource(), interpreter);
         registration.registerSubtypeInterpreter(NeoForgeTypes.FLUID_STACK, paintFluid.getFlowing(), interpreter);
+    }
+
+    @Override
+    public void registerExtraIngredients(@NotNull IExtraIngredientRegistration registration) {
+        Collection<FluidStack> paintFluids = new ArrayList<>(PalettesColor.values().length - 1);
+        for (PalettesColor color : PalettesColor.values()) {
+            if (color.isNetherite()) continue;
+
+            paintFluids.add(PaintFluid.setColor(new FluidStack(CRFluids.PAINT.get().getSource(), 1000), color));
+        }
+        registration.addExtraIngredients(NeoForgeTypes.FLUID_STACK, paintFluids);
     }
 }
