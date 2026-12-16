@@ -38,13 +38,21 @@ import net.minecraft.world.item.crafting.Ingredient;
 public class CRArmorMaterials {
     public static final Holder<ArmorMaterial> CONDUCTOR_CAP = register(
         "conductor_cap",
-        new EnumMap<>(ArmorItem.Type.class),
+        newDefense(),
         0,
         SoundEvents.ARMOR_EQUIP_LEATHER,
         0,
         0,
         () -> Ingredient.EMPTY
     );
+
+    private static EnumMap<ArmorItem.Type, Integer> newDefense() {
+        EnumMap<ArmorItem.Type, Integer> map = new EnumMap<>(ArmorItem.Type.class);
+        for (ArmorItem.Type type : ArmorItem.Type.values()) {
+            map.put(type, 0);
+        }
+        return map;
+    }
 
     @SuppressWarnings("SameParameterValue")
     private static Holder<ArmorMaterial> register(

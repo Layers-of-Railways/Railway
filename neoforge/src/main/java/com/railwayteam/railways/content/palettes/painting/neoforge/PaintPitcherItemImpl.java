@@ -26,6 +26,7 @@ import com.railwayteam.railways.annotation.multiloader.ImplClass;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.registry.CRItems;
+import com.tterrag.registrate.util.entry.ItemEntry;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.world.item.Item;
@@ -55,7 +56,7 @@ public class PaintPitcherItemImpl extends PaintPitcherItem {
         event.registerItem(
             FluidHandler.ITEM,
             (stack, $) -> new PaintPitcherCapability(stack),
-            CRItems.PAINT_PITCHERS.toArray()
+            CRItems.PAINT_PITCHERS.toArray(ItemEntry[]::new)
         );
     }
 
