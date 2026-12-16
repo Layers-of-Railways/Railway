@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "#c:player_workstations/crafting_tables",
+      "required": false
+    }
+  ]
+}

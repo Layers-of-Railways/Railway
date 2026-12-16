@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "amount": 125,
+      "fluid": "railways:flowing_paint"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 125,
+      "fluid": "railways:flowing_paint"
+    }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "components": {
+        "railways:paint_color": "sea_green"
+      },
+      "id": "railways:flowing_paint"
+    }
+  ]
+}

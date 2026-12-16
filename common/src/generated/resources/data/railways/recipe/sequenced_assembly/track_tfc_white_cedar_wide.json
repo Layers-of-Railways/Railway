@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfc"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "railways:track_tfc_white_cedar"
+  },
+  "results": [
+    {
+      "id": "railways:track_tfc_white_cedar_wide"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_tfc_white_cedar_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_tfc_white_cedar_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_tfc_white_cedar_wide"
+        },
+        {
+          "item": "tfc:wood/planks/white_cedar_slab"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_tfc_white_cedar_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_tfc_white_cedar_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_tfc_white_cedar_wide"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "railways:track_incomplete_tfc_white_cedar_wide"
+  }
+}

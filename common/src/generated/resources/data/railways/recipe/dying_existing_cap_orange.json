@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "railways:conductor_caps"
+    },
+    {
+      "tag": "railways:internal/dyes/orange"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "railways:orange_conductor_cap"
+  }
+}

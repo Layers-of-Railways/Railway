@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "railways:track_twilightforest_canopy"
+  },
+  "results": [
+    {
+      "id": "railways:track_twilightforest_canopy_wide"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_twilightforest_canopy_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_twilightforest_canopy_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_twilightforest_canopy_wide"
+        },
+        {
+          "item": "twilightforest:canopy_slab"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_twilightforest_canopy_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_twilightforest_canopy_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_twilightforest_canopy_wide"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "railways:track_incomplete_twilightforest_canopy_wide"
+  }
+}

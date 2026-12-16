@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:tuff"
+    },
+    {
+      "tag": "railways:binding_agents"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 1000,
+      "tag": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "components": {
+        "railways:paint_color": "tuff"
+      },
+      "id": "railways:flowing_paint"
+    }
+  ]
+}

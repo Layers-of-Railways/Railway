@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "byg"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "railways:track_byg_redwood"
+  },
+  "results": [
+    {
+      "id": "railways:track_byg_redwood_wide"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_byg_redwood_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_byg_redwood_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_byg_redwood_wide"
+        },
+        {
+          "item": "byg:redwood_slab"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_byg_redwood_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_byg_redwood_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_byg_redwood_wide"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "railways:track_incomplete_byg_redwood_wide"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/single_pane_window"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 125,
+      "fluid": "railways:flowing_paint"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:black_single_pane_locometal_window"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/trapdoor"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 125,
+      "fluid": "railways:flowing_paint"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:royal_blue_locometal_trapdoor"
+    }
+  ]
+}

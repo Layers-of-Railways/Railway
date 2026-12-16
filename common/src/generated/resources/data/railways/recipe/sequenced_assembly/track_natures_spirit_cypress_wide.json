@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "natures_spirit"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "railways:track_natures_spirit_cypress"
+  },
+  "results": [
+    {
+      "id": "railways:track_natures_spirit_cypress_wide"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_natures_spirit_cypress_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_natures_spirit_cypress_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_natures_spirit_cypress_wide"
+        },
+        {
+          "item": "natures_spirit:cypress_slab"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_natures_spirit_cypress_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_natures_spirit_cypress_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_natures_spirit_cypress_wide"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "railways:track_incomplete_natures_spirit_cypress_wide"
+  }
+}

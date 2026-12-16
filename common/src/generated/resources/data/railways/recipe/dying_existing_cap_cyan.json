@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "railways:conductor_caps"
+    },
+    {
+      "tag": "railways:internal/dyes/cyan"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "railways:cyan_conductor_cap"
+  }
+}

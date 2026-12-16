@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfc"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "railways:track_tfc_douglas_fir"
+  },
+  "results": [
+    {
+      "id": "railways:track_tfc_douglas_fir_wide"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_tfc_douglas_fir_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_tfc_douglas_fir_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_tfc_douglas_fir_wide"
+        },
+        {
+          "item": "tfc:wood/planks/douglas_fir_slab"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_tfc_douglas_fir_wide"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_tfc_douglas_fir_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_tfc_douglas_fir_wide"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "railways:track_incomplete_tfc_douglas_fir_wide"
+  }
+}

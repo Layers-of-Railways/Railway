@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/brass_wrapped_slashed"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 125,
+      "fluid": "railways:flowing_paint"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:red_brass_wrapped_locometal"
+    }
+  ]
+}
