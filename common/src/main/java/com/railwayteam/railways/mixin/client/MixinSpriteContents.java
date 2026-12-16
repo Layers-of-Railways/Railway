@@ -34,9 +34,9 @@ import com.railwayteam.railways.mixin_interfaces.AnimatedTextureDuck;
 import com.railwayteam.railways.mixin_interfaces.IPotentiallyInvisibleSpriteContents;
 
 import net.minecraft.client.renderer.texture.SpriteContents;
-import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceMetadata;
 
 @Mixin(SpriteContents.class)
 public abstract class MixinSpriteContents implements IPotentiallyInvisibleSpriteContents {
@@ -47,7 +47,7 @@ public abstract class MixinSpriteContents implements IPotentiallyInvisibleSprite
     private SpriteContents.AnimatedTexture animatedTexture;
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void railways$onInit(ResourceLocation name, FrameSize frameSize, NativeImage originalImage, AnimationMetadataSection metadata, CallbackInfo ci) {
+    private void railways$onInit(ResourceLocation name, FrameSize frameSize, NativeImage originalImage, ResourceMetadata metadata, CallbackInfo ci) {
         if (PhantomSpriteManager.register((SpriteContents) (Object) this))
             railways$shouldDoInvisibility = true;
     }

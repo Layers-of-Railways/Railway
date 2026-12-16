@@ -129,11 +129,10 @@ public class MixinToolboxHandlerClient {
         remap = false,
         at = @At(
             value = "INVOKE_ASSIGN",
-            target = "Lnet/minecraft/nbt/NbtUtils;readBlockPos(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/core/BlockPos;",
+            target = "Lnet/createmod/catnip/nbt/NBTHelper;readBlockPos(Lnet/minecraft/nbt/CompoundTag;Ljava/lang/String;)Lnet/minecraft/core/BlockPos;",
             remap = true
         )
     )
-    @SuppressWarnings("InvalidInjectorMethodSignature")
     private static BlockPos railways$useConductorToolboxForBackground(BlockPos pos) {
         ConductorEntity conductor = railways$getConductorForSlot(railways$currentRenderedSlot);
         return conductor == null ? pos : conductor.blockPosition();

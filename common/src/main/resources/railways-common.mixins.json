@@ -4,6 +4,9 @@
   "package": "com.railwayteam.railways.mixin",
   "plugin": "com.railwayteam.railways.mixin.CRMixinPlugin",
   "compatibilityLevel": "JAVA_21",
+  "mixinextras": {
+    "minVersion": "0.5.3"
+  },
   "mixins": [
     "AccessorAbstractContraptionEntity",
     "AccessorBlockEntity",

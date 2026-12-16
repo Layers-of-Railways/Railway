@@ -29,7 +29,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
 import com.simibubi.create.content.trains.entity.Train;
@@ -39,7 +38,6 @@ import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
 
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Position;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.Vec3;
 
@@ -60,18 +58,17 @@ public class MixinTrainRelocator {
             ShadowRealm.clientShadowRestoringTrain = null;
     }
 
-    @WrapOperation(method = "relocateClient", at = @At(value = "NEW", target = "(Ljava/util/UUID;Lnet/minecraft/core/BlockPos;Lcom/simibubi/create/content/trains/track/BezierTrackPointLocation;ZLnet/minecraft/world/phys/Vec3;I)Lcom/simibubi/create/content/trains/entity/TrainRelocationPacket;"))
-    private static TrainRelocationPacket relocateShadowTrain(UUID trainId, BlockPos pos, BezierTrackPointLocation hoveredBezier, boolean direction, Vec3 lookAngle, int entityId, Operation<TrainRelocationPacket> original) {
+    @WrapOperation(method = "relocateClient", at = @At(value = "NEW", target = "(Ljava/util/UUID;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/Vec3;IZLcom/simibubi/create/content/trains/track/BezierTrackPointLocation;)Lcom/simibubi/create/content/trains/entity/TrainRelocationPacket;"))
+    private static TrainRelocationPacket relocateShadowTrain(UUID trainId, BlockPos pos, Vec3 lookAngle, int entityId, boolean direction, BezierTrackPointLocation hoveredBezier, Operation<TrainRelocationPacket> original) {
         if (ShadowRealm.MARKER.equals(trainId) && ShadowRealm.clientShadowRestoringTrain != null) {
             trainId = ShadowRealm.clientShadowRestoringTrain.id;
         }
-        return original.call(trainId, pos, hoveredBezier, direction, lookAngle, entityId);
+        return original.call(trainId, pos, lookAngle, entityId, direction, hoveredBezier);
     }
 
-    @WrapOperation(method = {"clientTick", "onClicked"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;closerThan(Lnet/minecraft/core/Position;D)Z"))
-    private static boolean unrestrictRange(Vec3 instance, Position pos, double distance, Operation<Boolean> original,
-                                           @Local(name = "player") LocalPlayer player) {
-        if (ShadowRealm.MARKER.equals(relocatingTrain) || (player.isCreative() && CRConfigs.server().unlimitedCreativeRelocation.get()))
+    @WrapOperation(method = {"clientTick", "onClicked"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;canInteractWithBlock(Lnet/minecraft/core/BlockPos;D)Z"))
+    private static boolean unrestrictRange(LocalPlayer instance, BlockPos pos, double distance, Operation<Boolean> original) {
+        if (ShadowRealm.MARKER.equals(relocatingTrain) || (instance.isCreative() && CRConfigs.server().unlimitedCreativeRelocation.get()))
             return true;
 
         return original.call(instance, pos, distance);
