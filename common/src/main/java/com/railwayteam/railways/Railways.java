@@ -115,7 +115,6 @@ public class Railways {
     }
 
     public static void postRegistrationInit() {
-        ModSetupLate.registerPostRegistration();
     }
 
     public static ResourceLocation asResource(String name) {

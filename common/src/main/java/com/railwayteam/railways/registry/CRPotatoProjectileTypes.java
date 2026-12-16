@@ -83,7 +83,7 @@ public class CRPotatoProjectileTypes {
         Registry.register(CreateBuiltInRegistries.POTATO_PROJECTILE_BLOCK_HIT_ACTION, Railways.asResource(name), codec);
     }
 
-    public static void register() {
+    public static void registerBlockHitActions() {
         registerAction("paint", PaintAction.CODEC);
     }
 }

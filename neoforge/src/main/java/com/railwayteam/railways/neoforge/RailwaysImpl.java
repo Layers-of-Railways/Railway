@@ -27,10 +27,12 @@ import org.apache.logging.log4j.core.config.ConfigurationFactory;
 import org.apache.logging.log4j.core.config.ConfigurationSource;
 import org.apache.logging.log4j.core.config.Configurator;
 
+import com.railwayteam.railways.ModSetupLate;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.config.neoforge.CRConfigsImpl;
 import com.railwayteam.railways.content.fuel.tank.FuelTankBlock;
 import com.railwayteam.railways.multiloader.CommandRegistrar;
+import com.railwayteam.railways.registry.CRPotatoProjectileTypes;
 import com.railwayteam.railways.registry.neoforge.CRArmorMaterialsImpl;
 import com.railwayteam.railways.registry.neoforge.CRBlockEntitiesImpl;
 import com.railwayteam.railways.registry.neoforge.CRBlocksImpl;
@@ -42,10 +44,12 @@ import com.railwayteam.railways.util.Utils;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult;
+import com.simibubi.create.api.registry.CreateRegistries;
 
 import net.minecraft.commands.Commands.CommandSelection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -58,6 +62,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod(Railways.MOD_ID)
 @EventBusSubscriber
@@ -83,6 +88,17 @@ public class RailwaysImpl {
 
     public static void onCommonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(Railways::postRegistrationInit);
+    }
+
+    @SubscribeEvent
+    public static void onRegistration(RegisterEvent event) {
+        if (event.getRegistryKey().equals(CreateRegistries.POTATO_PROJECTILE_BLOCK_HIT_ACTION)) {
+            CRPotatoProjectileTypes.registerBlockHitActions();
+        }
+
+        if (event.getRegistryKey().equals(Registries.TRIGGER_TYPE)) {
+            ModSetupLate.registerAdvancements();
+        }
     }
 
     public static void finalizeRegistrate() {
