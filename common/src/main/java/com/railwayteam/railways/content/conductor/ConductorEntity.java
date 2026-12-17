@@ -1000,9 +1000,9 @@ public class ConductorEntity extends AbstractGolem {
     }
 
     @NotNull
-    public MountedToolbox getOrCreateToolboxHolder() {
+    public MountedToolbox getOrCreateToolboxHolder(DyeColor color) {
         if (!isCarryingToolbox()) {
-            setToolbox(new MountedToolbox(this, DyeColor.BROWN));
+            setToolbox(new MountedToolbox(this, color));
         }
         return toolbox;
     }
@@ -1041,6 +1041,7 @@ public class ConductorEntity extends AbstractGolem {
             setToolbox(null);
             return ItemStack.EMPTY;
         }
+        toolbox.markBeingRemoved();
         toolbox.unequipTracked();
         ItemStack itemStack = toolbox.getCloneItemStackForRemoval();
         toolbox.setRemoved();
@@ -1067,8 +1068,10 @@ public class ConductorEntity extends AbstractGolem {
                 return InteractionResult.SUCCESS;
             }
         } else if (!this.isCarryingToolbox() && isToolbox(player.getItemInHand(hand)) && getJob() == Job.DEFAULT) {
-            this.equipToolbox(player.getItemInHand(hand));
-            player.getItemInHand(hand).shrink(1);
+            if (!level.isClientSide) {
+                this.equipToolbox(player.getItemInHand(hand));
+                player.getItemInHand(hand).shrink(1);
+            }
             return InteractionResult.SUCCESS;
         } else if (this.isCarryingToolbox()) {
             if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()) {

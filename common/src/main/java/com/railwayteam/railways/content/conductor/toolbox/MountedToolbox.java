@@ -51,10 +51,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class MountedToolbox extends ToolboxBlockEntity {
     protected final ConductorEntity parent;
+    protected final DyeColor color;
+    private boolean isBeingRemoved = false;
 
     public MountedToolbox(ConductorEntity parent, DyeColor dyeColor) {
         super(AllBlockEntityTypes.TOOLBOX.get(), parent.blockPosition(), AllBlocks.TOOLBOXES.get(dyeColor).getDefaultState());
         this.parent = parent;
+        this.color = dyeColor;
         setLevel(parent.level);
         setLazyTickRate(10);
     }
@@ -104,13 +107,18 @@ public class MountedToolbox extends ToolboxBlockEntity {
         return players.stream().toList();
     }
 
+    /** Prevent data sync */
+    public void markBeingRemoved() {
+        this.isBeingRemoved = true;
+    }
+
     @Override
     public void sendData() {
-        if (level == null || level.isClientSide)
+        if (level == null || level.isClientSide || isBeingRemoved)
             return;
         CompoundTag nbt = new CompoundTag();
         this.write(nbt, level.registryAccess(), true);
-        PacketSender.syncMountedToolboxNBT(this.parent, nbt);
+        PacketSender.syncMountedToolboxNBT(this.parent, nbt, color);
     }
 
     @Override
@@ -147,6 +155,7 @@ public class MountedToolbox extends ToolboxBlockEntity {
     public void sendToMenu(RegistryFriendlyByteBuf buffer) {
         buffer.writeVarInt(parent.getId());
         buffer.writeNbt(getUpdateTag(buffer.registryAccess()));
+        DyeColor.STREAM_CODEC.encode(buffer, color);
     }
 
     @ExpectPlatform

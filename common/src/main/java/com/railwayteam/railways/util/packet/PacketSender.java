@@ -25,6 +25,7 @@ import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 
 public class PacketSender {
@@ -32,8 +33,8 @@ public class PacketSender {
         CatnipServices.NETWORK.sendToClientsTrackingEntity(sender, new JukeboxCartPacket(sender, newDisc));
     }
 
-    public static void syncMountedToolboxNBT(Entity entity, CompoundTag nbt) {
-        CatnipServices.NETWORK.sendToClientsTrackingEntity(entity, new MountedToolboxSyncPacket(entity, nbt));
+    public static void syncMountedToolboxNBT(Entity entity, CompoundTag nbt, DyeColor color) {
+        CatnipServices.NETWORK.sendToClientsTrackingEntity(entity, new MountedToolboxSyncPacket(entity, nbt, color));
     }
 
     public static void notifyServerVersion(ServerPlayer player) {

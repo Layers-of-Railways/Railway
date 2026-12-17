@@ -28,11 +28,13 @@ import com.simibubi.create.foundation.blockEntity.behaviour.animatedContainer.An
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.DyeColor;
 
 public class MountedToolboxContainer extends ToolboxMenu {
     private ConductorEntity conductor;
@@ -60,14 +62,16 @@ public class MountedToolboxContainer extends ToolboxMenu {
     @Override
     protected ToolboxBlockEntity createOnClient(RegistryFriendlyByteBuf extraData) {
         int conductorId = extraData.readVarInt();
+        CompoundTag nbt = extraData.readNbt();
+        DyeColor color = DyeColor.STREAM_CODEC.decode(extraData);
         ClientLevel world = Minecraft.getInstance().level;
         Entity entity = world.getEntity(conductorId);
         if (!(entity instanceof ConductorEntity conductor)) {
             Railways.LOGGER.error("Conductor with ID not found: {}", conductorId);
             return null;
         }
-        MountedToolbox toolbox = conductor.getOrCreateToolboxHolder();
-        toolbox.read(extraData.readNbt(), extraData.registryAccess(), true);
+        MountedToolbox toolbox = conductor.getOrCreateToolboxHolder(color);
+        toolbox.read(nbt, extraData.registryAccess(), true);
         return toolbox;
     }
 

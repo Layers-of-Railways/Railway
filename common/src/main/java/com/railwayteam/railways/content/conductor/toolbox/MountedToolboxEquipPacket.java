@@ -18,8 +18,6 @@
 
 package com.railwayteam.railways.content.conductor.toolbox;
 
-import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
-
 import org.jetbrains.annotations.Nullable;
 
 import com.railwayteam.railways.content.conductor.ConductorEntity;
@@ -32,6 +30,7 @@ import com.simibubi.create.content.equipment.toolbox.ToolboxInventory;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import io.netty.buffer.ByteBuf;
+import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -58,15 +57,12 @@ public record MountedToolboxEquipPacket(@Nullable Integer toolboxCarrierId, int 
     @Override
     public void handle(ServerPlayer player) {
         Level world = player.level;
-        if (hotbarSlot < 0 || hotbarSlot >= 9) return;
 
         if (toolboxCarrierId == null) {
             ToolboxHandler.unequip(player, hotbarSlot, false);
             ToolboxHandler.syncData(player);
             return;
         }
-
-        if (slot < 0 || slot >= 8) return;
 
         Entity entity = world.getEntity(toolboxCarrierId);
 
@@ -82,6 +78,11 @@ public record MountedToolboxEquipPacket(@Nullable Integer toolboxCarrierId, int 
             return;
 
         ToolboxHandler.unequip(player, hotbarSlot, false);
+
+        if (slot < 0 || slot >= 8) {
+            ToolboxHandler.syncData(player);
+            return;
+        }
 
         ItemStack held = player.getInventory().getItem(hotbarSlot);
         if (!held.isEmpty()) {

@@ -30,17 +30,19 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 
-public record MountedToolboxSyncPacket(int id, CompoundTag nbt) implements ClientboundPacketPayload {
+public record MountedToolboxSyncPacket(int id, CompoundTag nbt, DyeColor color) implements ClientboundPacketPayload {
     public static final StreamCodec<ByteBuf, MountedToolboxSyncPacket> STREAM_CODEC = StreamCodec.composite(
         ByteBufCodecs.INT, MountedToolboxSyncPacket::id,
         ByteBufCodecs.COMPOUND_TAG, MountedToolboxSyncPacket::nbt,
+        DyeColor.STREAM_CODEC, MountedToolboxSyncPacket::color,
         MountedToolboxSyncPacket::new
     );
 
-    public MountedToolboxSyncPacket(Entity target, CompoundTag nbt) {
-        this(target.getId(), nbt);
+    public MountedToolboxSyncPacket(Entity target, CompoundTag nbt, DyeColor color) {
+        this(target.getId(), nbt, color);
     }
 
     @Override
@@ -50,7 +52,7 @@ public record MountedToolboxSyncPacket(int id, CompoundTag nbt) implements Clien
         if (level != null) {
             Entity target = level.getEntity(this.id);
             if (target instanceof ConductorEntity conductor) {
-                conductor.getOrCreateToolboxHolder().read(this.nbt, level.registryAccess(), true);
+                conductor.getOrCreateToolboxHolder(color).read(this.nbt, level.registryAccess(), true);
             }
         }
     }
