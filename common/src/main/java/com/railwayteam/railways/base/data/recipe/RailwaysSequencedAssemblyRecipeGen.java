@@ -123,18 +123,6 @@ public class RailwaysSequencedAssemblyRecipeGen extends SequencedAssemblyRecipeG
                     if (baseMaterial.railsIngredient.isEmpty()) continue;
 
                     Ingredient railsIngredient = baseMaterial.railsIngredient;
-                    // todo: check if this is still needed with 1.21.1 neoforge
-                    /*if (railsIngredient.values.length == 2 && Arrays.stream(railsIngredient.values).allMatch((value) -> {
-                        return value instanceof Ingredient.TagValue tagValue
-                            && (((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.IRON.nuggets)
-                            || ((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.ZINC.nuggets));
-                    })) {
-                        railsIngredient = Ingredient.fromValues(Stream.of(
-                            AccessorIngredient$TagValue.railways$create(Ingredients.ironNugget()),
-                            AccessorIngredient$TagValue.railways$create(Ingredients.zincNugget())));
-                    }*/
-
-                    Ingredient finalRailsIngredient = railsIngredient;
                     TRACKS.put(material, create$(
                         "track_" + namespaceInfix + material.resourceName(),
                         b -> b.conditionalMaterial(material).require(sleeperIngredient)
@@ -142,7 +130,7 @@ public class RailwaysSequencedAssemblyRecipeGen extends SequencedAssemblyRecipeG
                             .addOutput(material.getBlock(), 1)
                             .loops(1)
                             .addStep(CuttingRecipe::new, rb -> rb)
-                            .addStep(DeployerApplicationRecipe::new, rb -> rb.require(finalRailsIngredient))
+                            .addStep(DeployerApplicationRecipe::new, rb -> rb.require(railsIngredient))
                             .addStep(PressingRecipe::new, rb -> rb)
                     ));
                 }
@@ -150,27 +138,14 @@ public class RailwaysSequencedAssemblyRecipeGen extends SequencedAssemblyRecipeG
             }
 
             Ingredient railsIngredient = material.railsIngredient;
-            // todo: check if this is still needed with 1.21.1 neoforge
-            /*if (railsIngredient.values.length == 2 && Arrays.stream(railsIngredient.values).allMatch((value) -> {
-                return value instanceof Ingredient.TagValue tagValue
-                    && (((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.ZINC.nuggets)
-                    || ((AccessorIngredient$TagValue) tagValue).getTag().equals(CommonMetal.IRON.nuggets));
-            })) {
-                railsIngredient = Ingredient.fromValues(Stream.of(
-                    AccessorIngredient$TagValue.railways$create(Ingredients.ironNugget()),
-                    AccessorIngredient$TagValue.railways$create(Ingredients.zincNugget())));
-            }*/
-
-            Ingredient finalRailsIngredient = railsIngredient;
-
             TRACKS.put(material, create$(
                 "track_" + namespaceInfix + material.resourceName(),
                 b -> b.conditionalMaterial(material).require(material.sleeperIngredient)
                     .transitionTo(CRItems.ITEM_INCOMPLETE_TRACK.get(material).get())
                     .addOutput(material.getBlock(), 1)
                     .loops(1)
-                    .addStep(DeployerApplicationRecipe::new, rb -> rb.require(finalRailsIngredient))
-                    .addStep(DeployerApplicationRecipe::new, rb -> rb.require(finalRailsIngredient))
+                    .addStep(DeployerApplicationRecipe::new, rb -> rb.require(railsIngredient))
+                    .addStep(DeployerApplicationRecipe::new, rb -> rb.require(railsIngredient))
                     .addStep(PressingRecipe::new, rb -> rb)
             ));
         }
