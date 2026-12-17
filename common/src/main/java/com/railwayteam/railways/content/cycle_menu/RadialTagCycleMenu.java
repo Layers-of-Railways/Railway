@@ -187,10 +187,6 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
 
     @Override
     public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        PoseStack ms = guiGraphics.pose();
-
-        // todo: make this match the toolbox background
-
         int a = ((int) (0x50 * Math.min(1, (ticksOpen + AnimationTickHolder.getPartialTicks()) / 20f))) << 24;
         guiGraphics.fillGradient(0, 0, this.width, this.height, 0x101010 | a, 0x101010 | a);
     }

@@ -68,7 +68,7 @@ public enum SlidingDoorMode implements INamedIconOptions {
 
     SlidingDoorMode(AllIcons icon, boolean stationBased) {
         this.icon = icon;
-        this.translationKey = "sliding_door.mode." + Lang.asId(name());
+        this.translationKey = "create.sliding_door.mode." + Lang.asId(name());
     }
 
     public boolean canOpenManually() {

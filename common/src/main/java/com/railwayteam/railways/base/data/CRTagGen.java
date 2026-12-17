@@ -62,7 +62,7 @@ public class CRTagGen {
 
         prov.tag(CRTags.AllBlockTags.SEMAPHORE_POLES.tag)
             .add(AllBlocks.METAL_GIRDER.get(), AllBlocks.METAL_GIRDER_ENCASED_SHAFT.get())
-            .addTag(BlockTags.FENCES); // TODO: check that this adds the literal tag rather than merging the contents
+            .addTag(BlockTags.FENCES);
 
         prov.tag(CRTags.AllBlockTags.TRACK_CASING_BLACKLIST.tag);
         prov.tag(AllBlockTags.TRACK_CASING_WHITELIST.tag)

@@ -58,7 +58,6 @@ public class MixinServerLevel {
         return topPos;
     }
 
-    // todo: check this still works
     @WrapOperation(
         method = "tickPrecipitation(Lnet/minecraft/core/BlockPos;)V",
         at = @At(

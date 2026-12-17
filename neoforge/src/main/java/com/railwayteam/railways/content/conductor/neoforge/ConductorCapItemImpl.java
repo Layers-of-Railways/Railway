@@ -64,7 +64,6 @@ public class ConductorCapItemImpl extends ConductorCapItem {
 
     @Override
     public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, Layer layer, boolean innerModel) {
-        // todo check if this renders correctly
         return textureId;
     }
 

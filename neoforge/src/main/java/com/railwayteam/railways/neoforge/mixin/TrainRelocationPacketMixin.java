@@ -23,6 +23,7 @@ import java.util.UUID;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -31,14 +32,12 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm.RestorationTarget;
-import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TrainRelocationPacket;
 import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 // earlier priority to bypass OPAC protections, which freak out about there being no entity associated with the relocation
@@ -75,23 +74,14 @@ public class TrainRelocationPacketMixin {
         return original.call(instance, entity, distance);
     }
 
-    @WrapOperation(method = "handle", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/TrainRelocator;relocate(Lcom/simibubi/create/content/trains/entity/Train;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lcom/simibubi/create/content/trains/track/BezierTrackPointLocation;ZLnet/minecraft/world/phys/Vec3;Z)Z"), remap = false)
-    private boolean relocateShadowTrain(Train train, Level level, BlockPos pos, BezierTrackPointLocation bezier,
-                                        boolean bezierDirection, Vec3 lookAngle, boolean simulate,
-                                        Operation<Boolean> original, ServerPlayer sender) {
+    @Inject(method = "handle", at = @At("HEAD"), cancellable = true, remap = false)
+    private void relocateShadowTrain(ServerPlayer sender, CallbackInfo ci) {
         if (sender == null) {
             ShadowRealm.LOGGER.warn("Received TrainRelocationPacket without sender, ignoring");
-            return bezierDirection;
+            return;
         }
 
         RestorationTarget target = new RestorationTarget(sender.level(), pos, hoveredBezier, direction, lookAngle);
-        CallbackInfo ci = new CallbackInfo("", true);
-        // todo check this still works
         ShadowRealm.handleTrainRelocationPacket(sender, trainId, target, ci);
-        if (ci.isCancelled()) {
-            return bezierDirection;
-        } else {
-            return original.call(train, level, pos, bezier, bezierDirection, lookAngle, simulate);
-        }
     }
 }

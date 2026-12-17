@@ -34,10 +34,11 @@ import com.railwayteam.railways.content.conductor.ConductorPossessionController;
 import com.railwayteam.railways.util.Utils;
 
 import net.minecraft.client.multiplayer.ClientChunkCache;
+import net.minecraft.client.multiplayer.ClientChunkCache.Storage;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
+import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData.BlockEntityTagOutput;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -50,13 +51,14 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
  */
 @Mixin(value = ClientChunkCache.class, priority = 1200)
 public abstract class ClientChunkCacheMixin {
+    // fixme redo
     @Shadow
-    volatile ClientChunkCache.Storage storage;
+    volatile Storage storage;
     @Shadow
     @Final
     ClientLevel level;
 
-    private ClientChunkCache.Storage newStorage(int viewDistance) {
+    private Storage newStorage(int viewDistance) {
         if ((Object) this instanceof ClientChunkCache cache)
             return cache.new Storage(viewDistance);
 
@@ -82,8 +84,8 @@ public abstract class ClientChunkCacheMixin {
      */
     @Inject(method = "updateViewRadius", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;<init>(Lnet/minecraft/client/multiplayer/ClientChunkCache;I)V"))
     public void railways$securitycraft$onUpdateViewRadius(int viewDistance, CallbackInfo ci) {
-        ClientChunkCache.Storage oldStorage = ConductorPossessionController.getCameraStorage();
-        ClientChunkCache.Storage newStorage = newStorage(Math.max(2, viewDistance) + 3);
+        Storage oldStorage = ConductorPossessionController.getCameraStorage();
+        Storage newStorage = newStorage(Math.max(2, viewDistance) + 3);
 
         newStorage.viewCenterX = oldStorage.viewCenterX;
         newStorage.viewCenterZ = oldStorage.viewCenterZ;
@@ -107,7 +109,7 @@ public abstract class ClientChunkCacheMixin {
      */
     @Inject(method = "drop", at = @At(value = "HEAD"))
     public void railways$securitycraft$onDrop(ChunkPos chunkPos, CallbackInfo ci) {
-        ClientChunkCache.Storage cameraStorage = ConductorPossessionController.getCameraStorage();
+        Storage cameraStorage = ConductorPossessionController.getCameraStorage();
         final int x = chunkPos.x;
         final int z = chunkPos.z;
 
@@ -127,8 +129,8 @@ public abstract class ClientChunkCacheMixin {
      * them to be acquired afterwards
      */
     @Inject(method = "replaceWithPacketData", at = @At(value = "HEAD"), cancellable = true)
-    private void railways$securitycraft$onReplace(int x, int z, FriendlyByteBuf buffer, CompoundTag chunkTag, Consumer<ClientboundLevelChunkPacketData.BlockEntityTagOutput> tagOutputConsumer, CallbackInfoReturnable<LevelChunk> callback) {
-        ClientChunkCache.Storage cameraStorage = ConductorPossessionController.getCameraStorage();
+    private void railways$securitycraft$onReplace(int x, int z, FriendlyByteBuf buffer, CompoundTag chunkTag, Consumer<BlockEntityTagOutput> tagOutputConsumer, CallbackInfoReturnable<LevelChunk> callback) {
+        Storage cameraStorage = ConductorPossessionController.getCameraStorage();
 
         if (ClientHandler.isPlayerMountedOnCamera() && cameraStorage.inRange(x, z)) {
             int index = cameraStorage.getIndex(x, z);

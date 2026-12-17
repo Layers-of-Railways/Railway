@@ -27,7 +27,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 public class MountedToolboxEquipPacketImpl {
-    // todo: test this still works
     public static void doEquip(ServerPlayer player, int hotbarSlot, ItemStack held, ToolboxInventory inv) {
         ItemStack remainder = ItemHandlerHelper.insertItemStacked(inv, held, false);
         if (!remainder.isEmpty())

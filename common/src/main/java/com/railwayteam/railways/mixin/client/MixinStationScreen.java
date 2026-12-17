@@ -65,8 +65,7 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
             .pos(x + background.getWidth() - 98, y + background.getHeight() - 26)
             .maxWidth(50)
             .selected(station != null && ((ILimited) station).isLimitEnabled())
-            // todo check rendering of tooltip
-            .tooltip(Tooltip.create(Component.translatable("railways.station.train_limit.tooltip.1").append(Component.translatable("railways.station.train_limit.tooltip.2"))))
+            .tooltip(Tooltip.create(Component.translatable("railways.station.train_limit.tooltip.1").append(" ").append(Component.translatable("railways.station.train_limit.tooltip.2"))))
             .onValueChange(($, value) -> CatnipServices.NETWORK.sendToServer(new StationEditLimitPacket(blockEntity.getBlockPos(), value)))
             .build();
         addRenderableWidget(limitEnableCheckbox);

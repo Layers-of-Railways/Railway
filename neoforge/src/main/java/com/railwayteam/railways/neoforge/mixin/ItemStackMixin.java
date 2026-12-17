@@ -38,7 +38,6 @@ public abstract class ItemStackMixin implements ItemStackDuck {
 
     @Override
     public void railways$setItem(Item item) {
-        // fixme check whether paint pitchers are properly emptied when fired with potato cannon
         this.item = item;
     }
 }

@@ -15,6 +15,7 @@
     "AccessorCarriage",
     "AccessorCarriageBogey",
     "AccessorCarriageContraptionEntity",
+    "AccessorChunkMap",
     "AccessorCreativeModeTabs",
     "AccessorDataFixTypes",
     "AccessorGlobalRailwayManager",
@@ -115,6 +116,7 @@
     "conductor_possession.TrackedEntityMixin"
   ],
   "client": [
+    "AccessorClientChunkCache_Storage",
     "client.AccessorAbstractVisual",
     "client.AccessorBogeyStyle",
     "client.AccessorControlsHandler",

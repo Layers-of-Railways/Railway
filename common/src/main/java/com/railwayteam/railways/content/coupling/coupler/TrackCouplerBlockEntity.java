@@ -24,9 +24,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
-import javax.annotation.Nullable;
-
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.config.CRConfigs;
@@ -224,8 +223,7 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
         return Optional.of(((AccessorTrackTargetingBehavior) edgePoint).getTargetTrack().offset(Mth.floor(offset.x), Mth.floor(offset.y), Mth.floor(offset.z)));
     }
 
-    private @Nullable
-    BlockState getSecondaryTrackState() {
+    private @Nullable BlockState getSecondaryTrackState() {
         return getDesiredSecondaryEdgePos().map(pos -> edgePoint.getWorld().getBlockState(pos.offset(this.getBlockPos()))).orElse(null);
     }
 
@@ -570,20 +568,27 @@ public class TrackCouplerBlockEntity extends SmartBlockEntity implements Transfo
             ByteBufCodecs.STRING_UTF8, ci -> ci.trainName1,
             ByteBufCodecs.STRING_UTF8, ci -> ci.trainName2,
             ByteBufCodecs.BOOL, ci -> ci.edgePointsOk,
-            MUTABLE_COMPONENT_STREAM_CODEC, ci -> ci.error,
-            MUTABLE_COMPONENT_STREAM_CODEC, ci -> ci.error2,
+            CatnipStreamCodecBuilders.nullable(MUTABLE_COMPONENT_STREAM_CODEC), ci -> ci.error,
+            CatnipStreamCodecBuilders.nullable(MUTABLE_COMPONENT_STREAM_CODEC), ci -> ci.error2,
             ClientInfo::new
         );
         public static final ClientInfo FALLBACK = new ClientInfo(OperationMode.NONE, "??", "??", false, Component.literal("??"), Component.literal("??"));
 
-        public OperationMode mode;
-        public String trainName1;
-        public String trainName2;
+        public @NotNull OperationMode mode;
+        public @NotNull String trainName1;
+        public @NotNull String trainName2;
         public boolean edgePointsOk;
-        public MutableComponent error;
-        public MutableComponent error2;
+        public @Nullable MutableComponent error;
+        public @Nullable MutableComponent error2;
 
-        private ClientInfo(OperationMode mode, String trainName1, String trainName2, boolean edgePointsOk, MutableComponent error, MutableComponent error2) {
+        private ClientInfo(
+            @NotNull OperationMode mode,
+            @NotNull String trainName1,
+            @NotNull String trainName2,
+            boolean edgePointsOk,
+            @Nullable MutableComponent error,
+            @Nullable MutableComponent error2
+        ) {
             this.mode = mode;
             this.trainName1 = trainName1;
             this.trainName2 = trainName2;

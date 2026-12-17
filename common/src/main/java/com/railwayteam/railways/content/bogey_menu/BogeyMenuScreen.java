@@ -423,7 +423,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
         if (selectedCategory.getBogeyEntryList().size() < 6) return false;
 
         double listSize = selectedCategory.getBogeyEntryList().size() - 6;
-        float scrollFactor = (float) (scrollX / listSize);
+        float scrollFactor = (float) (scrollY / listSize);
 
         final float oldScrollOffs = scrollOffs;
 

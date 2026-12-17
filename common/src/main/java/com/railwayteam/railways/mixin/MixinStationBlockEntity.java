@@ -23,6 +23,7 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -124,8 +125,7 @@ public abstract class MixinStationBlockEntity extends SmartBlockEntity {
         dropScheduleTrain = null;
     }
 
-    // TODO - Checkover
-    @ModifyReceiver(method = "dropSchedule", at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/trains/entity/Train;runtime:Lcom/simibubi/create/content/trains/schedule/ScheduleRuntime;"), require = 0)
+    @ModifyReceiver(method = "dropSchedule", at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/trains/entity/Train;runtime:Lcom/simibubi/create/content/trains/schedule/ScheduleRuntime;", opcode = Opcodes.GETFIELD), require = 0)
     private Train returnOverridenTrain(Train instance) {
         Train train = instance != null ? instance : dropScheduleTrain;
         dropScheduleTrain = null;

@@ -31,10 +31,13 @@ import com.railwayteam.railways.util.Utils;
 import com.simibubi.create.content.trains.GlobalRailwayManager;
 import com.simibubi.create.content.trains.RailwaySavedData;
 import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.Carriage.DimensionalCarriageEntity;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.graph.DimensionPalette;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 
 @Mixin(GlobalRailwayManager.class)
 public class MixinGlobalRailwayManager {
@@ -49,6 +52,13 @@ public class MixinGlobalRailwayManager {
             DimensionPalette dimensions = new DimensionPalette();
             for (Carriage carriage : instance.carriages) {
                 carriage.write(dimensions, registries);
+
+                // we must clear the entities to prevent them being written in discarded form
+                for (ResourceKey<Level> dim : carriage.getPresentDimensions()) {
+                    DimensionalCarriageEntity dce = carriage.getDimensionalIfPresent(dim);
+                    if (dce == null) continue;
+                    dce.entity.clear();
+                }
             }
             ((RailwaySavedDataDuck) savedData).railway$getShadowTrains().put(instance.id, instance);
             ((RailwaySavedDataDuck) savedData).railways$getShadowKeys().put(shadowTrain.railways$getShadowKey(), instance.id);

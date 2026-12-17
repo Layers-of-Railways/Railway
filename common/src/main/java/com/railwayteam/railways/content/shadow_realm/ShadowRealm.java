@@ -120,7 +120,7 @@ public class ShadowRealm {
         }
 
         int verifyDistance = AllConfigs.server().trains.maxTrackPlacementLength.get() * 2;
-        if (!sender.position().closerThan(Vec3.atCenterOf(target.pos), verifyDistance)) {
+        if (!sender.canInteractWithBlock(target.pos, verifyDistance)) {
             LOGGER.warn("{}: player too far from clicked pos", messagePrefix);
             return;
         }

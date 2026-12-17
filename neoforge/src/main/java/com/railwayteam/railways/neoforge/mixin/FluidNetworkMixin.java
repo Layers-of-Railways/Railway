@@ -46,7 +46,7 @@ public class FluidNetworkMixin {
 
     @Inject(method = "keepPortableFluidInterfaceEngaged", at = @At("HEAD"))
     private void keepPortableFluidInterfaceEngaged(CallbackInfo ci) {
-        // fixme check whether this should compare source or source.getCapability()... I suspect Create's impl is bugged
+        // todo report Create's impl is bugged
         IFluidHandler handler = source.getCapability();
         if (!(handler instanceof InterfaceFluidHandler || handler instanceof PortableFluidInterfaceBlockEntity.InterfaceFluidHandler))
             return;

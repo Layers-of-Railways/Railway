@@ -47,13 +47,13 @@ public abstract class CustomAnimatedTextureSheetParticle extends TextureSheetPar
     protected float getV0() {
         int frames = (this.sprite.contents().height() * frameWidthFactor()) / (this.sprite.contents().width() * frameHeightFactor());
         int frameNumber = (int) (frames * getAnimationProgress());
-        return this.sprite.getV(16.f * ((float) frameNumber / frames));
+        return this.sprite.getV((float) frameNumber / frames);
     }
 
     @Override
     protected float getV1() {
         int frames = (this.sprite.contents().height() * frameWidthFactor()) / (this.sprite.contents().width() * frameHeightFactor());
         int frameNumber = (int) (frames * getAnimationProgress());
-        return this.sprite.getV(16.f * ((float) frameNumber + 1) / frames);
+        return this.sprite.getV(((float) frameNumber + 1) / frames);
     }
 }

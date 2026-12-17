@@ -52,7 +52,7 @@ import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.EntityUtils;
 import com.railwayteam.railways.util.ItemUtils;
 import com.railwayteam.railways.util.Utils;
-import com.railwayteam.railways.util.packet.CameraMoveC2SPacket;
+import com.railwayteam.railways.util.packet.CameraMoveS2CPacket;
 import com.railwayteam.railways.util.packet.SetCameraViewPacket;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -480,7 +480,7 @@ public class ConductorEntity extends AbstractGolem {
         lastGoodZ = z;
         ServerPlayer player;
         if (isPossessed() && (player = currentlyViewing.get()) != null) {
-            CatnipServices.NETWORK.sendToClient(player, new CameraMoveC2SPacket(this, new PosRot(x, y, z, this.getYRot(), this.getXRot(), this.onGround())));
+            CatnipServices.NETWORK.sendToClient(player, new CameraMoveS2CPacket(this, new PosRot(x, y, z, this.getYRot(), this.getXRot(), this.onGround())));
         }
     }
 
@@ -496,7 +496,15 @@ public class ConductorEntity extends AbstractGolem {
     private boolean hasSentChunks = false;
 
     public void setChunkLoadingDistance(int chunkLoadingDistance) {
-        initialChunkLoadingDistance = chunkLoadingDistance;
+        this.initialChunkLoadingDistance = chunkLoadingDistance;
+    }
+
+    public ChunkTrackingView getCameraChunks() {
+        return ChunkTrackingView.of(chunkPosition(), initialChunkLoadingDistance);
+    }
+
+    public @Nullable ChunkTrackingView getOldCameraChunks() {
+        return oldChunkPos == null ? null : ChunkTrackingView.of(oldChunkPos, initialChunkLoadingDistance);
     }
 
     public boolean hasSentChunks() {
@@ -507,7 +515,7 @@ public class ConductorEntity extends AbstractGolem {
         this.hasSentChunks = hasSentChunks;
     }
 
-    public SectionPos oldSectionPos = null;
+    public ChunkPos oldChunkPos = null;
 
     public static boolean hasRecentlyDismounted(Player player) {
         return RECENTLY_DISMOUNTED_PLAYER_IDS.remove(player.getUUID());
@@ -526,9 +534,8 @@ public class ConductorEntity extends AbstractGolem {
             conductor.stopViewing(player);
         }
         currentlyViewing = new WeakReference<>(player);
-        oldSectionPos = null;
-        SectionPos chunkPos = SectionPos.of(blockPosition());
-        int viewDistance = player.server.getPlayerList().getViewDistance();
+        oldChunkPos = null;
+        int viewDistance = /*Mth.clamp(player.requestedViewDistance(), 2, */player.server.getPlayerList().getViewDistance()/*)*/;
 
         setChunkLoadingDistance(viewDistance);
 
@@ -550,12 +557,14 @@ public class ConductorEntity extends AbstractGolem {
         if (level.isClientSide || player.getCamera() != this)
             return;
 
-        SectionPos sentCenter = oldSectionPos;
+        ChunkPos sentCenter = oldChunkPos;
         SectionPos playerCenter = player.getLastSectionPos();
-        int viewDistance = player.server.getPlayerList().getViewDistance();
+        int viewDistance = initialChunkLoadingDistance != 0
+            ? initialChunkLoadingDistance
+            : player.server.getPlayerList().getViewDistance();
 
         currentlyViewing.clear();
-        oldSectionPos = null;
+        oldChunkPos = null;
         setHasSentChunks(false);
 
         player.camera = player;
@@ -563,12 +572,12 @@ public class ConductorEntity extends AbstractGolem {
         CatnipServices.NETWORK.sendToClient(player, new SetCameraViewPacket(player));
 
         if (sentCenter != null) {
-            for (int x = sentCenter.x() - viewDistance - 1;
-                 x <= sentCenter.x() + viewDistance + 1; x++) {
-                for (int z = sentCenter.z() - viewDistance - 1;
-                     z <= sentCenter.z() + viewDistance + 1; z++) {
+            for (int x = sentCenter.x - viewDistance - 1;
+                 x <= sentCenter.x + viewDistance + 1; x++) {
+                for (int z = sentCenter.z - viewDistance - 1;
+                     z <= sentCenter.z + viewDistance + 1; z++) {
                     boolean cameraLoaded = ChunkTrackingView.isInViewDistance(
-                        sentCenter.x(), sentCenter.z(), viewDistance, x, z);
+                        sentCenter.x, sentCenter.z, viewDistance, x, z);
                     boolean playerLoaded = ChunkTrackingView.isInViewDistance(
                         playerCenter.x(), playerCenter.z(), viewDistance, x, z);
 
@@ -1140,8 +1149,8 @@ public class ConductorEntity extends AbstractGolem {
     @Override
     public void tick() {
         this.resetPosition();
-        SectionPos sectionPos = SectionPos.of(this);
-        if (!sectionPos.equals(oldSectionPos)) {
+        ChunkPos chunkPos = chunkPosition();
+        if (!chunkPos.equals(oldChunkPos)) {
             setHasSentChunks(false);
         }
         if (level.isClientSide) {
@@ -1154,8 +1163,9 @@ public class ConductorEntity extends AbstractGolem {
         if (level instanceof ServerLevel serverLevel) {
             ServerPlayer player = currentlyViewing.get();
             if (player != null && player.isAlive() && player.getCamera() == this) {
-                ChunkPos chunkPos = new ChunkPos(blockPosition());
-                int viewDistance = player.server.getPlayerList().getViewDistance();
+                int viewDistance = initialChunkLoadingDistance != 0
+                    ? initialChunkLoadingDistance
+                    : player.server.getPlayerList().getViewDistance();
                 if (!chunkPos.equals(possessionTicketCenter) || --possessionTicketRefreshTicks <= 0) {
                     possessionTicketCenter = chunkPos;
                     possessionTicketRefreshTicks = 20;

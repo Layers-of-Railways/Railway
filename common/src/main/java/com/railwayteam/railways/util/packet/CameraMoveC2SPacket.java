@@ -90,7 +90,7 @@ public record CameraMoveC2SPacket(int id, ServerboundMovePlayerPacket.PosRot pac
         float g = relativeSet.contains(RelativeMovement.Y_ROT) ? conductor.getYRot() : 0.0f;
         float h = relativeSet.contains(RelativeMovement.X_ROT) ? conductor.getXRot() : 0.0f;
         conductor.absMoveTo(x, y, z, yaw, pitch);
-        CatnipServices.NETWORK.sendToClient(player, new CameraMoveC2SPacket(conductor, new PosRot(x, y, z, yaw, pitch, conductor.onGround())));
+        CatnipServices.NETWORK.sendToClient(player, new CameraMoveS2CPacket(conductor, new PosRot(x, y, z, yaw, pitch, conductor.onGround())));
 //        conductor.connection.send(new ClientboundPlayerPositionPacket(x - d, y - e, z - f, yaw - g, pitch - h, relativeSet, this.awaitingTeleport, dismountVehicle));
     }
 

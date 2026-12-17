@@ -91,7 +91,6 @@ class PaintPitcherCapability implements IFluidHandlerItem {
         if (!CRFluids.PAINT.get().isSame(stack.getFluid()))
             return null;
 
-        // fixme: transition to paint fluid per color
         PalettesColor fluidColor = PaintFluid.getColor(stack).orElse(null);
         if (fluidColor == null)
             return null;

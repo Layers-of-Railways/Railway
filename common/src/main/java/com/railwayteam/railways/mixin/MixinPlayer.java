@@ -41,34 +41,17 @@ public abstract class MixinPlayer extends LivingEntity {
         super(entityType, level);
     }
 
-    // todo is the new WrapMethod sufficient?
-    /*@Inject(method = "getStandingEyeHeight", at = @At("RETURN"), cancellable = true)
-    private void conductorsAreSmaller(Pose pose, EntityDimensions dimensions, CallbackInfoReturnable<Float> cir) {
-        if (ConductorEntity.isPlayerDisguised((Player) (Object) this)) {
-            if (pose == Pose.SLEEPING || pose == Pose.FALL_FLYING || pose == Pose.SPIN_ATTACK || pose == Pose.SWIMMING || pose == Pose.DYING)
-                return;
-            // conductor eye height is 1.5 * 0.76
-            // player eye height is 1.62
-            cir.setReturnValue(cir.getReturnValueF() * (1.5f * 0.76f / 1.62f));
-        }
-    }
-
-    @Inject(method = "getDimensions", at = @At("RETURN"), cancellable = true)
-    private void shrinkConductorPlayer(Pose pose, CallbackInfoReturnable<EntityDimensions> cir) {
-        if (ConductorEntity.isPlayerDisguised((Player) (Object) this)) {
-            if (pose == Pose.SLEEPING || pose == Pose.FALL_FLYING || pose == Pose.SPIN_ATTACK || pose == Pose.SWIMMING || pose == Pose.DYING)
-                return;
-            EntityDimensions dimensions = cir.getReturnValue();
-            cir.setReturnValue(dimensions.scale(1.0f, 1.5f / 1.8f));
-        }
-    }*/
-
     @WrapMethod(method = "getDefaultDimensions")
     private EntityDimensions shrinkConductorPlayer2(Pose pose, Operation<EntityDimensions> original) {
         EntityDimensions dim = original.call(pose);
         if (ConductorEntity.isPlayerDisguised((Player) (Object) this)) {
-            if (!(pose == Pose.SLEEPING || pose == Pose.FALL_FLYING || pose == Pose.SPIN_ATTACK || pose == Pose.SWIMMING || pose == Pose.DYING))
-                dim = dim.scale(1.0f, 1.5f / 1.8f);
+            if (!(pose == Pose.SLEEPING || pose == Pose.FALL_FLYING || pose == Pose.SPIN_ATTACK || pose == Pose.SWIMMING || pose == Pose.DYING)) {
+                // conductor eye height is 1.5 * 0.76
+                // player eye height is 1.62
+                dim = dim
+                    .scale(1.0f, 1.5f / 1.8f)
+                    .withEyeHeight(dim.eyeHeight() * (1.5f * 0.76f / 1.62f));
+            }
         }
         return dim;
     }

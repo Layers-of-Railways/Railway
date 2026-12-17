@@ -49,7 +49,6 @@ import org.objectweb.asm.tree.VarInsnNode;
 public class ContainerLevelAccessASM {
     public static void processNode(ClassNode classNode) {
         for (MethodNode node : classNode.methods) {
-            // todo check this still works - output looks good, practical testing needed
             if (node.name.equals("create") && node.desc.equals("(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/inventory/ContainerLevelAccess;")) {
                 InsnList instructions = node.instructions;
                 InsnList newInstructions = new InsnList();
