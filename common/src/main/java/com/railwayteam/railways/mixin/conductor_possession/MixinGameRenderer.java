@@ -28,6 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.conductor.ClientHandler;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
@@ -47,7 +48,7 @@ public abstract class MixinGameRenderer {
     Minecraft minecraft;
 
     @Shadow
-    abstract void loadEffect(ResourceLocation resourceLocation);
+    protected abstract void loadEffect(ResourceLocation resourceLocation);
 
     @Inject(method = "bobView", at = @At("HEAD"), cancellable = true)
     private void railways$bobView(PoseStack matrixStack, float partialTicks, CallbackInfo ci) {
@@ -67,7 +68,7 @@ public abstract class MixinGameRenderer {
     @Inject(method = "checkEntityPostEffect", at = @At("RETURN"))
     private void railways$checkEntityPostEffect(Entity entity, CallbackInfo ci) {
         if (entity instanceof ConductorEntity && CRConfigs.client().useConductorSpyShader.get()) {
-            loadEffect(ResourceLocation.withDefaultNamespace("shaders/post/scan_pincushion.json"));
+            loadEffect(Railways.asResource("shaders/post/conductor_vision.json"));
         }
     }
 
