@@ -21,9 +21,9 @@ package com.railwayteam.railways.mixin_interfaces;
 import com.simibubi.create.content.trains.entity.Train;
 
 public interface ILimitedGlobalStation extends ILimited {
-    boolean isStationEnabled();
+    boolean railways$isStationEnabled();
 
-    Train getDisablingTrain();
+    Train railways$getDisablingTrain();
 
-    Train orDisablingTrain(Train before, Train except);
+    Train railways$orDisablingTrain(Train before, Train except);
 }

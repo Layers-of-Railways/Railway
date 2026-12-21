@@ -64,7 +64,7 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
         limitEnableCheckbox = Checkbox.builder(Component.translatable("railways.station.train_limit"), font)
             .pos(x + background.getWidth() - 98, y + background.getHeight() - 26)
             .maxWidth(50)
-            .selected(station != null && ((ILimited) station).isLimitEnabled())
+            .selected(station != null && ((ILimited) station).railways$isLimitEnabled())
             .tooltip(Tooltip.create(Component.translatable("railways.station.train_limit.tooltip.1").append(" ").append(Component.translatable("railways.station.train_limit.tooltip.2"))))
             .onValueChange(($, value) -> CatnipServices.NETWORK.sendToServer(new StationEditLimitPacket(blockEntity.getBlockPos(), value)))
             .build();

@@ -19,7 +19,7 @@
 package com.railwayteam.railways.mixin_interfaces;
 
 public interface ILimited {
-    void setLimitEnabled(boolean limitEnabled);
+    void railways$setLimitEnabled(boolean limitEnabled);
 
-    boolean isLimitEnabled();
+    boolean railways$isLimitEnabled();
 }

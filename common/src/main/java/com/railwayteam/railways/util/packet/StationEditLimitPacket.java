@@ -51,7 +51,7 @@ public class StationEditLimitPacket extends BlockEntityConfigurationPacket<Stati
         GlobalStation station = be.getStation();
         TrackGraphLocation graphLocation = be.edgePoint.determineGraphLocation();
         if (station != null && graphLocation != null) {
-            ((ILimited) station).setLimitEnabled(limitEnabled);
+            ((ILimited) station).railways$setLimitEnabled(limitEnabled);
             Create.RAILWAYS.sync.pointAdded(graphLocation.graph, station);
             Create.RAILWAYS.markTracksDirty();
         }

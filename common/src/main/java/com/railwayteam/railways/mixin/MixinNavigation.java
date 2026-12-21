@@ -42,6 +42,8 @@ import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -51,6 +53,7 @@ import com.railwayteam.railways.content.buffer.TrackBuffer;
 import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
 import com.railwayteam.railways.content.switches.TrackSwitch;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock.SwitchState;
+import com.railwayteam.railways.mixin.AccessorTrain.AccessorPenalties;
 import com.railwayteam.railways.mixin_interfaces.IBufferBlockCheckableNavigation;
 import com.railwayteam.railways.mixin_interfaces.IBufferBlockedTrain;
 import com.railwayteam.railways.mixin_interfaces.IGenerallySearchableNavigation;
@@ -141,7 +144,21 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
 
     @WrapOperation(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/station/GlobalStation;getPresentTrain()Lcom/simibubi/create/content/trains/entity/Train;"))
     private Train replacePresentTrain(GlobalStation instance, Operation<Train> original) {
-        return ((ILimitedGlobalStation) instance).orDisablingTrain(original.call(instance), train);
+        return ((ILimitedGlobalStation) instance).railways$orDisablingTrain(original.call(instance), train);
+    }
+
+    // for every two blocks an approaching train is away from its reserved station, reduce the penalty by one point
+    @Definition(id = "varPenalty", local = @Local(type = int.class, name = {"initialPenalty", "newPenalty"}))
+    @Expression("varPenalty + 300")
+    @ModifyExpressionValue(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
+    private int lerpLimitPenalty(int original, @Local(name = "presentTrain") Train presentTrain) {
+        if (presentTrain.currentStation != null)
+            return original;
+
+        final int lerpMax = AccessorPenalties.railways$getStationWithTrain() - AccessorPenalties.railways$getStation();
+        int refund = Math.min((int) (presentTrain.navigation.distanceToDestination / 2), lerpMax);
+
+        return original - refund;
     }
 
     @ModifyExpressionValue(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V",

@@ -6,6 +6,7 @@ Additions
 
 Changes
 - port to 1.21.1
+- limited stations apply less of a navigation penalty when the approach train is farther away (1 point per 2 blocks)
 ------------------------------------------------------
 Steam 'n' Rails 1.7.4
 ------------------------------------------------------
