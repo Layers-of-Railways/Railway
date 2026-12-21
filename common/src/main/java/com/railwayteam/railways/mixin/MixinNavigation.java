@@ -23,6 +23,7 @@ import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.PriorityQueue;
@@ -49,6 +50,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.railwayteam.railways.content.buffer.TrackBuffer;
 import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
 import com.railwayteam.railways.content.switches.TrackSwitch;
@@ -66,8 +68,10 @@ import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.Navigation;
+import com.simibubi.create.content.trains.entity.Navigation.StationTest;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
+import com.simibubi.create.content.trains.entity.TravellingPoint.ITrackSelector;
 import com.simibubi.create.content.trains.graph.EdgeData;
 import com.simibubi.create.content.trains.graph.TrackEdge;
 import com.simibubi.create.content.trains.graph.TrackGraph;
@@ -100,7 +104,7 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
     private TravellingPoint signalScout;
 
     @Shadow
-    public abstract TravellingPoint.ITrackSelector controlSignalScout();
+    public abstract ITrackSelector controlSignalScout();
 
     @Override
     public boolean railways$isWaypointMode() {
@@ -148,8 +152,9 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
     }
 
     // for every two blocks an approaching train is away from its reserved station, reduce the penalty by one point
-    @Definition(id = "varPenalty", local = @Local(type = int.class, name = {"initialPenalty", "newPenalty"}))
-    @Expression("varPenalty + 300")
+    @Definition(id = "initialPenalty", local = @Local(type = int.class, name = "initialPenalty"))
+    @Definition(id = "newPenalty", local = @Local(type = int.class, name = "newPenalty"))
+    @Expression({"initialPenalty + @(300)", "newPenalty + @(300)"})
     @ModifyExpressionValue(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
     private int lerpLimitPenalty(int original, @Local(name = "presentTrain") Train presentTrain) {
         if (presentTrain.currentStation != null)
@@ -161,9 +166,30 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
         return original - refund;
     }
 
+    // penalize stations that share a signal block with an occupied station, if they have been configured to do so
+    @WrapOperation(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;test(DDLjava/util/Map;Lnet/createmod/catnip/data/Pair;Lcom/simibubi/create/content/trains/station/GlobalStation;)Z", ordinal = 2))
+    private boolean addSignalBlockCost(
+        StationTest instance,
+        double distance,
+        double cost,
+        Map<TrackEdge, Pair<Boolean, Couple<TrackNode>>> reachedVia,
+        Pair<Couple<TrackNode>, TrackEdge> current,
+        GlobalStation station,
+        Operation<Boolean> original,
+        @Local(name = "newPenalty") LocalIntRef newPenalty
+        ) {
+        if (!original.call(instance, distance, cost, reachedVia, current, station))
+            return false;
+
+        if (((ILimitedGlobalStation) station).railways$getSignalBlockDisablingTrain(train) != null)
+            newPenalty.set(newPenalty.get() + AccessorPenalties.railways$getStationWithTrain());
+
+        return true;
+    }
+
     @ModifyExpressionValue(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V",
         at = @At(value = "INVOKE", target = "Ljava/util/Set;contains(Ljava/lang/Object;)Z"))
-    private boolean isNavigationIncompatible(boolean original, @Local Map.Entry<TrackNode, TrackEdge> target) {
+    private boolean isNavigationIncompatible(boolean original, @Local Entry<TrackNode, TrackEdge> target) {
         if (target.getValue().getTrackMaterial().trackType == CRTrackType.UNIVERSAL)
             return true;
         return original;
@@ -265,7 +291,7 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
         double distanceToNode2 = forward ? initialEdge.getLength() - startingPoint.position : startingPoint.position;
 
         frontier.add(new FrontierEntry(distanceToNode2, 0, initialNode1, initialNode2, initialEdge));
-        int signalWeight = Mth.clamp(ticksWaitingForSignal * 2, AccessorTrain.AccessorPenalties.railways$getRedSignal(), 200);
+        int signalWeight = Mth.clamp(ticksWaitingForSignal * 2, AccessorPenalties.railways$getRedSignal(), 200);
 
         Search:
         while (!frontier.isEmpty()) {
@@ -297,7 +323,7 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
                         continue Search;
                     if (point instanceof SignalBoundary signal) {
                         if (signal.isForcedRed(node2)) {
-                            penalty += AccessorTrain.AccessorPenalties.railways$getRedstoneRedSignal();
+                            penalty += AccessorPenalties.railways$getRedstoneRedSignal();
                             continue;
                         }
                         UUID group = signal.getGroup(node2);
@@ -315,12 +341,12 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
                         Train presentTrain = station.getPresentTrain();
                         boolean isOwnStation = presentTrain == train;
                         if (presentTrain != null && !isOwnStation)
-                            penalty += AccessorTrain.AccessorPenalties.railways$getStationWithTrain();
+                            penalty += AccessorPenalties.railways$getStationWithTrain();
                         if (station.canApproachFrom(node2) && pointTest.test(distance, distance + penalty, reachedVia,
                             Pair.of(Couple.create(node1, node2), edge), station))
                             return;
                         if (!isOwnStation)
-                            penalty += AccessorTrain.AccessorPenalties.railways$getStation();
+                            penalty += AccessorPenalties.railways$getStation();
                     }
                     if (pointTest.test(distance, distance + penalty, reachedVia,
                         Pair.of(Couple.create(node1, node2), edge), point))
@@ -331,9 +357,9 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
             if (costRelevant && distance + penalty > maxCost)
                 continue;
 
-            List<Map.Entry<TrackNode, TrackEdge>> validTargets = new ArrayList<>();
+            List<Entry<TrackNode, TrackEdge>> validTargets = new ArrayList<>();
             Map<TrackNode, TrackEdge> connectionsFrom = graph.getConnectionsFrom(node2);
-            for (Map.Entry<TrackNode, TrackEdge> connection : connectionsFrom.entrySet()) {
+            for (Entry<TrackNode, TrackEdge> connection : connectionsFrom.entrySet()) {
                 TrackNode newNode = connection.getKey();
                 if (newNode == node1)
                     continue;
@@ -344,7 +370,7 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
             if (validTargets.isEmpty())
                 continue;
 
-            for (Map.Entry<TrackNode, TrackEdge> target : validTargets) {
+            for (Entry<TrackNode, TrackEdge> target : validTargets) {
                 if (!(skipValidCheck || validTypes.contains(target.getValue().getTrackMaterial().trackType) || target.getValue().getTrackMaterial().trackType == CRTrackType.UNIVERSAL))
                     continue;
                 TrackNode newNode = target.getKey();
@@ -403,12 +429,12 @@ public abstract class MixinNavigation implements IWaypointableNavigation, IGener
     }
 
     @Inject(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V", at = @At("HEAD"))
-    private void recordSearch(double maxDistance, double maxCost, boolean forward, ArrayList<GlobalStation> destinations, Navigation.StationTest stationTest, CallbackInfo ci) {
+    private void recordSearch(double maxDistance, double maxCost, boolean forward, ArrayList<GlobalStation> destinations, StationTest stationTest, CallbackInfo ci) {
         MixinVariables.navigationCallDepth += 1;
     }
 
     @Inject(method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V", at = @At("RETURN"))
-    private void recordSearchReturn(double maxDistance, double maxCost, boolean forward, ArrayList<GlobalStation> destinations, Navigation.StationTest stationTest, CallbackInfo ci) {
+    private void recordSearchReturn(double maxDistance, double maxCost, boolean forward, ArrayList<GlobalStation> destinations, StationTest stationTest, CallbackInfo ci) {
         if (MixinVariables.navigationCallDepth > 0)
             MixinVariables.navigationCallDepth -= 1;
     }

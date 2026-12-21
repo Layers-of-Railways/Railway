@@ -100,7 +100,7 @@ public enum CRPackets implements PacketTypeProvider {
     }
 
     public static void register() {
-        CatnipPacketRegistry packetRegistry = new CatnipPacketRegistry(Railways.MOD_ID, 14); // increment version on changes
+        CatnipPacketRegistry packetRegistry = new CatnipPacketRegistry(Railways.MOD_ID, 15); // increment version on changes
         for (CRPackets packet : CRPackets.values()) {
             packetRegistry.registerPacket(packet.type);
         }

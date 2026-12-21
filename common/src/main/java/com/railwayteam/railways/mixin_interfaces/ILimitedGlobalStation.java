@@ -18,6 +18,9 @@
 
 package com.railwayteam.railways.mixin_interfaces;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.simibubi.create.content.trains.entity.Train;
 
 public interface ILimitedGlobalStation extends ILimited {
@@ -25,5 +28,12 @@ public interface ILimitedGlobalStation extends ILimited {
 
     Train railways$getDisablingTrain();
 
-    Train railways$orDisablingTrain(Train before, Train except);
+    Train railways$orDisablingTrain(@Nullable Train before, @NotNull Train except);
+
+    /**
+     * Get a parked train in the same signal block as this station
+     * @param except the train trying to navigate to/through here
+     * @return the parked train
+     */
+    @Nullable Train railways$getSignalBlockDisablingTrain(@NotNull Train except);
 }

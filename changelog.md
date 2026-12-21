@@ -3,6 +3,7 @@ Steam 'n' Rails 1.8.0 alpha
 ------------------------------------------------------
 Additions
 - double semaphores on andesite signals show distant state
+- new station navigation limit mode: reserve when signal section occupied
 
 Changes
 - port to 1.21.1

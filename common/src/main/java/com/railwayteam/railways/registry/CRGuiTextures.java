@@ -47,6 +47,8 @@ public enum CRGuiTextures implements ScreenElement {
     BOGEY_MENU("bogeymenu", 279, 184),
     BOGEY_MENU_SCROLL_BAR("bogeymenu", 280, 0, 8, 15),
     BOGEY_MENU_SCROLL_BAR_DISABLED("bogeymenu", 288, 0, 8, 15),
+
+    STATION_LIMIT_OVERLAY("widgets", 0, 64, 68, 18)
     ;
 
     public static final int FONT_COLOR = 0x575F7A;

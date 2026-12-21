@@ -18,6 +18,7 @@
 
 package com.railwayteam.railways.util.packet;
 
+import com.railwayteam.railways.content.schedule.StationLimit;
 import com.railwayteam.railways.mixin_interfaces.ILimited;
 import com.railwayteam.railways.registry.CRPackets;
 import com.simibubi.create.Create;
@@ -28,30 +29,29 @@ import com.simibubi.create.foundation.networking.BlockEntityConfigurationPacket;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 
 public class StationEditLimitPacket extends BlockEntityConfigurationPacket<StationBlockEntity> {
     public static final StreamCodec<ByteBuf, StationEditLimitPacket> STREAM_CODEC = StreamCodec.composite(
         BlockPos.STREAM_CODEC, packet -> packet.pos,
-        ByteBufCodecs.BOOL, packet -> packet.limitEnabled,
+        StationLimit.STREAM_CODEC, packet -> packet.limit,
         StationEditLimitPacket::new
     );
 
-    private final boolean limitEnabled;
+    private final StationLimit limit;
 
-    public StationEditLimitPacket(BlockPos pos, boolean limitEnabled) {
+    public StationEditLimitPacket(BlockPos pos, StationLimit limit) {
         super(pos);
-        this.limitEnabled = limitEnabled;
+        this.limit = limit;
     }
 
     @Override
     protected void applySettings(ServerPlayer player, StationBlockEntity be) {
         GlobalStation station = be.getStation();
         TrackGraphLocation graphLocation = be.edgePoint.determineGraphLocation();
-        if (station != null && graphLocation != null) {
-            ((ILimited) station).railways$setLimitEnabled(limitEnabled);
+        if (station instanceof ILimited limited && graphLocation != null && limit != limited.railways$getStationLimit()) {
+            limited.railways$setStationLimit(limit);
             Create.RAILWAYS.sync.pointAdded(graphLocation.graph, station);
             Create.RAILWAYS.markTracksDirty();
         }

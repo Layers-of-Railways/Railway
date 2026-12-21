@@ -18,8 +18,10 @@
 
 package com.railwayteam.railways.mixin_interfaces;
 
-public interface ILimited {
-    void railways$setLimitEnabled(boolean limitEnabled);
+import com.railwayteam.railways.content.schedule.StationLimit;
 
-    boolean railways$isLimitEnabled();
+public interface ILimited {
+    void railways$setStationLimit(StationLimit limit);
+
+    StationLimit railways$getStationLimit();
 }

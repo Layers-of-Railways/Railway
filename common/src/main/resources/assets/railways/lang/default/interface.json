@@ -39,9 +39,14 @@
   "railways.tooltip.coupler.error.carriage_alignment": "Carriage(s) not aligned properly. Hint: The center of the bogey should be aligned over the coupler track point.",
   "railways.tooltip.coupler.error.carriage_orientation": "Carriages must be facing the same direction. Hint: Use a wrench to reorient the carriages.",
 
-  "railways.station.train_limit": "Limit",
-  "railways.station.train_limit.tooltip.1": "Reserve station before approaching train has arrived",
-  "railways.station.train_limit.tooltip.2": "to more evenly space trains in a multi-platform station",
+  "railways.station.train_limit": "Navigation Limit",
+  "railways.station.train_limit.hint": "Improve spacing in a multi-platform station",
+  "railways.station.train_limit.normal.short": "Normal",
+  "railways.station.train_limit.limit.short": "Approach",
+  "railways.station.train_limit.signal.short": "Signal",
+  "railways.station.train_limit.normal": "Reserve for parked train",
+  "railways.station.train_limit.limit": "Reserve for approaching train",
+  "railways.station.train_limit.signal": "Reserve when signal section occupied",
 
   "railways.tooltip.switch.header": "Switch Information",
   "railways.tooltip.switch.state": "Switch State:",
@@ -108,7 +113,7 @@
   "item.railways.paint_pitcher.paint_level": "Paint level: %s / %s",
 
   "railways.bogeys.styles.handcar": "Handcar",
-  
+
   "railways.bogeys.styles.invisible": "Invisible",
   "railways.bogeys.styles.invisible_monobogey": "Invisible Monobogey",
   "railways.bogeys.styles.monobogey": "Monobogey",
