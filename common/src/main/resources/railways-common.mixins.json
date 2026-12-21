@@ -113,7 +113,9 @@
     "conductor_possession.MixinEntity",
     "conductor_possession.PlayerListMixin",
     "conductor_possession.ServerPlayerMixin",
-    "conductor_possession.TrackedEntityMixin"
+    "conductor_possession.TrackedEntityMixin",
+    "distant_signals.MixinSignalBlockEntity",
+    "distant_signals.MixinSignalBoundary"
   ],
   "client": [
     "AccessorClientChunkCache_Storage",

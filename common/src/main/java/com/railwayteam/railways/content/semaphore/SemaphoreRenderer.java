@@ -53,8 +53,6 @@ public class SemaphoreRenderer extends SafeBlockEntityRenderer<SemaphoreBlockEnt
             .rotateYDegrees(yRot)
             .uncenter();
 
-        boolean yellow = te.isDistantSignal;
-
         float pos = te.armPosition.getValue(partialTicks);
 
         float target = te.armPosition.getChaseTarget();
@@ -81,16 +79,7 @@ public class SemaphoreRenderer extends SafeBlockEntityRenderer<SemaphoreBlockEnt
         boolean bottom = pos > 0.8;
         boolean flipped = blockState.getValue(SemaphoreBlock.FLIPPED);
         boolean upside_down = blockState.getValue(SemaphoreBlock.UPSIDE_DOWN);
-        PartialModel arm;
-        if (upside_down) {
-            arm = flipped ?
-                yellow ? CRBlockPartials.SEMAPHORE_ARM_YELLOW_FLIPPED_UPSIDE_DOWN : CRBlockPartials.SEMAPHORE_ARM_RED_FLIPPED_UPSIDE_DOWN :
-                yellow ? CRBlockPartials.SEMAPHORE_ARM_YELLOW_UPSIDE_DOWN : CRBlockPartials.SEMAPHORE_ARM_RED_UPSIDE_DOWN;
-        } else {
-            arm = flipped ?
-                yellow ? CRBlockPartials.SEMAPHORE_ARM_YELLOW_FLIPPED : CRBlockPartials.SEMAPHORE_ARM_RED_FLIPPED :
-                yellow ? CRBlockPartials.SEMAPHORE_ARM_YELLOW : CRBlockPartials.SEMAPHORE_ARM_RED;
-        }
+        PartialModel arm = te.type.getArms().get(flipped, upside_down);
         CachedBuffers.partial(arm, blockState)
             .light(light)
             .rotateCentered(angle * (upside_down ? -1 : 1), Direction.EAST)
@@ -125,7 +114,7 @@ public class SemaphoreRenderer extends SafeBlockEntityRenderer<SemaphoreBlockEnt
 
             CachedBuffers
                 .partial(
-                    bottom ? AllPartialModels.SIGNAL_WHITE_GLOW : yellow ? AllPartialModels.SIGNAL_YELLOW_GLOW : AllPartialModels.SIGNAL_RED_GLOW,
+                    bottom ? AllPartialModels.SIGNAL_WHITE_GLOW : te.type.getArms().glow(),
                     blockState)
                 .light(0xF000F0)
                 .disableDiffuse()
@@ -133,8 +122,7 @@ public class SemaphoreRenderer extends SafeBlockEntityRenderer<SemaphoreBlockEnt
                 .renderInto(ms, buffer.getBuffer(RenderTypes.additive()));
 
             CachedBuffers
-                .partial(bottom ? CRBlockPartials.SEMAPHORE_LAMP_WHITE : yellow ? CRBlockPartials.SEMAPHORE_LAMP_YELLOW : CRBlockPartials.SEMAPHORE_LAMP_RED
-                    , blockState)
+                .partial(bottom ? CRBlockPartials.SEMAPHORE_LAMP_WHITE : te.type.getArms().lamp(), blockState)
                 .light(0xF000F0)
                 .disableDiffuse()
                 .scale(1 + 1 / 16f)

@@ -38,6 +38,7 @@ import com.simibubi.create.content.trains.signal.SignalBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
+import net.createmod.catnip.nbt.NBTHelper;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.ParrotElement;
@@ -368,7 +369,7 @@ public class TrainScenes {
             .pointAt(util.vector().blockSurface(semaphore2b, Direction.WEST))
             .attachKeyFrame()
             .placeNearTarget()
-            .text("When 2 semaphores are placed on a non-brass signal, they both close simultaneously");
+            .text("When 2 semaphores are placed on a non-brass signal, the top semaphore shows the state of the signal below the pole...");
         scene.idle(80);
 
         trainElement = scene.world().showIndependentSection(train1, null);
@@ -381,6 +382,39 @@ public class TrainScenes {
 
         scene.idle(15);
         scene.world().changeSignalState(signal2, SignalBlockEntity.SignalState.RED);
+        scene.idle(10);
+
+        scene.overlay().showText(80)
+            .pointAt(util.vector().blockSurface(semaphore2a, Direction.WEST))
+            .attachKeyFrame()
+            .placeNearTarget()
+            .text("...and the bottom semaphore will close if any of the available paths are blocked");
+        scene.idle(40);
+
+        scene.world().moveSection(trainElement3, util.vector().of(-5, 0, 5), 20);
+        scene.world().animateBogey(util.grid().at(13, 2, 4), -5f, 20);
+        scene.special().moveParrot(birb3, util.vector().of(-5, 0, 5), 20);
+
+        scene.idle(5);
+        scene.world().hideIndependentSection(trainElement3, Direction.UP);
+        scene.special().hideElement(birb3, Direction.UP);
+
+        scene.idle(5);
+
+        scene.world().changeSignalState(signal3, SignalBlockEntity.SignalState.GREEN);
+        scene.world().modifyBlockEntityNBT(util.select().position(signal2), SignalBlockEntity.class,
+            c -> NBTHelper.writeEnum(c, "DistantState", SignalBlockEntity.SignalState.GREEN));
+        scene.idle(30);
+
+        scene.world().moveSection(trainElement, util.vector().of(-5, 0, 5), 20);
+        scene.world().animateBogey(util.grid().at(13, 2, 7), -5f, 20);
+        scene.special().moveParrot(birb1, util.vector().of(-5, 0, 5), 20);
+
+        scene.idle(10);
+        scene.world().changeSignalState(signal3, SignalBlockEntity.SignalState.RED);
+        scene.world().changeSignalState(signal2, SignalBlockEntity.SignalState.GREEN);
+        scene.world().modifyBlockEntityNBT(util.select().position(signal2), SignalBlockEntity.class,
+            c -> NBTHelper.writeEnum(c, "DistantState", SignalBlockEntity.SignalState.RED));
         scene.idle(10);
     }
 

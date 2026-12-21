@@ -34,7 +34,9 @@ import javax.annotation.Nullable;
 import org.jetbrains.annotations.NotNull;
 
 import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.content.semaphore.SemaphoreArmSet;
 import com.railwayteam.railways.registry.CRPalettes.PalettesColorList;
+import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.track.TrackMaterial.TrackType;
 import com.simibubi.create.content.trains.track.TrackShape;
@@ -89,15 +91,36 @@ public class CRBlockPartials {
     public static final PartialModel
         SEMAPHORE_ARM_RED = block("semaphore/red_arm"),
         SEMAPHORE_ARM_YELLOW = block("semaphore/yellow_arm"),
+        SEMAPHORE_ARM_WHITE = block("semaphore/white_arm"),
         SEMAPHORE_ARM_RED_FLIPPED = block("semaphore/red_arm_flipped"),
         SEMAPHORE_ARM_YELLOW_FLIPPED = block("semaphore/yellow_arm_flipped"),
+        SEMAPHORE_ARM_WHITE_FLIPPED = block("semaphore/white_arm_flipped"),
         SEMAPHORE_ARM_RED_UPSIDE_DOWN = block("semaphore/red_arm_down"),
         SEMAPHORE_ARM_YELLOW_UPSIDE_DOWN = block("semaphore/yellow_arm_down"),
+        SEMAPHORE_ARM_WHITE_UPSIDE_DOWN = block("semaphore/white_arm_down"),
         SEMAPHORE_ARM_RED_FLIPPED_UPSIDE_DOWN = block("semaphore/red_arm_flipped_down"),
         SEMAPHORE_ARM_YELLOW_FLIPPED_UPSIDE_DOWN = block("semaphore/yellow_arm_flipped_down"),
+        SEMAPHORE_ARM_WHITE_FLIPPED_UPSIDE_DOWN = block("semaphore/white_arm_flipped_down"),
         SEMAPHORE_LAMP_RED = block("semaphore/red_lamp"),
         SEMAPHORE_LAMP_YELLOW = block("semaphore/yellow_lamp"),
         SEMAPHORE_LAMP_WHITE = block("semaphore/white_lamp");
+
+    public static final SemaphoreArmSet
+        SEMAPHORE_ARMS_RED = new SemaphoreArmSet(
+            SEMAPHORE_ARM_RED, SEMAPHORE_ARM_RED_FLIPPED,
+            SEMAPHORE_ARM_RED_UPSIDE_DOWN, SEMAPHORE_ARM_RED_FLIPPED_UPSIDE_DOWN,
+            SEMAPHORE_LAMP_RED, AllPartialModels.SIGNAL_RED_GLOW
+        ),
+        SEMAPHORE_ARMS_YELLOW = new SemaphoreArmSet(
+            SEMAPHORE_ARM_YELLOW, SEMAPHORE_ARM_YELLOW_FLIPPED,
+            SEMAPHORE_ARM_YELLOW_UPSIDE_DOWN, SEMAPHORE_ARM_YELLOW_FLIPPED_UPSIDE_DOWN,
+            SEMAPHORE_LAMP_YELLOW, AllPartialModels.SIGNAL_YELLOW_GLOW
+        ),
+        SEMAPHORE_ARMS_WHITE = new SemaphoreArmSet(
+            SEMAPHORE_ARM_WHITE, SEMAPHORE_ARM_WHITE_FLIPPED,
+            SEMAPHORE_ARM_WHITE_UPSIDE_DOWN, SEMAPHORE_ARM_WHITE_FLIPPED_UPSIDE_DOWN,
+            SEMAPHORE_LAMP_YELLOW, AllPartialModels.SIGNAL_YELLOW_GLOW
+        );
 
     public record ModelTransform(double x, double y, double z, float rx, float ry, float rz) {
         public static final ModelTransform ZERO = new ModelTransform(0, 0, 0, 0, 0, 0);
