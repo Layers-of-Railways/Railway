@@ -40,6 +40,7 @@ public class AugmentedSkinProvider implements Supplier<PlayerSkin> {
 
     private final UUID playerId;
     private final Supplier<PlayerSkin> inner;
+    private @Nullable PlayerSkin innerCached = null;
     private @Nullable PlayerSkin cached = null;
     private boolean hadCape = false;
 
@@ -51,9 +52,9 @@ public class AugmentedSkinProvider implements Supplier<PlayerSkin> {
     @Override
     public PlayerSkin get() {
         boolean hasCape = DevCapeUtils.INSTANCE.useDevCape(playerId);
-        if (cached == null || hadCape != hasCape) {
-            PlayerSkin skin = inner.get();
-
+        PlayerSkin innerSkin = inner.get();
+        PlayerSkin skin = innerSkin;
+        if (cached == null || hadCape != hasCape || innerCached != skin) {
             boolean devEnv = Utils.isDevEnv();
             if (hasCape || devEnv) {
                 skin = new PlayerSkin(
@@ -68,6 +69,7 @@ public class AugmentedSkinProvider implements Supplier<PlayerSkin> {
 
             hadCape = hasCape;
             cached = skin;
+            innerCached = innerSkin;
         }
         return cached;
     }
