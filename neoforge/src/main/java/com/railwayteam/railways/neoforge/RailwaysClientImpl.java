@@ -59,7 +59,7 @@ import net.neoforged.neoforgespi.language.IModFileInfo;
 import net.neoforged.neoforgespi.locating.IModFile;
 
 @Mod(value = Railways.MOD_ID, dist = Dist.CLIENT)
-@EventBusSubscriber
+@EventBusSubscriber(Dist.CLIENT)
 public class RailwaysClientImpl {
     public RailwaysClientImpl() {
         RailwaysClient.init();
