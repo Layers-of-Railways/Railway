@@ -29,6 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.railwayteam.railways.content.schedule.StationLimit;
 import com.railwayteam.railways.mixin_interfaces.ILimited;
+import com.railwayteam.railways.api.mixincompat.ILimitedStationScreen;
 import com.railwayteam.railways.registry.CRGuiTextures;
 import com.railwayteam.railways.util.CRLang;
 import com.railwayteam.railways.util.packet.StationEditLimitPacket;
@@ -51,14 +52,21 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 @Mixin(value = StationScreen.class, remap = false)
-public abstract class MixinStationScreen extends AbstractStationScreen {
+public abstract class MixinStationScreen extends AbstractStationScreen implements ILimitedStationScreen {
     @Shadow
     private EditBox trainNameBox;
     @Unique
     private StationLimit railways$limitMode;
-    //private Checkbox limitEnableCheckbox;
-    private List<ResourceLocation> iconTypes;
-    private ScrollInput iconTypeScroll;
+    @Unique
+    private Label railways$limitLabel;
+    @Unique
+    private ScrollInput railways$limitInput;
+    @Unique
+    private boolean railways$shouldShowLimit = true;
+    @Unique
+    private List<ResourceLocation> railways$iconTypes;
+    @Unique
+    private ScrollInput railways$iconTypeScroll;
 
     private MixinStationScreen(StationBlockEntity te, GlobalStation station) {
         super(te, station);
@@ -71,36 +79,53 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
 
         int limitX = x + 103;
         int limitY = y + 102;
-        Label limitLabel = new Label(limitX + 2, limitY + 6, Component.empty()).withShadow();
-        ScrollInput limitInput = new SelectionScrollInput(limitX, limitY, 53, 16)
+        railways$limitLabel = new Label(limitX + 2, limitY + 6, Component.empty()).withShadow();
+        railways$limitInput = new SelectionScrollInput(limitX, limitY, 53, 16)
             .forOptions(CRLang.translatedOptions("station.train_limit", StationLimit.valuesAsString()))
             .titled(Component.translatable("railways.station.train_limit"))
             .addHint(Component.translatable("railways.station.train_limit.hint"))
             .calling(s -> {
                 StationLimit mode = StationLimit.values()[s];
-                limitLabel.text = Component.translatable("railways.station.train_limit." + mode.getSerializedName() + ".short");
+                railways$limitLabel.text = Component.translatable("railways.station.train_limit." + mode.getSerializedName() + ".short");
                 railways$limitMode = mode;
             })
             .setState((station instanceof ILimited limited ? limited.railways$getStationLimit() : StationLimit.NORMAL).ordinal());
-        limitInput.onChanged();
-        addRenderableWidget(limitLabel);
-        addRenderableWidget(limitInput);
+        railways$limitInput.onChanged();
+        railways$limitInput.active = railways$limitLabel.active = railways$shouldShowLimit;
+        if (railways$shouldShowLimit) {
+            addRenderableWidget(railways$limitLabel);
+            addRenderableWidget(railways$limitInput);
+        }
 
-        iconTypes = TrainIconType.REGISTRY.keySet()
+        railways$iconTypes = TrainIconType.REGISTRY.keySet()
             .stream()
             .toList();
-        iconTypeScroll = new ScrollInput(x + 4, y + 17, 184, 14).titled(CreateLang.translateDirect("station.icon_type"));
-        iconTypeScroll.withRange(0, iconTypes.size());
-        iconTypeScroll.withStepFunction(ctx -> -iconTypeScroll.standardStep()
+        railways$iconTypeScroll = new ScrollInput(x + 4, y + 17, 162, 14).titled(CreateLang.translateDirect("station.icon_type"));
+        railways$iconTypeScroll.withRange(0, railways$iconTypes.size());
+        railways$iconTypeScroll.withStepFunction(ctx -> -railways$iconTypeScroll.standardStep()
             .apply(ctx));
-        iconTypeScroll.calling(s -> {
+        railways$iconTypeScroll.calling(s -> {
             Train train = displayedTrain.get();
             if (train != null) {
-                train.icon = TrainIconType.byId(iconTypes.get(s));
+                train.icon = TrainIconType.byId(railways$iconTypes.get(s));
                 CatnipServices.NETWORK.sendToServer(new TrainEditPacket.Serverbound(train.id, trainNameBox.getValue(), train.icon.getId(), train.mapColorIndex));
             }
         });
-        iconTypeScroll.active = false;
+        railways$iconTypeScroll.active = false;
+    }
+
+    @Override
+    public void railways$setLimitControlsVisible(boolean visible) {
+        railways$shouldShowLimit = visible;
+        if (railways$limitInput.active && !visible) {
+            railways$limitInput.active = railways$limitLabel.active = false;
+            removeWidget(railways$limitInput);
+            removeWidget(railways$limitLabel);
+        } else if (!railways$limitInput.active && visible) {
+            railways$limitInput.active = railways$limitLabel.active = true;
+            addRenderableWidget(railways$limitInput);
+            addRenderableWidget(railways$limitLabel);
+        }
     }
 
     @Inject(method = "tickTrainDisplay", at = @At("HEAD"))
@@ -108,17 +133,17 @@ public abstract class MixinStationScreen extends AbstractStationScreen {
         Train train = displayedTrain.get();
 
         if (train == null) {
-            if (iconTypeScroll.active) {
-                iconTypeScroll.active = false;
-                removeWidget(iconTypeScroll);
+            if (railways$iconTypeScroll.active) {
+                railways$iconTypeScroll.active = false;
+                removeWidget(railways$iconTypeScroll);
             }
 
             Train imminentTrain = getImminent();
 
             if (imminentTrain != null) {
-                iconTypeScroll.active = true;
-                iconTypeScroll.setState(iconTypes.indexOf(imminentTrain.icon.getId()));
-                addRenderableWidget(iconTypeScroll);
+                railways$iconTypeScroll.active = true;
+                railways$iconTypeScroll.setState(railways$iconTypes.indexOf(imminentTrain.icon.getId()));
+                addRenderableWidget(railways$iconTypeScroll);
             }
         }
     }
