@@ -37,7 +37,7 @@ side = "BOTH"
 modId = "create"
 type = "required"
 versionRange = "[${create_neoforge_version},${create_neoforge_upper_bounds})"
-ordering = "NONE"
+ordering = "AFTER" # we must load after to avoid registrate races
 side = "BOTH"
 
 [[dependencies.railways]]
