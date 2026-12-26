@@ -1,4 +1,11 @@
 ------------------------------------------------------
+Steam 'n' Rails 1.8.2
+------------------------------------------------------
+Fixes
+- remove outdated malilib mixin #781
+- fix recipe mixin to avoid crashing on duplicated recipes (i.e. the same recipe assigned to multiple ids)
+- fix recipe mixin to avoid crashing on unknown recipes #782
+------------------------------------------------------
 Steam 'n' Rails 1.8.1
 ------------------------------------------------------
 Fixes
