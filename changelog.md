@@ -3,6 +3,7 @@ Steam 'n' Rails 1.8.1
 ------------------------------------------------------
 Fixes
 - fix PlayerList mixin conflict with Sable
+- ensure sublevels are loaded for possessed conductors
 ------------------------------------------------------
 Steam 'n' Rails 1.8.0
 ------------------------------------------------------

@@ -106,6 +106,7 @@
     "MixinTravellingPoint",
     "MixinWalkNodeEvaluator",
     "NbtUtilsMixin",
+    "compat.sable.MixinSubLevelTrackingSystem",
     "compat.voicechat.EntityAudioChannelImplMixin",
     "compat.voicechat.ServerMixin",
     "compat.voicechat.ServerWorldUtilsMixin",
