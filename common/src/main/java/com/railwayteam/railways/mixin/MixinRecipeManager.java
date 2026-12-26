@@ -43,7 +43,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 
-@Mixin(RecipeManager.class)
+@Mixin(value = RecipeManager.class, priority = 10000)
 public class MixinRecipeManager implements RecipeManagerDuck {
     @Shadow
     private Multimap<RecipeType<?>, RecipeHolder<?>> byType;
@@ -55,7 +55,7 @@ public class MixinRecipeManager implements RecipeManagerDuck {
         return railways$reverseMap.get(recipe);
     }
 
-    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("RETURN"))
+    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("TAIL"))
     private void buildReverseMap(Map<ResourceLocation, JsonElement> object, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
         Map<Recipe<?>, ResourceLocation> reverse = new HashMap<>();
 
