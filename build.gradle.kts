@@ -445,7 +445,7 @@ fun Project.setupRepositories() {
         maven("https://maven.neoforged.net/releases") // NeoForge
         maven("https://modmaven.dev/") // flywheel fabric
         maven("https://maven.shedaniel.me/") // Cloth Config, REI
-        maven("https://maven.blamejared.com/") // JEI, Hex Casting
+        maven("https://maven.blamejared.com/") // JEI, Hex Casting, (Veil and dependencies, for Sable)
         exclusiveMaven("https://maven.parchmentmc.org", "org.parchmentmc.data") // Parchment mappings
         exclusiveMaven("https://maven.quiltmc.org/repository/release", "org.quiltmc") // Quilt Mappings
         exclusiveMaven("https://api.modrinth.com/maven", "maven.modrinth") // LazyDFU
@@ -470,6 +470,12 @@ fun Project.setupRepositories() {
                 includeGroupByRegex("com.github.*")
             }
         }
+        exclusiveMaven("https://maven.ryanhcode.dev/releases", "dev.ryanhcode.sable", "dev.ryanhcode.sable-companion") // Sable
+        /*exclusiveMaven("https://maven.blamejared.com",
+            "foundry.veil",
+            "gg.moonflower",
+            "io.github.ocelot"
+        ) // Veil and dependencies, for Sable - we depend on this more generally above*/
         maven("$rootDir/local-maven")
     }
 }

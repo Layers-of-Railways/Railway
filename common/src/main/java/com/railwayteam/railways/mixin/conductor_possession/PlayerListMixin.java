@@ -23,6 +23,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.railwayteam.railways.annotation.mixin.ConditionalMixin;
+import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -32,6 +34,7 @@ import net.minecraft.server.players.PlayerList;
  * When a player is viewing a camera, enables sounds near the camera to be played, while sounds near the player entity are
  * suppressed
  */
+@ConditionalMixin(mods = Mods.SABLE, applyIfPresent = false)
 @Mixin(value = PlayerList.class, priority = 1200)
 public class PlayerListMixin {
     @WrapOperation(method = "broadcast", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;getX()D"))

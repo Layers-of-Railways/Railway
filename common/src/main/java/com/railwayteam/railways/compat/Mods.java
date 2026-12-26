@@ -45,7 +45,8 @@ public enum Mods {
     TFC("tfc"),
     MALILIB("malilib"),
     TWEAKEROO("tweakeroo"),
-    EXTENDEDFLYWHEELS("extendedflywheels");
+    EXTENDEDFLYWHEELS("extendedflywheels"),
+    SABLE("sable");
 
     public final boolean isLoaded;
     public final boolean requiredForDataGen;

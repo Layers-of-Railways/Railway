@@ -112,6 +112,7 @@
     "conductor_possession.ChunkMapMixin",
     "conductor_possession.MixinEntity",
     "conductor_possession.PlayerListMixin",
+    "conductor_possession.PlayerListMixin_Sable",
     "conductor_possession.ServerPlayerMixin",
     "conductor_possession.TrackedEntityMixin",
     "distant_signals.MixinSignalBlockEntity",
