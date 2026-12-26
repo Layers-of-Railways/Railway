@@ -1,5 +1,5 @@
 ------------------------------------------------------
-Steam 'n' Rails 1.8.0 alpha
+Steam 'n' Rails 1.8.0
 ------------------------------------------------------
 Additions
 - double semaphores on andesite signals show distant state
