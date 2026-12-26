@@ -177,7 +177,6 @@
     "client.MixinTrackVisual",
     "client.MixinTrainHUD",
     "client.MixinTrainRelocator",
-    "compat.malilib.MixinGuiTextFieldGeneric",
     "compat.voicechat.FreecamUtilMixin",
     "conductor_possession.AccessorKeyMapping",
     "conductor_possession.ClientChunkCacheMixin",
