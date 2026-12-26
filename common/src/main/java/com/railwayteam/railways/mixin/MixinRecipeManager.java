@@ -18,8 +18,10 @@
 
 package com.railwayteam.railways.mixin;
 
+import java.util.HashMap;
 import java.util.Map;
 
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -30,6 +32,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Multimap;
 import com.google.gson.JsonElement;
+import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.mixin_interfaces.RecipeManagerDuck;
 
 import net.minecraft.resources.ResourceLocation;
@@ -48,17 +51,19 @@ public class MixinRecipeManager implements RecipeManagerDuck {
     private Map<Recipe<?>, ResourceLocation> railways$reverseMap = ImmutableMap.of();
 
     @Override
-    public ResourceLocation railways$getRecipeId(Recipe<?> recipe) {
+    public @Nullable ResourceLocation railways$getRecipeId(Recipe<?> recipe) {
         return railways$reverseMap.get(recipe);
     }
 
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("RETURN"))
     private void buildReverseMap(Map<ResourceLocation, JsonElement> object, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
-        var builder = ImmutableMap.<Recipe<?>, ResourceLocation>builder();
+        Map<Recipe<?>, ResourceLocation> reverse = new HashMap<>();
 
-        for (RecipeHolder<?> recipeHolder : byType.values())
-            builder.put(recipeHolder.value(), recipeHolder.id());
+        for (RecipeHolder<?> recipeHolder : byType.values()) {
+            if (recipeHolder.id().getNamespace().equals(Railways.MOD_ID))
+                reverse.put(recipeHolder.value(), recipeHolder.id());
+            }
 
-        railways$reverseMap = builder.build();
+        railways$reverseMap = ImmutableMap.copyOf(reverse);
     }
 }

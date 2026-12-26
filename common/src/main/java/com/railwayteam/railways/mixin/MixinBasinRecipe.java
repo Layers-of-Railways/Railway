@@ -47,7 +47,7 @@ public class MixinBasinRecipe {
         Level level;
         if ((level = basin.getLevel()) != null) {
             ResourceLocation recipeId = ((RecipeManagerDuck) level.getRecipeManager()).railways$getRecipeId(recipe);
-            if (Railways.MOD_ID.equals(recipeId.getNamespace()) && ItemStack.isSameItem(stack, recipe.getResultItem(level.registryAccess()))) {
+            if (recipeId != null && Railways.MOD_ID.equals(recipeId.getNamespace()) && ItemStack.isSameItem(stack, recipe.getResultItem(level.registryAccess()))) {
                 return false;
             }
         }

@@ -18,9 +18,11 @@
 
 package com.railwayteam.railways.mixin_interfaces;
 
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 
 public interface RecipeManagerDuck {
-    ResourceLocation railways$getRecipeId(Recipe<?> recipe);
+    @Nullable ResourceLocation railways$getRecipeId(Recipe<?> recipe);
 }
