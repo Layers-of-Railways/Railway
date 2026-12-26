@@ -18,8 +18,6 @@
 
 package com.railwayteam.railways.mixin;
 
-import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -28,7 +26,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
@@ -43,9 +40,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.phys.Vec3;
 
 @Mixin(value = ToolboxHandler.class, remap = false)
 public abstract class MixinToolboxHandler {
@@ -110,25 +105,5 @@ public abstract class MixinToolboxHandler {
         if (!(entity instanceof ConductorEntity conductor) || !conductor.isCarryingToolbox())
             return be;
         return conductor.getToolbox();
-    }
-
-    @Inject(method = "getNearest", at = @At("RETURN"))
-    private static void railways$findNearbyConductors(LevelAccessor world, Player player, int maxAmount,
-                                                      CallbackInfoReturnable<List<ToolboxBlockEntity>> cir) {
-        List<ToolboxBlockEntity> toolboxes = cir.getReturnValue();
-        Set<ConductorEntity> conductors = ConductorEntity.WITH_TOOLBOXES.get(world);
-        if (conductors.isEmpty())
-            return;
-        Vec3 playerPos = player.position();
-        double maxRangeSqr = Math.pow(ToolboxHandler.getMaxRange(player), 2);
-        for (ConductorEntity conductor : conductors) {
-            if (ToolboxHandler.distance(playerPos, conductor.blockPosition()) < maxRangeSqr)
-                toolboxes.add(conductor.getToolbox());
-        }
-        toolboxes.sort((be1, be2) -> {
-            double d1 = ToolboxHandler.distance(playerPos, be1.getBlockPos());
-            double d2 = ToolboxHandler.distance(playerPos, be2.getBlockPos());
-            return Double.compare(d1, d2);
-        });
     }
 }

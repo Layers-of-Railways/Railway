@@ -59,6 +59,7 @@ dependencies {
     modCompileOnly("maven.modrinth:simple-voice-chat:fabric-${"voicechat_version"()}")
 
     modCompileOnly("dev.ryanhcode.sable:sable-common-${"minecraft_version"()}:${"sable_version"()}")
+    modApi("dev.ryanhcode.sable-companion:sable-companion-common-${"minecraft_version"()}:${"sable_companion_version"()}")
 
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${"mixin_extras_version"()}")!!)
 }

@@ -132,6 +132,11 @@ dependencies {
         forgeRuntimeLibrary("io.github.ocelot:glsl-processor:${"sable_glsl_processor_version"()}")
     }
 
+    include(modApi("dev.ryanhcode.sable-companion:sable-companion-common-${"minecraft_version"()}:[${"sable_companion_version"()},)") {
+        version { prefer("sable_companion_version"()) }
+    })
+
+
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${"mixin_extras_version"()}")!!)!!
     implementation(include("io.github.llamalad7:mixinextras-neoforge:${"mixin_extras_version"()}")!!)!!
 }

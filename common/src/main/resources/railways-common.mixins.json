@@ -88,6 +88,8 @@
     "MixinStationBlock",
     "MixinStationBlockEntity",
     "MixinToolboxHandler",
+    "MixinToolboxHandler_NoSable",
+    "MixinToolboxHandler_Sable",
     "MixinTrackBlock",
     "MixinTrackBlockEntity",
     "MixinTrackBlockItem",
