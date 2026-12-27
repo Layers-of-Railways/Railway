@@ -40,6 +40,7 @@ public class CClient extends ConfigBase {
     public final ConfigBool universalShadowWrench = b(false, "universalShadowWrench", Comments.universalShadowWrench);
     public final ConfigBool modernWhistleTooltip = b(true, "modernWhistleTooltip", Comments.modernWhistleTooltip);
     public final ConfigBool swapSemaphoreColors = b(false, "swapSemaphoreColors", Comments.swapSemaphoreColors);
+    public final ConfigBool simplifySemaphoreRendering = b(false, "simplifySemaphoreRendering", Comments.simplifySemaphoreRendering);
 
     // smoke
     public final ConfigGroup smoke = group(1, "smoke", Comments.smoke);
@@ -77,6 +78,7 @@ public class CClient extends ConfigBase {
         static String universalShadowWrench = "Allow all wrenches to auto-fill `/snr shadow_realm banish` when sneak-used, without requiring the tag ShadowHammer.";
         static String modernWhistleTooltip = "Use the modern format for Conductor Whistle tooltips";
         static String swapSemaphoreColors = "Swap secondary semaphore arm colors (yellow/white)";
+        static String simplifySemaphoreRendering = "Simplify the semaphore bulb visuals. Might improve performance on some platforms.";
 
         static String smoke = "Smoke Settings";
         static String oldSmoke = "Old-style Smoke Settings";

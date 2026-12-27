@@ -19,6 +19,7 @@
 package com.railwayteam.railways.content.semaphore;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.registry.CRBlockPartials;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlock;
@@ -104,12 +105,15 @@ public class SemaphoreRenderer extends SafeBlockEntityRenderer<SemaphoreBlockEnt
                     ms.translate(8 / 16.0, 12 / 16.0, 14 / 16.0);
             }
 
+            boolean simplifiedRendering = CRConfigs.client().simplifySemaphoreRendering.get();
 
-            CachedBuffers.partial(AllPartialModels.SIGNAL_WHITE_CUBE, blockState)
-                .light(0xF000F0)
-                .disableDiffuse()
-                .scale(1, 1, 1)
-                .renderInto(ms, buffer.getBuffer(RenderType.translucent()));
+
+            if (!simplifiedRendering)
+                CachedBuffers.partial(AllPartialModels.SIGNAL_WHITE_CUBE, blockState)
+                    .light(0xF000F0)
+                    .disableDiffuse()
+                    .scale(1, 1, 1)
+                    .renderInto(ms, buffer.getBuffer(RenderType.translucent()));
 
 
             CachedBuffers
@@ -119,6 +123,7 @@ public class SemaphoreRenderer extends SafeBlockEntityRenderer<SemaphoreBlockEnt
                 .light(0xF000F0)
                 .disableDiffuse()
                 .scale(1.5f, 2, 2)
+                .scale(simplifiedRendering ? 1 + 10/16f : 1)
                 .renderInto(ms, buffer.getBuffer(RenderTypes.additive()));
 
             CachedBuffers
@@ -126,7 +131,7 @@ public class SemaphoreRenderer extends SafeBlockEntityRenderer<SemaphoreBlockEnt
                 .light(0xF000F0)
                 .disableDiffuse()
                 .scale(1 + 1 / 16f)
-                .renderInto(ms, buffer.getBuffer(RenderTypes.additive()));
+                .renderInto(ms, buffer.getBuffer(simplifiedRendering ? RenderType.solid() : RenderTypes.additive()));
 
 
             ms.popPose();
